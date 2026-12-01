@@ -263,12 +263,17 @@ img{max-width:100%}
 /* PDF / print */
 @page{size:1280px 1810px;margin:44px 0}
 @page :first{margin-top:0}
+@page back{margin:0}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   :root{padding:0;--bg:#FFFFFF}
   .why,.lenses,.founder,.work,.menu,.steps,.tiers,.init,.logos,.retreat .wrap,.contact .wrap,.reels-head,.stats{break-inside:avoid}
   .head,.reels-head,.wgroup{break-after:avoid;break-inside:avoid}
   .trusted{break-inside:avoid}
+  html{background:#0D0D0D}
+  .contact,footer{page:back}
+  .contact{min-height:1744px;display:flex;align-items:center}
+  .contact .wrap{width:100%}
   .no-print,.rnav,.player,.rplay,#copyBtn{display:none!important}
   .rail{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;gap:14px}
   .rframe video{display:none}
@@ -290,7 +295,7 @@ img{max-width:100%}
     <p class="sub">Social Films is an impact-driven production house. From community documentaries to scroll-stopping reels, we make destination content that shows a place at its best, and the people who make it worth the trip.</p>
     <div class="ctas">
       <a class="btn primary" href="https://calendly.com/socialfilms-ca/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
-      <a class="btn ghost" href="#work">See the work</a>
+      <a class="btn ghost no-print" href="#work">See the work</a>
       <a class="btn ghost no-print" href="assets/kit/social-films-partnership-kit.pdf" download>Download PDF</a>
     </div>
   </div>
