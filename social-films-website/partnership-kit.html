@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Partnership Kit — Social Films</title>
+<meta name="description" content="Social Films destination partnership kit for tourism boards.">
+<meta property="og:title" content="Social Films × High Fidelity Travel — Partnership Kit">
+<meta property="og:description" content="Destination content built on the stories of the people who live there.">
+<meta property="og:image" content="https://socialfilms.world/assets/kit/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: field-notes reel. Image hero, then alternating bands; work shown as film slates with runtime + coordinates. */
+:root{
+  --bg:#F1F3EE; --surface:#FFFFFF; --ink:#16201A; --muted:#58645C; --line:#D3DAD0;
+  --accent:#D88E06; --accent-ink:#9A6200; --teal:#0E5B53; --band:#0D0D0D; --band-ink:#EEF2EC; --band-muted:#A9A9A9;
+  --on-image:#FFFFFF;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1411; --surface:#161F1A; --ink:#E7EDE6; --muted:#9BA89F; --line:#28342D;
+  --accent:#F2B13A; --accent-ink:#F2B13A; --teal:#62C3B5; --band:#141414; --band-ink:#EEF2EC; --band-muted:#A9A9A9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1411; --surface:#161F1A; --ink:#E7EDE6; --muted:#9BA89F; --line:#28342D;
+  --accent:#F2B13A; --accent-ink:#F2B13A; --teal:#62C3B5; --band:#141414; --band-ink:#EEF2EC; --band-muted:#A9A9A9; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+section{padding-block:clamp(56px,8vw,104px)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-0.02em}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:700}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+p{margin:0}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:62ch}
+.head{display:grid;gap:14px;margin-bottom:44px;max-width:760px}
+
+/* Hero */
+.hero{position:relative;color:var(--on-image);overflow:hidden;background:#6E463A}
+.hero img.bg{position:absolute;top:0;right:0;left:26%;width:74%;height:100%;object-fit:cover;object-position:40% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,14,11,.8) 0%,rgba(22,14,11,.62) 34%,rgba(22,14,11,.12) 58%,rgba(22,14,11,0) 80%),linear-gradient(0deg,rgba(22,14,11,.45),rgba(22,14,11,0) 40%)}
+@media screen and (max-width:760px){.hero img.bg{left:0;width:100%;object-position:42% 25%;-webkit-mask-image:none;mask-image:none}.hero::after{background:linear-gradient(0deg,rgba(22,14,11,.92) 0%,rgba(22,14,11,.7) 55%,rgba(22,14,11,.4) 100%)}}
+.hero .wrap{position:relative;z-index:1;padding-block:clamp(24px,3.5vw,40px) clamp(40px,6vw,72px);display:grid;gap:26px}
+.hero .label{color:#F2B13A}
+.brandbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;font-family:var(--f-display);font-weight:800;font-size:clamp(15px,1.6vw,18px);letter-spacing:.08em;text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.22);margin-bottom:clamp(16px,4vw,48px)}
+.brandbar a{color:#fff;text-decoration:none}
+.brandbar a:hover{color:#F2B13A}
+.brandbar a.by{margin-left:auto;font-family:var(--f-mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:none;color:rgba(255,255,255,.85)}
+@media screen and (max-width:560px){.brandbar a.by{margin-left:0;flex-basis:100%}}
+.brandbar span{color:#F2B13A;font-weight:500}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:.95;font-weight:800;max-width:11ch}
+.hero h1 em{font-style:normal;color:#F2B13A}
+.hero p.sub{font-size:clamp(18px,2.1vw,22px);max-width:46ch;color:rgba(255,255,255,.9)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:1.5px solid transparent}
+.btn.primary{background:#F2B13A;color:#16201A}
+.btn.primary:hover{background:#FFC55A}
+.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.caption{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.7);margin-top:28px}
+
+/* Stats */
+.stats{background:var(--band);color:var(--band-ink)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;padding-block:34px}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(30px,3.6vw,42px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#F2B13A}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--band-muted);line-height:1.4}
+
+/* Why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.why div{display:grid;gap:10px;align-content:start;border-top:2px solid var(--ink);padding-top:18px}
+.why p{color:var(--muted)}
+
+/* Two lenses */
+.lenses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.lens{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px;display:grid;gap:14px;align-content:start}
+.lens ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:6px}
+.lcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.lbtn{display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
+.lbtn:hover{background:var(--ink);color:var(--bg)}
+.founder{margin-top:20px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:30px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.founder .who{display:grid;gap:4px;align-content:start}
+.founder .who .headshot{width:140px;height:140px;object-fit:cover;object-position:52% 26%;border-radius:50%;margin-bottom:10px;border:2px solid var(--line)}
+.founder .who b{font-family:var(--f-display);font-size:24px;line-height:1.1}
+.founder .who span{color:var(--muted);font-size:15px}
+.founder .bio{display:grid;gap:12px;min-width:0;align-content:center}
+.founder .bio p{color:var(--muted)}
+.founder .bio p strong{color:var(--ink);font-weight:600}
+
+/* Work */
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.work.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:grid;gap:12px;text-decoration:none;align-content:start;min-width:0}
+.thumb{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden;background:var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.03)}
+.slate{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.slate span{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;background:rgba(12,16,14,.78);color:#fff;padding:4px 8px;border-radius:4px}
+.meta{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.card h3{font-size:20px}
+.card p{color:var(--muted);font-size:14px;line-height:1.5}
+.card .watch{font-weight:600;font-size:15px;color:var(--teal)}
+.card:hover .watch{text-decoration:underline}
+
+/* Deliverables */
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.menu div{background:var(--surface);padding:26px;display:grid;gap:8px;align-content:start}
+.menu .spec{font-family:var(--f-mono);font-size:12px;color:var(--accent-ink);letter-spacing:.04em}
+.menu p{color:var(--muted);font-size:15.5px}
+
+/* Retreat band */
+.retreat{background:var(--band);color:#fff}
+:root:not([data-theme="light"]) .retreat{}
+.retreat .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}
+.retreat .label{color:#FFD27A}
+.retreat h2{color:#fff}
+.retreat p{color:rgba(255,255,255,.88)}
+.retreat p.rnote{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#FFD27A}
+.retreat ol{margin:0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:r}
+.retreat li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;counter-increment:r}
+.retreat li::before{content:"×" counter(r);font-family:var(--f-mono);font-size:13px;color:#FFD27A;padding-top:3px}
+.retreat li b{display:block;color:#fff}
+.retreat li span{color:rgba(255,255,255,.8);font-size:15.5px}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps div{counter-increment:s;display:grid;gap:8px;align-content:start;padding-top:16px;border-top:2px solid var(--line)}
+.steps div::before{content:"0" counter(s);font-family:var(--f-mono);font-size:13px;color:var(--accent-ink)}
+.steps b{font-family:var(--f-display);font-size:18px;line-height:1.2}
+.steps p{color:var(--muted);font-size:14.5px}
+
+/* Standards */
+.standards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.standards div{display:grid;gap:6px;padding:20px 22px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0}
+.standards p{color:var(--muted);font-size:15.5px}
+
+/* Packages */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;align-items:stretch}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:18px;grid-template-rows:auto auto 1fr auto}
+.tier.mid{border:2px solid var(--accent)}
+.tier .tname{display:grid;gap:6px}
+.tier .for{color:var(--muted);font-size:15px}
+.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px;align-content:start}
+.tier li{position:relative;padding-left:20px;line-height:1.5}
+.tier li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.tier .inv{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.tier .inv b{color:var(--ink);font-weight:500}
+.fine{margin-top:22px;color:var(--muted);font-size:14.5px;max-width:80ch}
+
+.addon{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 40px;padding:28px;border-radius:14px;background:var(--surface);border:1px dashed var(--teal)}
+.addon-copy{display:grid;gap:10px;align-content:start}
+.addon-copy p:last-child{color:var(--muted);font-size:15.5px}
+.addon ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15.5px;align-content:start}
+.addon li{position:relative;padding-left:20px}
+.addon li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.addon .inv{grid-column:1/-1;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.addon .inv b{color:var(--ink);font-weight:500}
+@media screen and (max-width:900px){.addon{grid-template-columns:minmax(0,1fr)}}
+
+/* Initiative */
+.init{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.film{border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:14px;background:var(--surface)}
+.seats{display:flex;gap:6px;align-items:center}
+.seats i{width:26px;height:10px;border-radius:3px;background:var(--line)}
+.seats i.on{background:var(--accent)}
+.seats small{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:8px}
+.film p{color:var(--muted)}
+
+/* Trusted */
+.logos{display:flex;flex-wrap:wrap;gap:10px}
+.logos span{font-family:var(--f-display);font-weight:500;font-size:15px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--surface)}
+
+/* Contact */
+.contact{background:var(--band);color:var(--band-ink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:start}
+.contact h2{color:#fff}
+.contact .lede{color:var(--band-muted)}
+.contact .label{color:#F2B13A}
+.cbox{display:grid;gap:16px}
+.row{display:grid;gap:4px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.row small{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--band-muted)}
+.row a,.row code{color:#fff;font-size:17px;text-decoration:none;font-family:var(--f-body);word-break:break-word}
+.row a:hover{color:#F2B13A}
+.copy{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.copy button{font:500 13px var(--f-mono);background:transparent;color:#F2B13A;border:1px solid rgba(242,177,58,.5);border-radius:6px;padding:4px 10px;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.links a{font-size:15.5px;color:#fff}
+footer{background:var(--band);color:var(--band-muted);font-family:var(--f-mono);font-size:12px;letter-spacing:.04em}
+footer .wrap{padding-block:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+
+.wgroup{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:14px;margin:48px 0 20px}
+.head + .wgroup{margin-top:0}
+.wgroup h3{font-size:22px}
+.wgroup span{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.xl{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.xl:hover{color:var(--accent-ink)}
+.stats .xl:hover{color:#F2B13A}
+/* Reels */
+.reels-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:64px 0 20px;flex-wrap:wrap}
+.reels-head h3{font-size:clamp(22px,2.6vw,28px);margin-top:8px}
+.rnav{display:flex;gap:8px}
+.rnav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.rnav button:hover{border-color:var(--accent)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(170px,19vw,220px);gap:16px;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
+.reel{all:unset;cursor:pointer;display:grid;gap:4px;min-width:0}
+.rframe{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--line)}
+.rframe video{width:100%;height:100%;object-fit:cover;display:block}
+.rplay{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(12,16,14,.55);backdrop-filter:blur(4px);transition:opacity .25s}
+.rplay::after{content:"";position:absolute;left:21px;top:16px;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.reel.previewing .rplay{opacity:0}
+.rv{position:absolute;left:10px;bottom:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;background:rgba(12,16,14,.78);color:#fff;padding:4px 8px;border-radius:4px;text-transform:uppercase}
+.rt{font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.25;margin-top:8px;color:var(--ink)}
+.rp{font-size:13.5px;color:var(--muted)}
+.reel:focus-visible .rframe{outline:2px solid var(--accent);outline-offset:3px}
+.player{position:fixed;inset:0;z-index:50;background:rgba(6,9,8,.92);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 56px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(16px,env(safe-area-inset-left,0px))}
+.pbox{display:grid;gap:12px;justify-items:center;max-height:100%;}
+.pbox video{height:min(78vh,calc(100vh - 170px));max-width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;object-fit:contain}
+.pmeta{color:#fff;text-align:center;display:grid;gap:2px}
+.pmeta b{font-family:var(--f-display);font-size:18px}
+.pmeta span,.pmeta a{color:rgba(255,255,255,.75);font-size:14px}
+.pbtn{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer}
+.pbtn:hover{background:rgba(255,255,255,.22)}
+.pclose{top:calc(env(safe-area-inset-top,0px) + 12px);right:max(16px,env(safe-area-inset-right,0px))}
+.pprev{left:max(16px,env(safe-area-inset-left,0px));top:50%}
+.pnext{right:max(16px,env(safe-area-inset-right,0px));top:50%}
+@media screen and (max-width:560px){.pprev,.pnext{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}}
+
+@media screen and (max-width:900px){
+  .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats .stat:last-child{grid-column:span 2}
+  .why,.lenses,.retreat .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .work,.work.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .founder{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media screen and (max-width:560px){
+  body{font-size:16px}
+  .work,.work.four,.menu{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.thumb img{transition:none}}
+
+/* Page reset */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.rposter{display:none}
+
+/* PDF / print */
+@page{size:1280px 1810px;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root{padding:0}
+  .no-print,.rnav,.player,.rplay,#copyBtn{display:none!important}
+  .rail{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;gap:14px}
+  .rframe video{display:none}
+  .rposter{display:block;width:100%;height:100%;object-fit:cover}
+  .card,.tier,.film,.reel,.lens,.founder,.menu div,.steps div,.why div,.retreat li,.wgroup{break-inside:avoid}
+  .wgroup{break-after:avoid}
+  .head{break-after:avoid}
+  section{padding-block:56px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="bg" src="assets/kit/img/hero2.jpg" alt="A smiling Moroccan woman in a black headwrap and red beaded necklace, in front of a terracotta wall">
+  <div class="wrap">
+    <div class="brandbar"><a href="https://www.socialfilms.world" target="_blank" rel="noopener">Social Films</a><span aria-hidden="true">×</span><a href="https://www.youtube.com/@HighFidelityTravel" target="_blank" rel="noopener">High Fidelity Travel</a><a class="by" href="https://www.instagram.com/marnystays/" target="_blank" rel="noopener">by @marnystays</a></div>
+    <p class="label">Destination partnership kit · 2027</p>
+    <h1>The people are the <em>destination.</em></h1>
+    <p class="sub">Social Films is an impact-driven production house. From community documentaries to scroll-stopping reels, we make destination content that shows a place at its best, and the people who make it worth the trip.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://calendly.com/socialfilms-ca/30min" target="_blank" rel="noopener">Book a 30-minute call</a>
+      <a class="btn ghost" href="#work">See the work</a>
+      <a class="btn ghost no-print" href="assets/kit/social-films-partnership-kit.pdf" download>Download PDF</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>30+</b><span>brands and causes have trusted us</span></div>
+    <div class="stat"><b>25+</b><span>countries filmed in</span></div>
+    <div class="stat"><b>51.3K</b><span>Instagram followers at <a class="xl" href="https://www.instagram.com/marnystays/" target="_blank" rel="noopener">@marnystays</a></span></div>
+    <div class="stat"><b>7.4K</b><span>YouTube subscribers to <a class="xl" href="https://www.youtube.com/@HighFidelityTravel" target="_blank" rel="noopener">High Fidelity Travel</a></span></div>
+    <div class="stat"><b>100%</b><span>of stories reviewed and approved by the communities in them</span></div>
+  </div>
+</div>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Why community stories</p>
+      <h2>Travellers trust people more than ads.</h2>
+      <p class="lede">Today's travellers plan from creators, reviews and real faces. Destinations that show who lives there earn attention, longer stays and visitors who spend locally.</p>
+    </div>
+    <div class="why">
+      <div><h3>Stand out from the stock footage</h3><p>Destination videos never lack drone shots, but the most impactful ones showcase the local people who make a place unforgettable. Those faces and their stories are what travellers remember.</p></div>
+      <div><h3>Show responsible tourism, don't claim it</h3><p>We document how tourism money reaches communities, which gives your sustainability and community-based tourism goals real proof on camera.</p></div>
+      <div><h3>Move visitors beyond the hotspots</h3><p>Our stories spotlight secondary regions, shoulder seasons and local operators, so visitor spend spreads out and the hotspots get a break.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">One partner, two lenses</p>
+      <h2>Documentary craft, plus a travel audience to watch it.</h2>
+    </div>
+    <div class="lenses">
+      <div class="lens">
+        <p class="label">The studio</p>
+        <h3>Social Films</h3>
+        <p style="color:var(--muted)">A production house for impact. We combine cinema-grade documentary storytelling with careful, consent-led work alongside local organizations and community leaders.</p>
+        <ul>
+          <li>Human-driven documentary and destination films</li>
+          <li>Small, low-footprint crews with aerial cinematography</li>
+          <li>Bilingual production in English and French, with local fixers and translators</li>
+          <li>Impact reporting with indexed video testimony and transcripts</li>
+        </ul>
+        <div class="lcta"><a class="lbtn" href="https://www.socialfilms.world" target="_blank" rel="noopener">Visit socialfilms.world ↗</a></div>
+      </div>
+      <div class="lens">
+        <p class="label">The series</p>
+        <h3>High Fidelity Travel</h3>
+        <p style="color:var(--muted)">My travel series on YouTube and Instagram. It helps travellers scout their next destination through honest, high-quality episodes and short-form reels.</p>
+        <ul>
+          <li>51.3K followers on Instagram and 7.4K subscribers on YouTube</li>
+          <li>Destination episodes, stay features and creator-gear guides</li>
+          <li>Instagram reels reach up to 676K views</li>
+          <li>Top YouTube episodes reach 15K to 29K views through search</li>
+          <li>Real-time stories and posts while on the ground</li>
+        </ul>
+        <div class="lcta"><a class="lbtn" href="https://www.instagram.com/marnystays/" target="_blank" rel="noopener">Instagram ↗</a><a class="lbtn" href="https://www.youtube.com/@HighFidelityTravel" target="_blank" rel="noopener">YouTube channel ↗</a></div>
+      </div>
+    </div>
+    <div class="founder">
+      <div class="who">
+        <img class="headshot" src="assets/kit/img/headshot.jpg" alt="Marina Thompson holding a Sony camera on a mountain above Cape Town">
+        <p class="label">Founder</p>
+        <b>Marina Thompson</b>
+        <span>Travel videographer · <a class="xl" href="https://www.instagram.com/marnystays/" target="_blank" rel="noopener">@marnystays</a></span>
+      </div>
+      <div class="bio">
+        <p><strong>I founded Social Films after years spent inside major national organizations and alongside frontline community leaders around the world.</strong> As <a class="xl" href="https://www.instagram.com/marnystays/" target="_blank" rel="noopener">@marnystays</a>, I cover travel and tech brands for an audience of curious, intentional travellers. Through Social Films, I meet with community-level organizations and leaders to tell the human stories behind each place.</p>
+        <p>My work has taken me to more than 25 countries, filming for hotel groups like Accor, Radisson RED and Relais &amp; Châteaux, for travel brands like TUI, Contiki and Selina, and for causes like Amal, the Bangkok Community Help Foundation, The Homestead and the Canadian Medical Association.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Selected work · Long form</p>
+      <h2>Films, guides and reviews.</h2>
+      <p class="lede">Nonprofit and destination films from Social Films, plus destination episodes and product reviews from <a class="xl" href="https://www.youtube.com/@HighFidelityTravel" target="_blank" rel="noopener">High Fidelity Travel</a> on YouTube.</p>
+    </div>
+    <div class="wgroup"><h3>Nonprofit films</h3><span>Social Films</span></div>
+    <div class="work four">
+      <a class="card" href="https://socialfilms.world/work#1qZLS0R7xnE" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/1qZLS0R7xnE.jpg" alt="Amal mission film still"><div class="slate"><span>7.1K VIEWS</span></div></div>
+        <p class="meta">Marrakech, Morocco</p>
+        <h3>Amal</h3>
+        <p>A mission film for Amal, a Marrakech nonprofit that trains women from disadvantaged backgrounds to work in restaurants and hospitality.</p>
+        <span class="watch">Watch on socialfilms.world ↗</span>
+      </a>
+      <a class="card" href="https://socialfilms.world/work#lx7WtMI8dM4" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/lx7WtMI8dM4.jpg" alt="Pack for a Purpose in the Galápagos"></div>
+        <p class="meta">Galápagos, Ecuador</p>
+        <h3>Pack for a Purpose × Relais &amp; Châteaux</h3>
+        <p>How travellers' spare luggage space turns into supplies for island communities.</p>
+        <span class="watch">Watch on socialfilms.world ↗</span>
+      </a>
+      <a class="card" href="https://socialfilms.world/work#adBSNQKS7Aw" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/adBSNQKS7Aw.jpg" alt="Choices for Youth staff at work"></div>
+        <p class="meta">Newfoundland, Canada</p>
+        <h3>Choices for Youth</h3>
+        <p>A community-driven docu-series with the Canadian Medical Association, filmed in St. John's.</p>
+        <span class="watch">Watch on socialfilms.world ↗</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/watch?v=DH1zxFqK5Kg" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/DH1zxFqK5Kg.jpg" alt="Two women talking in an office in Newfoundland"></div>
+        <p class="meta">Newfoundland, Canada</p>
+        <h3>CMA's Mosaic of Care</h3>
+        <p>Community health stories from Newfoundland for the Canadian Medical Association.</p>
+        <span class="watch">Watch on YouTube ↗</span>
+      </a>
+    </div>
+    <div class="wgroup"><h3>Destination films</h3><span>Social Films × High Fidelity Travel</span></div>
+    <div class="work four">
+      <a class="card" href="https://www.youtube.com/watch?v=VQ4PpjzGbyA" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/VQ4PpjzGbyA.jpg" alt="Bansko, Bulgaria episode"><div class="slate"><span>15K VIEWS</span></div></div>
+        <p class="meta">Bansko, Bulgaria</p>
+        <h3>Does Bulgaria Rival the Alps?</h3>
+        <p>An off-season guide to one of Europe's best-kept mountain towns, selling a shoulder season to a new audience.</p>
+        <span class="watch">Watch on YouTube ↗</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/watch?v=3RZTWwOD4mw" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/hero2_sm.jpg" alt="A smiling Moroccan woman in a black headwrap"></div>
+        <p class="meta">Morocco</p>
+        <h3>Selina × Amal</h3>
+        <p>A post-earthquake tourism film from Morocco, made with Selina and the Amal nonprofit.</p>
+        <span class="watch">Watch on YouTube ↗</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/watch?v=1R0ER_2DYoY" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/1R0ER_2DYoY.jpg" alt="Nosara, Costa Rica"></div>
+        <p class="meta">Nosara, Costa Rica</p>
+        <h3>Living in a Blue Zone with Selina</h3>
+        <p>The slow-living culture of one of the world's longevity hotspots.</p>
+        <span class="watch">Watch on YouTube ↗</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/watch?v=JCFHGh1sv8M" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/JCFHGh1sv8M.jpg" alt="Selina Agafay desert camp"></div>
+        <p class="meta">Agafay Desert, Morocco</p>
+        <h3>Selina Agafay</h3>
+        <p>A desert stay outside Marrakech, filmed for Selina.</p>
+        <span class="watch">Watch on YouTube ↗</span>
+      </a>
+    </div>
+    <div class="wgroup"><h3>Product reviews</h3><span>High Fidelity Travel</span></div>
+    <div class="work">
+      <a class="card" href="https://www.youtube.com/watch?v=6fWd0Z-nBUs" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/6fWd0Z-nBUs.jpg" alt="Nomatic × Peter McKinnon 35L Camera Pack"><div class="slate"><span>29K VIEWS</span></div></div>
+        <h3>Nomatic × Peter McKinnon 35L Camera Pack</h3>
+        <p>A hands-on review of a travel camera pack, tested on the road.</p>
+        <span class="watch">Watch on YouTube ↗</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/watch?v=diNJykEvMwc" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/diNJykEvMwc.jpg" alt="How to Color Grade S-Log3 with Dehancer"><div class="slate"><span>20K VIEWS</span></div></div>
+        <h3>How to Color Grade S-Log3 with Dehancer</h3>
+        <p>A beginner's guide to grading travel footage in Premiere Pro.</p>
+        <span class="watch">Watch on YouTube ↗</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/watch?v=KaPgMcULP3c" target="_blank" rel="noopener">
+        <div class="thumb"><img src="assets/kit/img/KaPgMcULP3c.jpg" alt="Bagsmart Blast Pro 43L Roller Backpack"><div class="slate"><span>3.9K VIEWS</span></div></div>
+        <h3>Bagsmart Blast Pro 43L Roller Backpack</h3>
+        <p>Is a hybrid roller backpack the ultimate bag for long-term travel?</p>
+        <span class="watch">Watch on YouTube ↗</span>
+      </a>
+    </div>
+
+    <div class="reels-head">
+      <div><p class="label">Short-form · @marnystays</p><h3>Reels: destinations, experiences and partner content</h3></div>
+      <div class="rnav"><button type="button" id="rPrev" aria-label="Scroll reels left">←</button><button type="button" id="rNext" aria-label="Scroll reels right">→</button></div>
+    </div>
+    <div class="rail" id="rail">
+      <button class="reel" type="button" data-i="0" data-src="assets/kit/reels/C_ioVsLuuVb.mp4" data-ig="https://www.instagram.com/p/C_ioVsLuuVb/" aria-label="Play reel: Fiercely strong and resilient">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/C_ioVsLuuVb.jpg" src="assets/kit/reels/C_ioVsLuuVb.mp4"></video><img class="rposter" src="assets/kit/reels/C_ioVsLuuVb.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">10K views</span></span>
+        <span class="rt">Fiercely strong and resilient</span><span class="rp">Marrakech · Amal nonprofit</span>
+      </button>
+      <button class="reel" type="button" data-i="1" data-src="assets/kit/reels/DOWeDURCCMy.mp4" data-ig="https://www.instagram.com/p/DOWeDURCCMy/" aria-label="Play reel: One eSIM, every border">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DOWeDURCCMy.jpg" src="assets/kit/reels/DOWeDURCCMy.mp4"></video><img class="rposter" src="assets/kit/reels/DOWeDURCCMy.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">70.1K views</span></span>
+        <span class="rt">One eSIM, every border</span><span class="rp">London to Cape Town · Holafly</span>
+      </button>
+      <button class="reel" type="button" data-i="2" data-src="assets/kit/reels/DaOSLtJD3ds.mp4" data-ig="https://www.instagram.com/p/DaOSLtJD3ds/" aria-label="Play reel: Bulgaria shocked me">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DaOSLtJD3ds.jpg" src="assets/kit/reels/DaOSLtJD3ds.mp4"></video><img class="rposter" src="assets/kit/reels/DaOSLtJD3ds.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">7.4K views</span></span>
+        <span class="rt">Bulgaria shocked me</span><span class="rp">Bansko, Bulgaria</span>
+      </button>
+      <button class="reel" type="button" data-i="3" data-src="assets/kit/reels/DfN_Mu1O7FB.mp4" data-ig="https://www.instagram.com/p/DfN_Mu1O7FB/" aria-label="Play reel: 20 hours in Old Delhi">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DfN_Mu1O7FB.jpg" src="assets/kit/reels/DfN_Mu1O7FB.mp4"></video><img class="rposter" src="assets/kit/reels/DfN_Mu1O7FB.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">96.8K views</span></span>
+        <span class="rt">20 hours in Old Delhi</span><span class="rp">Delhi, India · GetYourGuide</span>
+      </button>
+      <button class="reel" type="button" data-i="4" data-src="assets/kit/reels/C9fFdMeOofl.mp4" data-ig="https://www.instagram.com/p/C9fFdMeOofl/" aria-label="Play reel: Summertime in NYC">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/C9fFdMeOofl.jpg" src="assets/kit/reels/C9fFdMeOofl.mp4"></video><img class="rposter" src="assets/kit/reels/C9fFdMeOofl.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">676K views</span></span>
+        <span class="rt">Summertime in NYC</span><span class="rp">New York · Selina Chelsea</span>
+      </button>
+      <button class="reel" type="button" data-i="5" data-src="assets/kit/reels/DfU8YylJlUG.mp4" data-ig="https://www.instagram.com/p/DfU8YylJlUG/" aria-label="Play reel: Muay Thai night at Rajadamnern">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DfU8YylJlUG.jpg" src="assets/kit/reels/DfU8YylJlUG.mp4"></video><img class="rposter" src="assets/kit/reels/DfU8YylJlUG.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">43.2K views</span></span>
+        <span class="rt">Muay Thai night at Rajadamnern</span><span class="rp">Bangkok, Thailand · GetYourGuide</span>
+      </button>
+      <button class="reel" type="button" data-i="6" data-src="assets/kit/reels/DaayJE0OIxP.mp4" data-ig="https://www.instagram.com/p/DaayJE0OIxP/" aria-label="Play reel: We&#x27;ve been sleeping on Newfoundland">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DaayJE0OIxP.jpg" src="assets/kit/reels/DaayJE0OIxP.mp4"></video><img class="rposter" src="assets/kit/reels/DaayJE0OIxP.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">19.4K views</span></span>
+        <span class="rt">We&#x27;ve been sleeping on Newfoundland</span><span class="rp">Newfoundland, Canada</span>
+      </button>
+      <button class="reel" type="button" data-i="7" data-src="assets/kit/reels/C3tKV0jrIIt.mp4" data-ig="https://www.instagram.com/p/C3tKV0jrIIt/" aria-label="Play reel: Morocco&#x27;s true treasure">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/C3tKV0jrIIt.jpg" src="assets/kit/reels/C3tKV0jrIIt.mp4"></video><img class="rposter" src="assets/kit/reels/C3tKV0jrIIt.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">20.7K views</span></span>
+        <span class="rt">Morocco&#x27;s true treasure</span><span class="rp">Marrakech · Amal nonprofit</span>
+      </button>
+      <button class="reel" type="button" data-i="8" data-src="assets/kit/reels/Cocj-XoJD2J.mp4" data-ig="https://www.instagram.com/p/Cocj-XoJD2J/" aria-label="Play reel: The Amazon, from Baños">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/Cocj-XoJD2J.jpg" src="assets/kit/reels/Cocj-XoJD2J.mp4"></video><img class="rposter" src="assets/kit/reels/Cocj-XoJD2J.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">20.9K views</span></span>
+        <span class="rt">The Amazon, from Baños</span><span class="rp">Ecuador · Selina</span>
+      </button>
+      <button class="reel" type="button" data-i="9" data-src="assets/kit/reels/C0UyP9sv2cI.mp4" data-ig="https://www.instagram.com/p/C0UyP9sv2cI/" aria-label="Play reel: Floating over Morocco">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/C0UyP9sv2cI.jpg" src="assets/kit/reels/C0UyP9sv2cI.mp4"></video><img class="rposter" src="assets/kit/reels/C0UyP9sv2cI.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">11K views</span></span>
+        <span class="rt">Floating over Morocco</span><span class="rp">Marrakech · Ciel d&#x27;Afrique</span>
+      </button>
+      <button class="reel" type="button" data-i="10" data-src="assets/kit/reels/DAR4awvtKuJ.mp4" data-ig="https://www.instagram.com/p/DAR4awvtKuJ/" aria-label="Play reel: Medellín in 20 seconds">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DAR4awvtKuJ.jpg" src="assets/kit/reels/DAR4awvtKuJ.mp4"></video><img class="rposter" src="assets/kit/reels/DAR4awvtKuJ.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">13.9K views</span></span>
+        <span class="rt">Medellín in 20 seconds</span><span class="rp">Medellín, Colombia</span>
+      </button>
+      <button class="reel" type="button" data-i="11" data-src="assets/kit/reels/CxI-3sQLX9m.mp4" data-ig="https://www.instagram.com/p/CxI-3sQLX9m/" aria-label="Play reel: Home base in Copacabana">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/CxI-3sQLX9m.jpg" src="assets/kit/reels/CxI-3sQLX9m.mp4"></video><img class="rposter" src="assets/kit/reels/CxI-3sQLX9m.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">31.3K views</span></span>
+        <span class="rt">Home base in Copacabana</span><span class="rp">Rio de Janeiro · Mercure</span>
+      </button>
+      <button class="reel" type="button" data-i="12" data-src="assets/kit/reels/CoswpL5L3SI.mp4" data-ig="https://www.instagram.com/p/CoswpL5L3SI/" aria-label="Play reel: Digital nomad life in Baños">
+        <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/CoswpL5L3SI.jpg" src="assets/kit/reels/CoswpL5L3SI.mp4"></video><img class="rposter" src="assets/kit/reels/CoswpL5L3SI.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">19.5K views</span></span>
+        <span class="rt">Digital nomad life in Baños</span><span class="rp">Ecuador · Selina</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">What we make for destinations</p>
+      <h2>A full content kit from one trip.</h2>
+      <p class="lede">Every package below is built from these pieces, and we shape the mix around your campaign goals and markets. An intentional travel retreat can be added to any of them.</p>
+    </div>
+    <div class="menu">
+      <div><p class="spec">2–10 MIN · 4K</p><h3>Destination film</h3><p>A cinematic film built around the people of one region, from a 2-minute story to a 5–10 minute signature film made with a local community partner.</p></div>
+      <div><p class="spec">60–90 SEC · VERTICAL + 16:9</p><h3>Community portraits</h3><p>Short-form documentaries made to empower the local people who make our favourite destinations so unforgettable.</p></div>
+      <div><p class="spec">YOUTUBE</p><h3>High Fidelity Travel destination episode</h3><p>A destination episode on YouTube for my audience of intentional travellers.</p></div>
+      <div><p class="spec">REELS · SHORTS · TIKTOK · STORIES</p><h3>Short-form &amp; real-time coverage</h3><p>Short-form edits plus live Stories with links to your website and partners, all tagging your accounts and campaign hashtags.</p></div>
+      <div><p class="spec">DRONE · CINEMA CAMERA · PHONE</p><h3>Master files &amp; footage library</h3><p>Master files and final exports, plus graded 4K selects licensed for your owned channels: drone and camera footage, interviews and testimonials, stills and phone shots. One shoot keeps feeding your feed for months.</p></div>
+      <div><p class="spec">REPORT · TRANSCRIPTS</p><h3>Results &amp; impact report</h3><p>Reach, views and engagement from our platforms, plus indexed community testimony and transcripts for responsible-tourism reporting.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="retreat">
+  <div class="wrap">
+    <div style="display:grid;gap:16px">
+      <p class="label">Add-on · Select destinations</p>
+      <h2>Sponsor an intentional travel retreat.</h2>
+      <p>I host a small group of intentional travellers. We travel with local operators and community partners, and every guest creates and shares content along the way, tagging your accounts.</p>
+    </div>
+    <ol>
+      <li><div><b>A group of trusted voices</b><span>Every guest posts to their own audience, tagging your accounts and campaign hashtags.</span></div></li>
+      <li><div><b>A community-first itinerary</b><span>Built with homestays, local operators and social enterprises, so spend reaches the people we film.</span></div></li>
+      <li><div><b>A Social Films recap film</b><span>We film the retreat alongside the guests' own posts and deliver a polished recap film, with master files for your channels.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <p class="label">How a partnership runs</p>
+      <h2>From first call to launch.</h2>
+    </div>
+    <div class="steps">
+      <div><b>Discovery call</b><p>Your markets, campaigns and the regions you want to grow.</p></div>
+      <div><b>Story scouting</b><p>Leave the storyboarding to us, or work alongside us to build an impactful content plan.</p></div>
+      <div><b>Production</b><p>We deploy our small Social Films team, or host a group trip to capture content with local partners and communities.</p></div>
+      <div><b>Review</b><p>Your team and every partner involved review the content before we share final assets or post from our platforms.</p></div>
+      <div><b>Delivery</b><p>Master files and final exports go to your team, and posts go live on our platforms on a schedule we agree together.</p></div>
+      <div><b>Results</b><p>Where applicable, a report on how the content performed and who it reached on our platforms.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Ways to partner</p>
+      <h2>Three ways to work together.</h2>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tname"><p class="label">Hosted</p><h3>Creator visit</h3></div>
+        <p class="for">For boards that want authentic creator coverage fast.</p>
+        <ul>
+          <li>One <a class="xl" href="https://www.youtube.com/@HighFidelityTravel" target="_blank" rel="noopener">High Fidelity Travel</a> destination episode</li>
+          <li>3–4 short-form edits posted as Reels, tagging your accounts</li>
+          <li>Real-time coverage: live Stories with links to your website and partners</li>
+        </ul>
+        <p class="inv">Investment <b>· Hosted travel, stay and access</b></p>
+      </div>
+      <div class="tier mid">
+        <div class="tname"><p class="label">Commissioned · Most popular</p><h3>Destination story package</h3></div>
+        <p class="for">For boards that need owned media and reporting.</p>
+        <ul>
+          <li>2-minute destination film</li>
+          <li>Short-form edits for your own channels</li>
+          <li>Master files and final exports, licensed for your owned channels</li>
+          <li>Results report</li>
+        </ul>
+        <p class="inv">Investment <b>· Quoted per scope</b></p>
+      </div>
+      <div class="tier">
+        <div class="tname"><p class="label">Co-produced</p><h3>Signature impact film</h3></div>
+        <p class="for">For flagship responsible-tourism campaigns.</p>
+        <ul>
+          <li>5–10 minute signature destination film made with a local community partner</li>
+          <li><a class="xl" href="https://www.youtube.com/@HighFidelityTravel" target="_blank" rel="noopener">High Fidelity Travel</a> destination episode</li>
+          <li>6+ short-form edits</li>
+          <li>3 community portraits</li>
+          <li>Real-time coverage with live Stories</li>
+          <li>Master files and licensed footage library</li>
+          <li>Results &amp; impact report with indexed testimony and transcripts</li>
+        </ul>
+        <p class="inv">Investment <b>· Quoted per scope</b></p>
+      </div>
+    </div>
+    <p class="fine">The destination story package and signature impact film include licensing for your owned channels, and any package can include an intentional travel retreat. Paid-media usage, translations and extra short-form edits are available on request.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Pro-bono films · Coming in 2027</p>
+      <h2>Sponsor the Social Films Initiative.</h2>
+      <p class="lede">Our pro-bono documentaries tell grassroots stories, funded in part by 10% of the profits from every commissioned project. Each film has a limited number of sponsor seats, and tourism partners can join one already in development.</p>
+    </div>
+    <div class="init">
+      <div class="film">
+        <p class="meta">Documentary · Nepal · 2027</p>
+        <h3>Behind every summit, a community</h3>
+        <p>The people and communities who make Himalayan expeditions possible.</p>
+        <div class="seats"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><small>2 OF 5 SEATS FILLED</small></div>
+      </div>
+      <div class="film">
+        <p class="meta">Documentary · South Africa · 2027</p>
+        <h3>The guardians of the wild</h3>
+        <p>The anti-poaching rangers who protect rhinos on the front line.</p>
+        <div class="seats"><i class="on"></i><i></i><i></i><i></i><i></i><small>1 OF 5 SEATS FILLED</small></div>
+      </div>
+      <div class="film">
+        <p class="meta">Documentary · Vietnam · 2027</p>
+        <h3>Safe futures</h3>
+        <p>The organizations helping Vietnam's young people build safe, hopeful futures.</p>
+        <div class="seats"><i class="on"></i><i></i><i></i><small>1 OF 3 SEATS FILLED</small></div>
+      </div>
+    </div>
+    <div class="lcta" style="margin-top:24px"><a class="lbtn" href="https://socialfilms.world/initiative" target="_blank" rel="noopener">Learn about the Initiative ↗</a></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Trusted by 30+ brands and causes</p>
+    </div>
+    <div class="logos">
+      <span>Amal Nonprofit</span><span>Bangkok Community Help Foundation</span><span>Choices for Youth</span><span>The Homestead</span><span>Heart &amp; Stroke Foundation</span><span>ALS Society</span><span>Movember</span><span>CHEO Lottery Home</span><span>Canadian Medical Association</span><span>Amadeus</span><span>Accor Hotels</span><span>Marriott Bonvoy</span><span>Sheraton</span><span>Relais &amp; Châteaux</span><span>TUI</span><span>GetYourGuide</span><span>Contiki</span><span>Black Voyage</span><span>Selina</span><span>Radisson RED</span><span>Mercure Hotels</span><span>Owens Corning</span><span>Peak Design</span><span>Holafly</span><span>Nomatic</span><span>BagSMART</span><span>Goodfood</span><span>Narcity</span><span>Pikaia Lodge</span><span>The Metcalfe</span><span>Gray Collection</span><span>Approach Tours</span><span>Dehancer</span><span>reSTAYS</span><span>Kensington Luxury Properties</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact">
+  <div class="wrap">
+    <div style="display:grid;gap:16px">
+      <p class="label">Let's talk</p>
+      <h2>Let's tell your destination's story through its people.</h2>
+      <p class="lede">Book a 30-minute call. We'll share story ideas for your regions and a scope that fits your campaign calendar.</p>
+      <div class="ctas"><a class="btn primary" href="https://calendly.com/socialfilms-ca/30min" target="_blank" rel="noopener">Book a 30-minute call</a><a class="btn ghost no-print" href="assets/kit/social-films-partnership-kit.pdf" download>Download PDF</a></div>
+    </div>
+    <div class="cbox">
+      <div class="row"><small>Founder</small><span style="font-size:17px;color:#fff">Marina Thompson</span></div>
+      <div class="row"><small>Email</small><div class="copy"><code id="email">info@socialfilms.ca</code><button id="copyBtn" type="button">Copy</button></div></div>
+      <div class="row"><small>Studio</small><a href="https://www.socialfilms.world" target="_blank" rel="noopener">socialfilms.world ↗</a></div>
+      <div class="row"><small>Follow</small>
+        <div class="links">
+          <a href="https://www.instagram.com/marnystays/" target="_blank" rel="noopener">Instagram @marnystays</a>
+          <a href="https://www.youtube.com/@HighFidelityTravel" target="_blank" rel="noopener">YouTube · High Fidelity Travel</a>
+          <a href="https://www.instagram.com/socialfilms.world/" target="_blank" rel="noopener">Instagram @socialfilms.world</a>
+          <a href="https://www.linkedin.com/company/social-films-world/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Reel player">
+  <button class="pbtn pclose" id="pClose" type="button" aria-label="Close player">✕</button>
+  <button class="pbtn pprev" id="pPrev" type="button" aria-label="Previous reel">←</button>
+  <div class="pbox"><video id="pVideo" controls playsinline></video><div class="pmeta"><b id="pTitle"></b><span id="pPlace"></span><a id="pIg" href="#" target="_blank" rel="noopener">View on Instagram ↗</a></div></div>
+  <button class="pbtn pnext" id="pNext" type="button" aria-label="Next reel">→</button>
+</div>
+<footer><div class="wrap"><span>© 2026 Social Films · Montréal, Canada</span><span>Audience figures as of November 2026</span></div></footer>
+
+<script>
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var btn=this, txt=document.getElementById('email').textContent;
+  function done(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1800)}
+  function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press ⌘C'}
+  try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(e){fallback()}
+});
+
+(function(){
+  var reels=[].slice.call(document.querySelectorAll('.reel')), rail=document.getElementById('rail');
+  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  reels.forEach(function(r){
+    var v=r.querySelector('video');
+    if(fine){
+      r.addEventListener('mouseenter',function(){var p=v.play();if(p&&p.then)p.then(function(){r.classList.add('previewing')},function(){});});
+      r.addEventListener('mouseleave',function(){v.pause();r.classList.remove('previewing')});
+    }
+    r.addEventListener('click',function(){v.pause();r.classList.remove('previewing');open(+r.dataset.i)});
+  });
+  function step(d){rail.scrollBy({left:d*rail.clientWidth*0.8,behavior:'smooth'})}
+  document.getElementById('rPrev').onclick=function(){hold(4000);step(-1)};
+  document.getElementById('rNext').onclick=function(){hold(4000);step(1)};
+  /* Auto-scroll: drifts slowly, pauses on hover, touch, focus or while the player is open, loops at the end */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pos=rail.scrollLeft, hovering=false, until=0, visible=true, lastT=0, SPEED=28;
+  function hold(ms){until=Math.max(until,performance.now()+ms)}
+  rail.addEventListener('mouseenter',function(){hovering=true});
+  rail.addEventListener('mouseleave',function(){hovering=false});
+  rail.addEventListener('touchstart',function(){hold(5000)},{passive:true});
+  rail.addEventListener('wheel',function(){hold(4000)},{passive:true});
+  rail.addEventListener('focusin',function(){hold(6000)});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(rail)}
+  function tick(t){
+    var dt=lastT?Math.min(t-lastT,100):0; lastT=t;
+    if(Math.abs(rail.scrollLeft-Math.round(pos))>2){pos=rail.scrollLeft}
+    var max=rail.scrollWidth-rail.clientWidth;
+    if(!reduce&&visible&&!hovering&&pl.hidden&&t>until&&max>0){
+      if(pos>=max-1){hold(1800);setTimeout(function(){rail.scrollTo({left:0,behavior:'smooth'});pos=0;hold(1200)},1500)}
+      else{pos=Math.min(max,pos+SPEED*dt/1000);rail.scrollLeft=pos}
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  var pl=document.getElementById('player'),pv=document.getElementById('pVideo'),cur=0,last=null;
+  function load(i){cur=(i+reels.length)%reels.length;var r=reels[cur];
+    pv.src=r.dataset.src;pv.poster=r.querySelector('video').getAttribute('poster');
+    document.getElementById('pTitle').textContent=r.querySelector('.rt').textContent;
+    document.getElementById('pPlace').textContent=r.querySelector('.rp').textContent;
+    document.getElementById('pIg').href=r.dataset.ig;
+    pv.muted=false;var p=pv.play();if(p&&p.catch)p.catch(function(){});}
+  function open(i){last=document.activeElement;pl.hidden=false;document.body.style.overflow='hidden';load(i);document.getElementById('pClose').focus();}
+  function close(){pv.pause();pv.removeAttribute('src');pv.load();pl.hidden=true;document.body.style.overflow='';if(last)last.focus();}
+  document.getElementById('pClose').onclick=close;
+  document.getElementById('pPrev').onclick=function(){load(cur-1)};
+  document.getElementById('pNext').onclick=function(){load(cur+1)};
+  pl.addEventListener('click',function(e){if(e.target===pl)close()});
+  document.addEventListener('keydown',function(e){if(pl.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')load(cur+1);if(e.key==='ArrowLeft')load(cur-1);});
+})();
+</script>
+</body>
+</html>
