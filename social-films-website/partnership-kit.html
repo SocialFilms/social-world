@@ -261,10 +261,14 @@ img{max-width:100%}
 .rposter{display:none}
 
 /* PDF / print */
-@page{size:1280px 1810px;margin:0}
+@page{size:1280px 1810px;margin:44px 0}
+@page :first{margin-top:0}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  :root{padding:0}
+  :root{padding:0;--bg:#FFFFFF}
+  .why,.lenses,.founder,.work,.menu,.steps,.tiers,.init,.logos,.retreat .wrap,.contact .wrap,.reels-head,.stats{break-inside:avoid}
+  .head,.reels-head,.wgroup{break-after:avoid;break-inside:avoid}
+  .trusted{break-inside:avoid}
   .no-print,.rnav,.player,.rplay,#copyBtn{display:none!important}
   .rail{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;gap:14px}
   .rframe video{display:none}
@@ -462,58 +466,58 @@ img{max-width:100%}
       <div class="rnav"><button type="button" id="rPrev" aria-label="Scroll reels left">←</button><button type="button" id="rNext" aria-label="Scroll reels right">→</button></div>
     </div>
     <div class="rail" id="rail">
-      <button class="reel" type="button" data-i="0" data-src="assets/kit/reels/C_ioVsLuuVb.mp4" data-ig="https://www.instagram.com/p/C_ioVsLuuVb/" aria-label="Play reel: Fiercely strong and resilient">
+      <a class="reel" href="https://www.instagram.com/p/C_ioVsLuuVb/" target="_blank" rel="noopener" data-i="0" data-src="assets/kit/reels/C_ioVsLuuVb.mp4" data-ig="https://www.instagram.com/p/C_ioVsLuuVb/" aria-label="Play reel: Fiercely strong and resilient">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/C_ioVsLuuVb.jpg" src="assets/kit/reels/C_ioVsLuuVb.mp4"></video><img class="rposter" src="assets/kit/reels/C_ioVsLuuVb.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">10K views</span></span>
         <span class="rt">Fiercely strong and resilient</span><span class="rp">Marrakech · Amal nonprofit</span>
-      </button>
-      <button class="reel" type="button" data-i="1" data-src="assets/kit/reels/DOWeDURCCMy.mp4" data-ig="https://www.instagram.com/p/DOWeDURCCMy/" aria-label="Play reel: One eSIM, every border">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/DOWeDURCCMy/" target="_blank" rel="noopener" data-i="1" data-src="assets/kit/reels/DOWeDURCCMy.mp4" data-ig="https://www.instagram.com/p/DOWeDURCCMy/" aria-label="Play reel: One eSIM, every border">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DOWeDURCCMy.jpg" src="assets/kit/reels/DOWeDURCCMy.mp4"></video><img class="rposter" src="assets/kit/reels/DOWeDURCCMy.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">70.1K views</span></span>
         <span class="rt">One eSIM, every border</span><span class="rp">London to Cape Town · Holafly</span>
-      </button>
-      <button class="reel" type="button" data-i="2" data-src="assets/kit/reels/DaOSLtJD3ds.mp4" data-ig="https://www.instagram.com/p/DaOSLtJD3ds/" aria-label="Play reel: Bulgaria shocked me">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/DaOSLtJD3ds/" target="_blank" rel="noopener" data-i="2" data-src="assets/kit/reels/DaOSLtJD3ds.mp4" data-ig="https://www.instagram.com/p/DaOSLtJD3ds/" aria-label="Play reel: Bulgaria shocked me">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DaOSLtJD3ds.jpg" src="assets/kit/reels/DaOSLtJD3ds.mp4"></video><img class="rposter" src="assets/kit/reels/DaOSLtJD3ds.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">7.4K views</span></span>
         <span class="rt">Bulgaria shocked me</span><span class="rp">Bansko, Bulgaria</span>
-      </button>
-      <button class="reel" type="button" data-i="3" data-src="assets/kit/reels/DfN_Mu1O7FB.mp4" data-ig="https://www.instagram.com/p/DfN_Mu1O7FB/" aria-label="Play reel: 20 hours in Old Delhi">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/DfN_Mu1O7FB/" target="_blank" rel="noopener" data-i="3" data-src="assets/kit/reels/DfN_Mu1O7FB.mp4" data-ig="https://www.instagram.com/p/DfN_Mu1O7FB/" aria-label="Play reel: 20 hours in Old Delhi">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DfN_Mu1O7FB.jpg" src="assets/kit/reels/DfN_Mu1O7FB.mp4"></video><img class="rposter" src="assets/kit/reels/DfN_Mu1O7FB.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">96.8K views</span></span>
         <span class="rt">20 hours in Old Delhi</span><span class="rp">Delhi, India · GetYourGuide</span>
-      </button>
-      <button class="reel" type="button" data-i="4" data-src="assets/kit/reels/C9fFdMeOofl.mp4" data-ig="https://www.instagram.com/p/C9fFdMeOofl/" aria-label="Play reel: Summertime in NYC">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/C9fFdMeOofl/" target="_blank" rel="noopener" data-i="4" data-src="assets/kit/reels/C9fFdMeOofl.mp4" data-ig="https://www.instagram.com/p/C9fFdMeOofl/" aria-label="Play reel: Summertime in NYC">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/C9fFdMeOofl.jpg" src="assets/kit/reels/C9fFdMeOofl.mp4"></video><img class="rposter" src="assets/kit/reels/C9fFdMeOofl.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">676K views</span></span>
         <span class="rt">Summertime in NYC</span><span class="rp">New York · Selina Chelsea</span>
-      </button>
-      <button class="reel" type="button" data-i="5" data-src="assets/kit/reels/DfU8YylJlUG.mp4" data-ig="https://www.instagram.com/p/DfU8YylJlUG/" aria-label="Play reel: Muay Thai night at Rajadamnern">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/DfU8YylJlUG/" target="_blank" rel="noopener" data-i="5" data-src="assets/kit/reels/DfU8YylJlUG.mp4" data-ig="https://www.instagram.com/p/DfU8YylJlUG/" aria-label="Play reel: Muay Thai night at Rajadamnern">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DfU8YylJlUG.jpg" src="assets/kit/reels/DfU8YylJlUG.mp4"></video><img class="rposter" src="assets/kit/reels/DfU8YylJlUG.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">43.2K views</span></span>
         <span class="rt">Muay Thai night at Rajadamnern</span><span class="rp">Bangkok, Thailand · GetYourGuide</span>
-      </button>
-      <button class="reel" type="button" data-i="6" data-src="assets/kit/reels/DaayJE0OIxP.mp4" data-ig="https://www.instagram.com/p/DaayJE0OIxP/" aria-label="Play reel: We&#x27;ve been sleeping on Newfoundland">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/DaayJE0OIxP/" target="_blank" rel="noopener" data-i="6" data-src="assets/kit/reels/DaayJE0OIxP.mp4" data-ig="https://www.instagram.com/p/DaayJE0OIxP/" aria-label="Play reel: We&#x27;ve been sleeping on Newfoundland">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DaayJE0OIxP.jpg" src="assets/kit/reels/DaayJE0OIxP.mp4"></video><img class="rposter" src="assets/kit/reels/DaayJE0OIxP.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">19.4K views</span></span>
         <span class="rt">We&#x27;ve been sleeping on Newfoundland</span><span class="rp">Newfoundland, Canada</span>
-      </button>
-      <button class="reel" type="button" data-i="7" data-src="assets/kit/reels/C3tKV0jrIIt.mp4" data-ig="https://www.instagram.com/p/C3tKV0jrIIt/" aria-label="Play reel: Morocco&#x27;s true treasure">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/C3tKV0jrIIt/" target="_blank" rel="noopener" data-i="7" data-src="assets/kit/reels/C3tKV0jrIIt.mp4" data-ig="https://www.instagram.com/p/C3tKV0jrIIt/" aria-label="Play reel: Morocco&#x27;s true treasure">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/C3tKV0jrIIt.jpg" src="assets/kit/reels/C3tKV0jrIIt.mp4"></video><img class="rposter" src="assets/kit/reels/C3tKV0jrIIt.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">20.7K views</span></span>
         <span class="rt">Morocco&#x27;s true treasure</span><span class="rp">Marrakech · Amal nonprofit</span>
-      </button>
-      <button class="reel" type="button" data-i="8" data-src="assets/kit/reels/Cocj-XoJD2J.mp4" data-ig="https://www.instagram.com/p/Cocj-XoJD2J/" aria-label="Play reel: The Amazon, from Baños">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/Cocj-XoJD2J/" target="_blank" rel="noopener" data-i="8" data-src="assets/kit/reels/Cocj-XoJD2J.mp4" data-ig="https://www.instagram.com/p/Cocj-XoJD2J/" aria-label="Play reel: The Amazon, from Baños">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/Cocj-XoJD2J.jpg" src="assets/kit/reels/Cocj-XoJD2J.mp4"></video><img class="rposter" src="assets/kit/reels/Cocj-XoJD2J.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">20.9K views</span></span>
         <span class="rt">The Amazon, from Baños</span><span class="rp">Ecuador · Selina</span>
-      </button>
-      <button class="reel" type="button" data-i="9" data-src="assets/kit/reels/C0UyP9sv2cI.mp4" data-ig="https://www.instagram.com/p/C0UyP9sv2cI/" aria-label="Play reel: Floating over Morocco">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/C0UyP9sv2cI/" target="_blank" rel="noopener" data-i="9" data-src="assets/kit/reels/C0UyP9sv2cI.mp4" data-ig="https://www.instagram.com/p/C0UyP9sv2cI/" aria-label="Play reel: Floating over Morocco">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/C0UyP9sv2cI.jpg" src="assets/kit/reels/C0UyP9sv2cI.mp4"></video><img class="rposter" src="assets/kit/reels/C0UyP9sv2cI.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">11K views</span></span>
         <span class="rt">Floating over Morocco</span><span class="rp">Marrakech · Ciel d&#x27;Afrique</span>
-      </button>
-      <button class="reel" type="button" data-i="10" data-src="assets/kit/reels/DAR4awvtKuJ.mp4" data-ig="https://www.instagram.com/p/DAR4awvtKuJ/" aria-label="Play reel: Medellín in 20 seconds">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/DAR4awvtKuJ/" target="_blank" rel="noopener" data-i="10" data-src="assets/kit/reels/DAR4awvtKuJ.mp4" data-ig="https://www.instagram.com/p/DAR4awvtKuJ/" aria-label="Play reel: Medellín in 20 seconds">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/DAR4awvtKuJ.jpg" src="assets/kit/reels/DAR4awvtKuJ.mp4"></video><img class="rposter" src="assets/kit/reels/DAR4awvtKuJ.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">13.9K views</span></span>
         <span class="rt">Medellín in 20 seconds</span><span class="rp">Medellín, Colombia</span>
-      </button>
-      <button class="reel" type="button" data-i="11" data-src="assets/kit/reels/CxI-3sQLX9m.mp4" data-ig="https://www.instagram.com/p/CxI-3sQLX9m/" aria-label="Play reel: Home base in Copacabana">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/CxI-3sQLX9m/" target="_blank" rel="noopener" data-i="11" data-src="assets/kit/reels/CxI-3sQLX9m.mp4" data-ig="https://www.instagram.com/p/CxI-3sQLX9m/" aria-label="Play reel: Home base in Copacabana">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/CxI-3sQLX9m.jpg" src="assets/kit/reels/CxI-3sQLX9m.mp4"></video><img class="rposter" src="assets/kit/reels/CxI-3sQLX9m.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">31.3K views</span></span>
         <span class="rt">Home base in Copacabana</span><span class="rp">Rio de Janeiro · Mercure</span>
-      </button>
-      <button class="reel" type="button" data-i="12" data-src="assets/kit/reels/CoswpL5L3SI.mp4" data-ig="https://www.instagram.com/p/CoswpL5L3SI/" aria-label="Play reel: Digital nomad life in Baños">
+      </a>
+      <a class="reel" href="https://www.instagram.com/p/CoswpL5L3SI/" target="_blank" rel="noopener" data-i="12" data-src="assets/kit/reels/CoswpL5L3SI.mp4" data-ig="https://www.instagram.com/p/CoswpL5L3SI/" aria-label="Play reel: Digital nomad life in Baños">
         <span class="rframe"><video muted loop playsinline preload="none" poster="assets/kit/reels/CoswpL5L3SI.jpg" src="assets/kit/reels/CoswpL5L3SI.mp4"></video><img class="rposter" src="assets/kit/reels/CoswpL5L3SI.jpg" alt=""><span class="rplay" aria-hidden="true"></span><span class="rv">19.5K views</span></span>
         <span class="rt">Digital nomad life in Baños</span><span class="rp">Ecuador · Selina</span>
-      </button>
+      </a>
     </div>
   </div>
 </section>
@@ -646,7 +650,7 @@ img{max-width:100%}
   </div>
 </section>
 
-<section style="padding-top:0">
+<section class="trusted" style="padding-top:0">
   <div class="wrap">
     <div class="head">
       <p class="label">Trusted by 30+ brands and causes</p>
@@ -707,7 +711,7 @@ document.getElementById('copyBtn').addEventListener('click', function(){
       r.addEventListener('mouseenter',function(){var p=v.play();if(p&&p.then)p.then(function(){r.classList.add('previewing')},function(){});});
       r.addEventListener('mouseleave',function(){v.pause();r.classList.remove('previewing')});
     }
-    r.addEventListener('click',function(){v.pause();r.classList.remove('previewing');open(+r.dataset.i)});
+    r.addEventListener('click',function(e){e.preventDefault();v.pause();r.classList.remove('previewing');open(+r.dataset.i)});
   });
   function step(d){rail.scrollBy({left:d*rail.clientWidth*0.8,behavior:'smooth'})}
   document.getElementById('rPrev').onclick=function(){hold(4000);step(-1)};
