@@ -284,3 +284,78 @@
   show(0);
   restart();
 })();
+
+/* Social Films — Work page: Shorts carousel (hover preview, slow auto-drift, full-screen player) */
+(function () {
+  "use strict";
+  var rail = document.getElementById("shortsRail");
+  if (!rail) return;
+  var reels = [].slice.call(rail.querySelectorAll("button.short"));
+  /* One hidden copy of the set follows the originals, so the drift loops seamlessly with no rewind */
+  reels.forEach(function (r) {
+    var c = r.cloneNode(true);
+    c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; c.classList.add("short--copy");
+    rail.appendChild(c);
+  });
+  var setW = 0;
+  function measure() { var first = rail.querySelector(".short--copy"); setW = first ? first.offsetLeft - reels[0].offsetLeft : 0; }
+  measure(); window.addEventListener("resize", measure);
+  var pl = document.getElementById("sPlayer"), pv = document.getElementById("spVideo"), cur = 0, last = null;
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  rail.querySelectorAll(".short").forEach(function (r) {
+    var v = r.querySelector("video");
+    if (fine && v) {
+      r.addEventListener("mouseenter", function () { var p = v.play(); if (p && p.then) p.then(function () { r.classList.add("previewing"); }, function () {}); });
+      r.addEventListener("mouseleave", function () { v.pause(); r.classList.remove("previewing"); });
+    }
+    if (v) r.addEventListener("click", function () { v.pause(); r.classList.remove("previewing"); open(+r.dataset.i); });
+  });
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pos = rail.scrollLeft, hovering = false, until = 0, visible = true, lastT = 0, SPEED = 26;
+  function hold(ms) { until = Math.max(until, performance.now() + ms); }
+  function step(d) {
+    hold(4000);
+    if (setW && d < 0 && rail.scrollLeft < rail.clientWidth) { rail.scrollLeft += setW; pos = rail.scrollLeft; }
+    if (setW && d > 0 && rail.scrollLeft >= setW) { rail.scrollLeft -= setW; pos = rail.scrollLeft; }
+    rail.scrollBy({ left: d * rail.clientWidth * 0.8, behavior: "smooth" });
+  }
+  document.getElementById("sPrev").onclick = function () { step(-1); };
+  document.getElementById("sNext").onclick = function () { step(1); };
+  rail.addEventListener("mouseenter", function () { hovering = true; });
+  rail.addEventListener("mouseleave", function () { hovering = false; });
+  rail.addEventListener("touchstart", function () { hold(5000); }, { passive: true });
+  rail.addEventListener("wheel", function () { hold(4000); }, { passive: true });
+  rail.addEventListener("focusin", function () { hold(6000); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(rail);
+  function tick(t) {
+    var dt = lastT ? Math.min(t - lastT, 100) : 0; lastT = t;
+    if (Math.abs(rail.scrollLeft - Math.round(pos)) > 2) pos = rail.scrollLeft;
+    if (!reduce && visible && !hovering && pl.hidden && t > until && setW > 0) {
+      pos += SPEED * dt / 1000;
+      if (pos >= setW) pos -= setW;   // copies look identical, so the jump back is invisible
+      rail.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  function load(i) {
+    cur = (i + reels.length) % reels.length; var r = reels[cur];
+    pv.src = r.dataset.src; pv.poster = r.querySelector("video").getAttribute("poster");
+    document.getElementById("spTitle").textContent = r.querySelector(".st").textContent;
+    document.getElementById("spPlace").textContent = r.querySelector(".sp").textContent;
+    document.getElementById("spIg").href = r.dataset.ig;
+    pv.muted = false; var p = pv.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function open(i) { last = document.activeElement; pl.hidden = false; document.body.style.overflow = "hidden"; load(i); document.getElementById("spClose").focus(); }
+  function close() { pv.pause(); pv.removeAttribute("src"); pv.load(); pl.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); }
+  document.getElementById("spClose").onclick = close;
+  document.getElementById("spPrev").onclick = function () { load(cur - 1); };
+  document.getElementById("spNext").onclick = function () { load(cur + 1); };
+  pl.addEventListener("click", function (e) { if (e.target === pl) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (pl.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") load(cur + 1);
+    if (e.key === "ArrowLeft") load(cur - 1);
+  });
+})();

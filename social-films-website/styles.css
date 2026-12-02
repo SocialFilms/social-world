@@ -683,3 +683,40 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 /* Breathing room: eyebrow label above section titles, and the arrow between the funding cards and result box */
 .eyebrow + .studio-h { margin-top: 16px; }
 .pathways-join { margin: 14px 0; }
+
+/* Work page — Shorts carousel (vertical reels, hover to preview, click to play) */
+.shorts { display: grid; gap: 12px; padding: 8px 0 clamp(40px,5vw,64px); }
+.shorts-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 0 var(--gutter); }
+.shorts-nav { display: flex; gap: 8px; }
+.shorts-nav button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: #1F1F1F; color: var(--ink); font-size: 18px; cursor: pointer; }
+.shorts-nav button:hover { border-color: var(--yellow); color: var(--yellow); }
+.shorts-rail { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(150px, 16vw, 210px); gap: 14px; overflow-x: auto; padding: 6px var(--gutter) 14px; scrollbar-width: none; }
+.shorts-rail::-webkit-scrollbar { display: none; }
+.short { all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: start; gap: 4px; min-width: 0; color: var(--ink); text-decoration: none; }
+.sframe { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--tile); transition: transform .25s ease; }
+.short:hover .sframe { transform: translateY(-3px); }
+.sframe video, .sframe img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.splay { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: rgba(20,20,20,.55); backdrop-filter: blur(4px); transition: opacity .25s; }
+.splay::after { content: ""; position: absolute; left: 19px; top: 15px; border-left: 15px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.short.previewing .splay { opacity: 0; }
+.st { font-weight: 700; font-size: 15px; line-height: 1.25; margin-top: 8px; }
+.sp { font-size: 13px; color: var(--muted); }
+.short:focus-visible .sframe { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.splayer { position: fixed; inset: 0; z-index: 200; background: rgba(10,10,10,.94); display: grid; place-items: center; padding: calc(env(safe-area-inset-top,0px) + 60px) 16px calc(env(safe-area-inset-bottom,0px) + 24px); }
+.splayer[hidden] { display: none; }
+.spbox { display: grid; gap: 12px; justify-items: center; max-height: 100%; }
+.spbox video { height: min(78vh, calc(100vh - 180px)); max-width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; object-fit: contain; }
+.spmeta { color: #fff; text-align: center; display: grid; gap: 2px; }
+.spmeta b { font-size: 18px; }
+.spmeta span { color: var(--muted); font-size: 14px; }
+.spmeta a { color: var(--yellow); font-size: 14px; text-decoration: none; }
+.spbtn { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+.spbtn:hover { background: rgba(255,255,255,.22); }
+.spclose { top: calc(env(safe-area-inset-top,0px) + 12px); right: 16px; }
+.spprev { left: 16px; top: 50%; }
+.spnext { right: 16px; top: 50%; }
+@media (max-width: 760px) {
+  .shorts-nav { display: none; }
+  .shorts-rail { grid-auto-columns: 40vw; gap: 10px; }
+  .spprev, .spnext { top: auto; bottom: calc(env(safe-area-inset-bottom,0px) + 16px); }
+}
