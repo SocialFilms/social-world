@@ -860,3 +860,6 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 .missions-block--short .mission .featured-copy { padding-top: clamp(28px, 4vw, 48px); padding-bottom: clamp(28px, 4vw, 48px); }
 @media (max-width: 760px) { .missions-block--short .mission { min-height: 0; } .missions-block--short .mission .featured-copy { padding-top: 64px; } }
 .mission .meta .status { color: var(--yellow); font-weight: 700; }
+
+/* Creator Collective stands out in the main menu */
+#site-menu > a[href="creators.html"], #site-menu > a[href="creators.html"]:hover { color: var(--yellow); }
