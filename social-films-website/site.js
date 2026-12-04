@@ -118,7 +118,7 @@
     window.addEventListener('hashchange', openFromAddress);
   }
 
-  // ── Work page film row: on phones it scrolls by itself, like the home page row ──
+  // ── Work page film row: on phones it loops when you swipe (no auto-scroll) ──
   var row = document.querySelector('.shelf-row');
   if (row) {
     var originals = Array.prototype.slice.call(row.children);
@@ -134,32 +134,14 @@
       });
     }
     var phone = window.matchMedia('(max-width: 760px)');
-    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var setW = 0, rowPos = 0, rowLast = 0, rowPaused = 0;
+    var setW = 0;
     var measureRow = function () { setW = phone.matches ? row.children[originals.length].offsetLeft - originals[0].offsetLeft : 0; };
-    var hold = function (ms) { rowPaused = Date.now() + ms; };
     measureRow();
     window.addEventListener('resize', measureRow);
-    row.addEventListener('touchstart', function () { hold(4000); }, { passive: true });
-    row.addEventListener('touchmove', function () { hold(4000); }, { passive: true });
     row.addEventListener('scroll', function () {
-      if (Math.abs(row.scrollLeft - rowPos) > 2) {
-        if (setW && row.scrollLeft >= setW * 2) row.scrollLeft -= setW;
-        else if (setW && row.scrollLeft < 1) row.scrollLeft += setW;
-        rowPos = row.scrollLeft;
-      }
+      if (setW && row.scrollLeft >= setW * 2) row.scrollLeft -= setW;
+      else if (setW && row.scrollLeft < 1) row.scrollLeft += setW;
     }, { passive: true });
-    var step = function (t) {
-      var dt = rowLast ? Math.min(t - rowLast, 100) / 1000 : 0;
-      rowLast = t;
-      if (setW && !calm && Date.now() > rowPaused) {
-        rowPos += 24 * dt;
-        if (rowPos >= setW * 2) rowPos -= setW;
-        row.scrollLeft = rowPos;
-      }
-      requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
   }
 
   // ── Category filter (Work page) ──────────────────────
@@ -285,7 +267,7 @@
   restart();
 })();
 
-/* Social Films — Work page: Shorts carousel (hover preview, slow auto-drift, full-screen player) */
+/* Social Films — Work page: Shorts carousel (hover preview, slow auto-drift on computers only, full-screen player) */
 (function () {
   "use strict";
   var rail = document.getElementById("shortsRail");
@@ -311,6 +293,7 @@
     if (v) r.addEventListener("click", function () { v.pause(); r.classList.remove("previewing"); open(+r.dataset.i); });
   });
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var phone = window.matchMedia("(max-width: 760px)");   // no auto-drift on phones
   var pos = rail.scrollLeft, hovering = false, until = 0, visible = true, lastT = 0, SPEED = 26;
   function hold(ms) { until = Math.max(until, performance.now() + ms); }
   function step(d) {
@@ -357,7 +340,7 @@
   function tick(t) {
     var dt = lastT ? Math.min(t - lastT, 100) : 0; lastT = t;
     if (Math.abs(rail.scrollLeft - Math.round(pos)) > 2) pos = rail.scrollLeft;
-    if (!reduce && visible && !hovering && pl.hidden && t > until && setW > 0) {
+    if (!reduce && !phone.matches && visible && !hovering && pl.hidden && t > until && setW > 0) {
       pos += SPEED * dt / 1000;
       if (pos >= setW) pos -= setW;   // copies look identical, so the jump back is invisible
       rail.scrollLeft = pos;
