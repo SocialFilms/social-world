@@ -53,16 +53,16 @@ function creator(d, first, name) {
       html: wrap(`${h1(`Thanks for applying, ${esc(first)}!`)}
         ${p("We&rsquo;re so glad you reached out. Your application to the Social Films Creator Collective has landed safely with our team.")}
         ${h2("What happens next")}
-        ${p("We review every application alongside our upcoming missions. When your skills and preferred regions line up with a story, we&rsquo;ll reach out with details. Depending on the mission, opportunities are hosted or paid.")}
+        ${p("We review every application alongside our upcoming missions. When your skills line up with a mission, we&rsquo;ll reach out with details. Depending on the mission, opportunities are hosted or paid.")}
         ${p(`In the meantime, take a look at the stories we&rsquo;ve been telling at ${a(`${SITE}/work`, "socialfilms.world/work")}.`)}
         ${p("Questions? Just reply to this email.")}
         ${sign("Shoot with empathy.")}`),
-      text: `Thanks for applying, ${first}!\n\nWe're so glad you reached out. Your application to the Social Films Creator Collective has landed safely with our team.\n\nWHAT HAPPENS NEXT\nWe review every application alongside our upcoming missions. When your skills and preferred regions line up with a story, we'll reach out with details. Depending on the mission, opportunities are hosted or paid.\n\nIn the meantime, take a look at the stories we've been telling at ${SITE}/work\n\nQuestions? Just reply to this email.\n\nShoot with empathy.`,
+      text: `Thanks for applying, ${first}!\n\nWe're so glad you reached out. Your application to the Social Films Creator Collective has landed safely with our team.\n\nWHAT HAPPENS NEXT\nWe review every application alongside our upcoming missions. When your skills line up with a mission, we'll reach out with details. Depending on the mission, opportunities are hosted or paid.\n\nIn the meantime, take a look at the stories we've been telling at ${SITE}/work\n\nQuestions? Just reply to this email.\n\nShoot with empathy.`,
     },
     notify: {
       subject: `New Creator Collective application: ${name || "(no name)"}`,
       html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Creator Collective application</h1>
-        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Name", name)}${row("Email", d.email)}${row("Creator type", types)}${row("Preferred regions", d.regions)}${row("Portfolio", d.portfolio)}${row("Video resume", d["video-resume"])}${row("Why join", d.why)}</table>`),
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Name", name)}${row("Email", d.email)}${row("Creator type", types)}${row("Mission", d.mission)}${d.regions ? row("Where they want to film", d.regions) : ""}${row("Portfolio", d.portfolio)}${row("Video resume", d["video-resume"])}${row("Why join", d.why)}</table>`),
     },
   };
 }

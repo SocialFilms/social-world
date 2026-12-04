@@ -9,7 +9,7 @@
 <meta name="description" content="The Social Films Creator Collective is a creator program funded by the Social Films Initiative, offering hosted and paid opportunities on Initiative missions.">
 <meta name="theme-color" content="#141414">
 <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=71">
+<link rel="stylesheet" href="styles.css?v=73">
 </head>
 <body>
 
@@ -69,7 +69,52 @@
         <div class="offer"><div class="offer-t">Hosted</div><p>Join a mission with your time on the ground covered.</p><p class="offer-list"><strong>Included:</strong> meals, accommodation and local transport<br><strong>Not included:</strong> airfare and insurance</p></div>
         <div class="offer"><div class="offer-t">Paid</div><p>Paid roles on missions and productions, matched to your skills and experience.</p></div>
       </div>
-      <h3 class="steps-h">How it works</h3>
+    </div>
+  </section>
+
+  <section class="missions-block missions-block--short" aria-labelledby="missions-h">
+    <div class="wrap-g">
+      <h2 id="missions-h" class="studio-h">Upcoming missions</h2>
+    </div>
+    <div class="mission-carousel" aria-roledescription="carousel" aria-label="Upcoming missions">
+    <div class="mc-track">
+      <div class="mission mc-slide" role="group" aria-roledescription="slide" aria-label="1 of 2" data-mission="Nepal: Behind every summit, a community (2027)">
+        <img src="assets/home/nepal-everest.jpg" alt="Mount Everest lit by golden sunrise light, Nepal" loading="lazy">
+        <div class="shade-x"></div>
+        <div class="shade-y"></div>
+        <div class="featured-copy">
+          <h3 class="h-xl">Behind every summit, a community</h3>
+          <div class="meta"><span class="tag">PRE-PLANNING</span><span>Nepal</span><span class="dot" aria-hidden="true">·</span><span>Documentary</span><span class="dot" aria-hidden="true">·</span><span>2027</span></div>
+          <p class="lede">Every year, thousands of travellers visit Nepal for the adventure of a lifetime, but the local communities who make these journeys possible are too often left out of the story. Join us as we meet the people who make our favourite destinations unforgettable.</p>
+          <div class="actions">
+            <a class="btn btn--md btn-white" href="#apply" data-apply-mission>Apply for this mission</a>
+            <span class="seats">Hosted</span>
+          </div>
+        </div>
+      </div>
+      <div class="mission mc-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" data-mission="South Africa: The guardians of the wild (2027)">
+        <img src="assets/home/black-mambas-rhinos.jpg" alt="A white rhino and her calf walking through the bush, South Africa" loading="lazy">
+        <div class="shade-x"></div>
+        <div class="shade-y"></div>
+        <div class="featured-copy">
+          <h3 class="h-xl">The guardians of the wild</h3>
+          <div class="meta"><span class="tag">PRE-PLANNING</span><span>South Africa</span><span class="dot" aria-hidden="true">·</span><span>Documentary</span><span class="dot" aria-hidden="true">·</span><span>2027</span></div>
+          <p class="lede">Meet the anti-poaching rangers on the front line in South Africa: people from local communities who patrol the bush every day to protect rhinos, and teach the next generation why wildlife is worth protecting.</p>
+          <div class="actions">
+            <a class="btn btn--md btn-white" href="#apply" data-apply-mission>Apply for this mission</a>
+            <span class="seats">Hosted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="mc-arrow mc-prev" type="button" aria-label="Previous mission"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="mc-arrow mc-next" type="button" aria-label="Next mission"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </section>
+
+  <section class="section--pad section--tight-top" aria-labelledby="steps-h">
+    <div class="wrap">
+      <h3 id="steps-h" class="steps-h">How it works</h3>
       <ol class="pathways pathways--steps">
         <li><div class="pathway-n">1</div><div class="pathway-t">Apply</div><p>Tell us who you are and why this work matters to you.</p></li>
         <li><div class="pathway-n">2</div><div class="pathway-t">Sit tight</div><p>We review your work alongside our upcoming missions.</p></li>
@@ -103,14 +148,22 @@
           <span class="checks-err" hidden>Choose at least one.</span>
           <label class="field other-field" hidden><span>Please specify</span><input type="text" name="creator-other" placeholder="e.g. Sound recordist"></label>
         </fieldset>
-        <div class="field tags-field" data-tags>
-          <label for="region-input">Preferred regions <em>(optional)</em></label>
+        <label class="field"><span>Which mission would you like to join?</span>
+          <select name="mission" required data-mission-select>
+            <option value="" disabled selected>Choose one</option>
+            <option value="Any upcoming mission">Any upcoming mission</option>
+            <option value="Somewhere else">Somewhere else</option>
+          </select>
+        </label>
+        <div class="field tags-field" data-tags hidden>
+          <label for="region-input">Where would you like to film?</label>
           <div class="tags-box">
             <ul class="tags-list" aria-label="Selected regions"></ul>
             <input id="region-input" type="text" autocomplete="off" placeholder="Start typing a country or region" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="region-options">
           </div>
           <ul id="region-options" class="tags-options" role="listbox" hidden></ul>
           <input type="hidden" name="regions">
+          <span class="checks-err regions-err" hidden>Add at least one country or region.</span>
         </div>
         <label class="field"><span>Portfolio link</span><input type="url" name="portfolio" placeholder="https://" required></label>
         <label class="field"><span>Video resume link <em>(optional)</em></span><input type="url" name="video-resume" placeholder="YouTube, Vimeo or Google Drive link"></label>
@@ -136,6 +189,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=27"></script>
+<script src="site.js?v=28"></script>
 </body>
 </html>

@@ -851,3 +851,11 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
   .crit-ic { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .crit, .crit:hover { transition: none; transform: none; } }
+.tags-field[hidden] { display: none; }
+.section--tight-top { padding-top: 0; }
+.tags-field > label { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
+/* Creators page: a shorter missions slider, closer to "How it works" */
+.missions-block--short { padding-bottom: clamp(8px, 1.5vw, 20px); }
+.missions-block--short .mission { min-height: min(54vh, 480px); }
+.missions-block--short .mission .featured-copy { padding-top: clamp(28px, 4vw, 48px); padding-bottom: clamp(28px, 4vw, 48px); }
+@media (max-width: 760px) { .missions-block--short .mission { min-height: 0; } .missions-block--short .mission .featured-copy { padding-top: 64px; } }

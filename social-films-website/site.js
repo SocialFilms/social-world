@@ -381,6 +381,25 @@
   var err = group.querySelector(".checks-err");
   function showThanks() { form.hidden = true; thanks.hidden = false; }
   if (new URLSearchParams(location.search).get("sent") === "1") showThanks();
+  /* Mission dropdown: lists every slide in the "Upcoming missions" slider, so adding or removing a slide updates it */
+  var missionSel = form.querySelector("[data-mission-select]");
+  var regionsField = form.querySelector("[data-tags]");
+  var regionsErr = form.querySelector(".regions-err");
+  if (missionSel) {
+    var anyOpt = missionSel.querySelector('option[value="Any upcoming mission"]');
+    document.querySelectorAll(".mc-slide[data-mission]").forEach(function (slide) {
+      var o = document.createElement("option");
+      o.value = o.textContent = slide.getAttribute("data-mission");
+      missionSel.insertBefore(o, anyOpt);
+      var btn = slide.querySelector("[data-apply-mission]");
+      if (btn) btn.addEventListener("click", function () { missionSel.value = o.value; missionSel.dispatchEvent(new Event("change")); });
+    });
+    missionSel.addEventListener("change", function () {
+      var other = missionSel.value === "Somewhere else";
+      regionsField.hidden = !other;
+      if (!other && regionsErr) regionsErr.hidden = true;
+    });
+  }
   var otherBox = group.querySelector('input[value="Other"]');
   var otherField = group.querySelector(".other-field");
   var otherInput = otherField && otherField.querySelector("input");
@@ -396,13 +415,19 @@
     e.preventDefault();
     if (!group.querySelector("input[type=checkbox]:checked")) { err.hidden = false; group.querySelector("input").focus(); return; }
     if (!form.reportValidity()) return;
-    var hp = form.elements["sf-hp-check"]; if (hp) hp.value = ""; // browser autofill can fill the hidden spam trap
+    var regions = form.elements.regions;
+    if (missionSel && missionSel.value === "Somewhere else" && regions && !regions.value) {
+      regionsErr.hidden = false; form.querySelector("#region-input").focus(); return;
+    }
+    var data = new FormData(form);
+    if (missionSel && missionSel.value !== "Somewhere else") data.set("regions", "");
+    var hp = form.elements["sf-hp-check"]; if (hp) { hp.value = ""; data.set("sf-hp-check", ""); } // browser autofill can fill the hidden spam trap
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = "Sending…"; status.hidden = true;
     fetch("/", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(form)).toString()
+      body: new URLSearchParams(data).toString()
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       showThanks(); thanks.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -429,7 +454,7 @@
   var hidden = root.querySelector('input[type="hidden"]');
   var picked = [], shown = [], active = -1;
   function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
-  function sync() { hidden.value = picked.join("; "); }
+  function sync() { hidden.value = picked.join("; "); var e = root.querySelector(".regions-err"); if (e && picked.length) e.hidden = true; }
   function render() {
     list.innerHTML = "";
     picked.forEach(function (name, i) {
