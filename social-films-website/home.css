@@ -957,5 +957,5 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
 .ftile-more-copy { inset: auto 12px 12px; justify-items: start; text-align: left; gap: 4px; }
 .snapshot { padding-bottom: var(--section-y); }
 
-/* Creator Collective stands out in the main menu */
-#site-menu > a[href="creators.html"], #site-menu > a[href="creators.html"]:hover { color: var(--yellow); }
+/* The Initiative stands out in the main menu */
+#site-menu > a[href="initiative.html"], #site-menu > a[href="initiative.html"]:hover { color: var(--yellow); }

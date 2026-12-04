@@ -861,5 +861,10 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 @media (max-width: 760px) { .missions-block--short .mission { min-height: 0; } .missions-block--short .mission .featured-copy { padding-top: 64px; } }
 .mission .meta .status { color: var(--yellow); font-weight: 700; }
 
-/* Creator Collective stands out in the main menu */
-#site-menu > a[href="creators.html"], #site-menu > a[href="creators.html"]:hover { color: var(--yellow); }
+/* The Initiative stands out in the main menu */
+#site-menu > a[href="initiative.html"], #site-menu > a[href="initiative.html"]:hover { color: var(--yellow); }
+
+/* Contact page: pointer for creators to their own form */
+.form-aside { margin: 0 0 4px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.form-aside a { color: var(--yellow); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.form-aside a:hover { color: var(--yellow-hover); }
