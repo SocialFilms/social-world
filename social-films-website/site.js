@@ -212,6 +212,7 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.reportValidity()) return;
+    var hp = form.elements["sf-hp-check"]; if (hp) hp.value = ""; // browser autofill can fill the hidden spam trap
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = "Sending…"; status.hidden = true;
     fetch("/", {
@@ -412,6 +413,7 @@
     e.preventDefault();
     if (!group.querySelector("input[type=checkbox]:checked")) { err.hidden = false; group.querySelector("input").focus(); return; }
     if (!form.reportValidity()) return;
+    var hp = form.elements["sf-hp-check"]; if (hp) hp.value = ""; // browser autofill can fill the hidden spam trap
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; btn.textContent = "Sending…"; status.hidden = true;
     fetch("/", {
