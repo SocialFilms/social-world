@@ -851,3 +851,108 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
   .bridge-label { top: 0; left: 78px; text-align: left; }
 }
 .path p strong { color: var(--ink); }
+
+/* Find your fit — one-question quiz that routes to the right page */
+.fit { padding: var(--section-y) var(--gutter) 0; display: grid; gap: 16px; }
+.fit .h-lg { margin: 0; }
+.fit-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 8px; }
+.fit-opt { display: flex; align-items: center; gap: 14px; padding: 18px 18px; border-radius: 14px; background: var(--card-grad); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); transition: transform .2s ease, box-shadow .2s ease; }
+.fit-opt:hover { color: var(--ink); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--yellow); }
+.fit-ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,214,10,.12); color: var(--yellow); }
+.fit-t { flex: 1; font-weight: 700; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.2; letter-spacing: -.01em; }
+.fit-unsure { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.fit-unsure a { color: var(--yellow); font-weight: 700; }
+@media (max-width: 1100px) { .fit-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) { .fit-opt { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; } .fit-ic { width: 40px; height: 40px; } .fit-t { flex: none; font-size: 16px; } }
+
+/* What we do — four offerings */
+.offers { padding: var(--section-y) var(--gutter) 0; display: grid; gap: 16px; }
+.offers .h-lg { margin: 0 0 12px; max-width: 18ch; }
+.offers-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.offer-card { padding: 26px 22px; }
+.offer-card:hover { transform: none; box-shadow: inset 0 0 0 1px var(--line); }
+.offer-card p { margin: 0; }
+.offer-card--lead { box-shadow: inset 0 0 0 1px var(--yellow); }
+.offer-card--lead:hover { box-shadow: inset 0 0 0 1px var(--yellow); }
+.offers-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+@media (max-width: 1100px) { .offers-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) { .offers-grid { grid-template-columns: 1fr; } }
+
+/* Initiative band */
+.initiative-band { padding: var(--section-y) var(--gutter) 0; }
+.ini-card { padding: clamp(28px, 4vw, 56px); gap: 14px; }
+.ini-card .kicker { color: rgba(20,20,20,.7); }
+.ini-title { margin: 0; font-weight: 800; font-size: clamp(30px, 3.6vw, 52px); line-height: 1; letter-spacing: -.035em; max-width: 16ch; }
+.ini-card p { margin: 0; max-width: 60ch; font-size: clamp(16px, 1.3vw, 19px); }
+
+/* Services dropdown: the four audience pages */
+.nav-drop > a.nav-svc { display: inline-flex; align-items: center; gap: 5px; }
+.nav-drop.is-active > a.nav-svc { color: var(--yellow); }
+@media (max-width: 900px) { .nav-drop > a.nav-svc { display: flex; width: 100%; } .nav-drop > a.nav-svc .caret { display: none; } }
+/* Gap section: yellow title, white subhead (matches the Nonprofits page) */
+.why-inner .h-lg.why-h { max-width: none; color: var(--yellow); }
+.why-inner p.why-sub { margin-top: -4px; max-width: 40ch; font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--ink, #fff); }
+/* Initiative band: name is the headline, promise underneath */
+.ini-card .ini-title { max-width: none; font-size: clamp(36px, 5vw, 72px); line-height: .95; letter-spacing: -.04em; }
+.ini-card p.ini-sub { margin-top: -2px; font-size: clamp(20px, 2vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: #141414; }
+
+.cases { grid-template-columns: minmax(0, 1fr); }
+/* Homepage featured films: tall poster tiles, same as the Work page */
+.ftile-row { display: grid; grid-template-columns: repeat(4, clamp(160px, 16vw, 230px)); gap: 10px; padding: 6px var(--gutter) 0; }
+.ftile { position: relative; display: block; aspect-ratio: 2 / 3; border: 0; padding: 0; border-radius: 6px; overflow: hidden; background: var(--tile); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: transform .25s ease; box-sizing: border-box; }
+.ftile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ftile-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,0) 60%); }
+.ftile-copy { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 4px; justify-items: start; }
+.ftile-tag { font-size: 10px; font-weight: 800; letter-spacing: .12em; color: var(--yellow); }
+.ftile-title { font-size: clamp(16px, 1.3vw, 19px); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+.ftile:hover, .ftile:focus-visible { transform: scale(1.04); z-index: 2; }
+.ftile:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .ftile-row { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .ftile-row::-webkit-scrollbar { display: none; }
+  .ftile { flex: 0 0 42vw; }
+  .ftile:hover { transform: none; }
+}
+.ftile-actions { padding: 8px var(--gutter) 0; }
+.ftile-row { grid-template-columns: repeat(3, clamp(180px, 19vw, 270px)); }
+/* Watch more sits in the same row as the films on wider screens; below them on phones */
+.ftile-row { grid-template-columns: repeat(3, clamp(180px, 19vw, 270px)) auto; }
+.ftile-more { display: flex; align-items: center; padding-left: clamp(8px, 1.5vw, 20px); }
+.ftile-actions { display: none; }
+@media (max-width: 760px) {
+  .ftile-more { display: none; }
+  .ftile-actions { display: block; }
+}
+/* "Watch more" as a fourth tile: a glimpse of another film behind a yellow wash */
+.ftile-row { grid-template-columns: repeat(4, clamp(170px, 18vw, 260px)); }
+.ftile--more { text-decoration: none; isolation: isolate; }
+.ftile--more img { filter: grayscale(1) contrast(1.1); transform: scale(1.06); transition: transform .6s ease, filter .6s ease; }
+.ftile-more-shade { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,214,10,.92) 0%, rgba(255,214,10,.78) 45%, rgba(20,20,20,.55) 100%); mix-blend-mode: multiply; transition: opacity .4s ease; }
+.ftile-more-shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,20,20,.75) 0%, rgba(20,20,20,0) 55%); }
+.ftile-more-copy { position: absolute; inset: auto 14px 14px; display: grid; gap: 6px; justify-items: start; color: #fff; }
+.ftile-more-ico { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 50%; background: var(--yellow); color: #141414; box-shadow: 0 0 0 0 rgba(255,214,10,.55); animation: ftilePulse 2.4s ease-out infinite; }
+.ftile-more-ico svg { margin-left: 3px; }
+.ftile-more-t { font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.ftile-more-s { font-size: 13px; color: rgba(255,255,255,.8); }
+.ftile--more:hover img, .ftile--more:focus-visible img { transform: scale(1.14); filter: grayscale(.3) contrast(1.05); }
+.ftile--more:hover .ftile-more-shade { opacity: .85; }
+@keyframes ftilePulse { 0% { box-shadow: 0 0 0 0 rgba(255,214,10,.55); } 70% { box-shadow: 0 0 0 14px rgba(255,214,10,0); } 100% { box-shadow: 0 0 0 0 rgba(255,214,10,0); } }
+@media (prefers-reduced-motion: reduce) { .ftile-more-ico { animation: none; } }
+@media (max-width: 760px) {
+  .ftile--more { flex: 0 0 42vw; }
+  .ftile-actions { display: none; }
+}
+/* Watch more tile: black-and-white wash, small centred play button below her face */
+.ftile-more-shade { background: rgba(20,20,20,.25); mix-blend-mode: normal; }
+.ftile-more-shade::after { background: linear-gradient(0deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.6) 32%, rgba(10,10,10,0) 60%); }
+.ftile--more img { filter: grayscale(1) contrast(1.05); object-position: 40% 25% !important; }
+.ftile--more:hover img, .ftile--more:focus-visible img { filter: grayscale(1) contrast(1.1); }
+.ftile-more-copy { inset: auto 12px 16px; justify-items: center; text-align: center; gap: 4px; }
+.ftile-more-ico { width: 36px; height: 36px; margin-bottom: 6px; }
+.ftile-more-ico svg { width: 16px; height: 16px; margin-left: 2px; }
+/* Watch more tile: same type as the other previews (yellow caps tag + white title) */
+.ftile-more-t { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); line-height: 1.2; }
+.ftile-more-s { font-size: clamp(16px, 1.3vw, 19px); font-weight: 700; letter-spacing: -.01em; line-height: 1.15; color: var(--ink); }
+#stories.cases { padding-bottom: 0; }
+.ftile-more-copy { inset: auto 12px 12px; justify-items: start; text-align: left; gap: 4px; }
+.snapshot { padding-bottom: var(--section-y); }

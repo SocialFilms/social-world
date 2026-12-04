@@ -4,6 +4,10 @@
 [build]
   publish = "social-films-website"
 
+# Small server functions (e.g. the Creator Collective thank-you email) live here.
+[functions]
+  directory = "netlify/functions"
+
 # Old domain: send everything on socialfilms.ca (with or without www) to the new site.
 # Old Squarespace page addresses don't exist here, so they all land on the home page.
 # These only take effect once socialfilms.ca is added to this Netlify project as a
@@ -34,26 +38,6 @@
 
 # Old pages and sections, sent to their new homes (2026 revamp).
 [[redirects]]
-  from = "/nonprofits"
-  to = "/initiative"
-  status = 301
-
-[[redirects]]
-  from = "/nonprofits.html"
-  to = "/initiative"
-  status = 301
-
-[[redirects]]
-  from = "/brands"
-  to = "/services"
-  status = 301
-
-[[redirects]]
-  from = "/brands.html"
-  to = "/services"
-  status = 301
-
-[[redirects]]
   from = "/studio"
   to = "/services"
   status = 301
@@ -61,4 +45,15 @@
 [[redirects]]
   from = "/studio.html"
   to = "/services"
+  status = 301
+
+# The About page was retired (Dec 2026).
+[[redirects]]
+  from = "/about"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/about.html"
+  to = "/"
   status = 301

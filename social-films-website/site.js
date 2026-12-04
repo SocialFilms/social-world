@@ -12,7 +12,7 @@
       var id = yt || el.getAttribute('data-vimeo');
       var iframe = document.createElement('iframe');
       iframe.src = yt
-        ? 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&color=white'
+        ? 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&color=white&vq=hd1080'
         : 'https://player.vimeo.com/video/' + id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1';
       iframe.allow = 'autoplay; fullscreen; picture-in-picture';
       iframe.setAttribute('allowfullscreen', '');
@@ -78,7 +78,7 @@
       pv.querySelector('.pv-where').textContent = film.meta;
       pv.querySelector('.pv-desc').textContent = film.desc;
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + film.id + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&color=white';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + film.id + '?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&color=white&vq=hd1080';
       f.allow = 'autoplay; fullscreen; picture-in-picture';
       f.setAttribute('allowfullscreen', '');
       f.title = film.title;
@@ -385,4 +385,125 @@
     if (e.key === "ArrowRight") load(cur + 1);
     if (e.key === "ArrowLeft") load(cur - 1);
   });
+})();
+
+/* Social Films — Creator Collective application (Netlify Forms; a server function emails the confirmation) */
+(function () {
+  "use strict";
+  var form = document.querySelector("form[data-creator-form]");
+  if (!form) return;
+  var thanks = form.parentNode.querySelector(".form-thanks");
+  var status = form.querySelector(".form-status");
+  var group = form.querySelector("[data-required-group]");
+  var err = group.querySelector(".checks-err");
+  function showThanks() { form.hidden = true; thanks.hidden = false; }
+  if (new URLSearchParams(location.search).get("sent") === "1") showThanks();
+  var otherBox = group.querySelector('input[value="Other"]');
+  var otherField = group.querySelector(".other-field");
+  var otherInput = otherField && otherField.querySelector("input");
+  group.addEventListener("change", function () {
+    if (group.querySelector("input[type=checkbox]:checked")) err.hidden = true;
+    if (otherBox && otherField) {
+      otherField.hidden = !otherBox.checked;
+      otherInput.required = otherBox.checked;
+      if (otherBox.checked) otherInput.focus(); else otherInput.value = "";
+    }
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!group.querySelector("input[type=checkbox]:checked")) { err.hidden = false; group.querySelector("input").focus(); return; }
+    if (!form.reportValidity()) return;
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = "Sending…"; status.hidden = true;
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      showThanks(); thanks.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "Apply now";
+      status.hidden = false;
+      status.innerHTML = 'Something went wrong sending your application. Please try again, or email <a href="mailto:info@socialfilms.ca">info@socialfilms.ca</a>.';
+    });
+  });
+})();
+
+/* Social Films — Creator form: preferred regions tag picker (type, pick from the list, add as many as you like) */
+(function () {
+  "use strict";
+  var root = document.querySelector("[data-tags]");
+  if (!root) return;
+  var REGIONS = ["Anywhere", "Africa", "North Africa", "West Africa", "East Africa", "Central Africa", "Southern Africa", "Middle East", "Central Asia", "South Asia", "Southeast Asia", "East Asia", "Oceania", "Pacific Islands", "Europe", "Western Europe", "Eastern Europe", "Scandinavia", "Mediterranean", "North America", "Central America", "Caribbean", "South America", "Latin America", "Arctic"];
+  var COUNTRIES = ["Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo", "Costa Rica", "Côte d’Ivoire", "Croatia", "Cuba", "Cyprus", "Czechia", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Greenland", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Puerto Rico", "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "São Tomé and Príncipe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Türkiye", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"];
+  var ALL = REGIONS.map(function (n) { return { n: n, k: "Region" }; }).concat(COUNTRIES.map(function (n) { return { n: n, k: "" }; }));
+  var input = root.querySelector("#region-input");
+  var list = root.querySelector(".tags-list");
+  var box = root.querySelector(".tags-box");
+  var menu = root.querySelector(".tags-options");
+  var hidden = root.querySelector('input[type="hidden"]');
+  var picked = [], shown = [], active = -1;
+  function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function sync() { hidden.value = picked.join("; "); }
+  function render() {
+    list.innerHTML = "";
+    picked.forEach(function (name, i) {
+      var li = document.createElement("li"); li.className = "tag";
+      li.appendChild(document.createTextNode(name));
+      var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Remove " + name); x.textContent = "×";
+      x.addEventListener("click", function (e) { e.stopPropagation(); picked.splice(i, 1); render(); input.focus(); });
+      li.appendChild(x); list.appendChild(li);
+    });
+    input.placeholder = picked.length ? "Add another" : "Start typing a country or region";
+    sync();
+  }
+  function close() { menu.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; }
+  function open() {
+    var q = norm(input.value.trim());
+    if (!q) { close(); return; }
+    var starts = [], has = [];
+    ALL.forEach(function (o) {
+      if (picked.indexOf(o.n) > -1) return;
+      var n = norm(o.n);
+      if (n.indexOf(q) === 0) starts.push(o); else if (n.indexOf(q) > -1) has.push(o);
+    });
+    shown = starts.concat(has).slice(0, 8);
+    menu.innerHTML = "";
+    if (!shown.length) {
+      var e = document.createElement("li"); e.className = "tags-empty"; e.textContent = "No matches. Try a country or a region like “East Africa”.";
+      menu.appendChild(e);
+    }
+    shown.forEach(function (o, i) {
+      var li = document.createElement("li"); li.id = "region-opt-" + i; li.setAttribute("role", "option");
+      li.textContent = o.n;
+      if (o.k) { var s = document.createElement("small"); s.textContent = o.k; li.appendChild(s); }
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); add(o.n); });
+      menu.appendChild(li);
+    });
+    active = shown.length ? 0 : -1;
+    highlight();
+    menu.hidden = false; input.setAttribute("aria-expanded", "true");
+  }
+  function highlight() {
+    [].forEach.call(menu.querySelectorAll('[role="option"]'), function (li, i) { li.setAttribute("aria-selected", i === active ? "true" : "false"); });
+    if (active > -1) { input.setAttribute("aria-activedescendant", "region-opt-" + active); var el = document.getElementById("region-opt-" + active); if (el) el.scrollIntoView({ block: "nearest" }); }
+    else input.removeAttribute("aria-activedescendant");
+  }
+  function add(name) {
+    if (picked.indexOf(name) === -1) picked.push(name);
+    input.value = ""; close(); render(); input.focus();
+  }
+  input.addEventListener("input", open);
+  input.addEventListener("focus", function () { if (input.value.trim()) open(); });
+  input.addEventListener("blur", function () { setTimeout(close, 100); });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" && !menu.hidden && shown.length) { e.preventDefault(); active = (active + 1) % shown.length; highlight(); }
+    else if (e.key === "ArrowUp" && !menu.hidden && shown.length) { e.preventDefault(); active = (active - 1 + shown.length) % shown.length; highlight(); }
+    else if (e.key === "Enter") { e.preventDefault(); if (!menu.hidden && active > -1) add(shown[active].n); }
+    else if (e.key === "Escape") { close(); }
+    else if (e.key === "Backspace" && !input.value && picked.length) { picked.pop(); render(); }
+  });
+  box.addEventListener("click", function () { input.focus(); });
+  render();
 })();
