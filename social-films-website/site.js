@@ -196,36 +196,35 @@
     });
   }
 
-  // ── Contact form: no backend yet, so hand the inquiry to the visitor's mail app ──
-  document.querySelectorAll('form[data-demo]').forEach(function (form) {
-    // contact.html?topic=initiative (or sponsor, brand…) preselects the topic
-    var want = new URLSearchParams(location.search).get('topic');
-    if (want && form.elements.topic) {
-      var opt = form.elements.topic.querySelector('option[value="' + want + '"]');
-      if (opt) opt.selected = true;
-    }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      var v = function (n) { var f = form.elements[n]; return f ? f.value.trim() : ''; };
-      var label = function (n) { var f = form.elements[n]; return f && f.selectedIndex > 0 ? f.options[f.selectedIndex].text : ''; };
-      var lines = [
-        v('message'), '',
-        '— ' + v('name') + (v('role') ? ', ' + v('role') : ''),
-        v('org') + (v('website') ? ' (' + v('website') + ')' : ''),
-        v('email'), '',
-        'Regarding: ' + (label('topic') || '—'),
-        'Timeline: ' + (label('timeline') || 'Not sure yet'),
-        'Budget: ' + (label('budget') || 'Not sure yet')
-      ];
-      var href = 'mailto:info@socialfilms.ca?subject=' + encodeURIComponent('Project inquiry from ' + v('name') + (v('org') ? ' (' + v('org') + ')' : '')) +
-        '&body=' + encodeURIComponent(lines.join('\n'));
-      window.location.href = href;
-      var note = form.querySelector('.form-note');
-      if (note) {
-        note.innerHTML = 'Your email app should open with the inquiry ready to send. Nothing opened? Write to <a href="mailto:info@socialfilms.ca">info@socialfilms.ca</a>.';
-        note.hidden = false;
-      }
+  // ── Contact form: Netlify Forms saves it; a server function emails the thank-you ──
+  var form = document.querySelector("form[data-project-form]");
+  if (!form) return;
+  // contact.html?topic=initiative (or sponsor, brand…) preselects the topic
+  var want = new URLSearchParams(location.search).get("topic");
+  if (want && form.elements.topic) {
+    var opt = form.elements.topic.querySelector('option[value="' + want + '"]');
+    if (opt) opt.selected = true;
+  }
+  var thanks = form.parentNode.querySelector(".form-thanks");
+  var status = form.querySelector(".form-status");
+  function showThanks() { form.hidden = true; thanks.hidden = false; }
+  if (new URLSearchParams(location.search).get("sent") === "1") showThanks();
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = "Sending…"; status.hidden = true;
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      showThanks(); thanks.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function () {
+      btn.disabled = false; btn.textContent = "Send inquiry";
+      status.hidden = false;
+      status.innerHTML = 'Something went wrong sending your inquiry. Please try again, or email <a href="mailto:info@socialfilms.ca">info@socialfilms.ca</a>.';
     });
   });
 })();
