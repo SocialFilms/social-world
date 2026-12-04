@@ -28,16 +28,16 @@
   // ── Film preview window (Work and Studio pages): opens on click and plays straight away ──
   // One list of films for every page. To add a film, add it here and as a tile in work.html.
   var FILMS = [
-    { id: '1qZLS0R7xnE', title: 'Amal', tag: 'NON-PROFIT', meta: 'Mission film · Marrakech, Morocco',
+    { id: '1qZLS0R7xnE', title: 'Fiercely Strong & Resilient', tag: 'AMAL NONPROFIT', meta: 'Mission film · Marrakech, Morocco',
       desc: 'A mission film for Amal, a non-profit in Marrakech, Morocco.',
       img: 'https://i.ytimg.com/vi/1qZLS0R7xnE/maxresdefault.jpg' },
-    { id: 'lx7WtMI8dM4', title: 'Relais & Châteaux', tag: 'HOSPITALITY', meta: 'Relais & Châteaux × non-profit Pack for a Purpose · Galápagos, Ecuador',
+    { id: 'lx7WtMI8dM4', title: 'Pack for a Purpose', tag: 'RELAIS & CHÂTEAUX', meta: 'Relais & Châteaux × non-profit Pack for a Purpose · Galápagos, Ecuador',
       desc: 'Hospitality meets purpose: Relais & Châteaux and the non-profit Pack for a Purpose, filmed together in the Galápagos, Ecuador.',
       img: 'https://i.ytimg.com/vi/lx7WtMI8dM4/maxresdefault.jpg' },
-    { id: 'adBSNQKS7Aw', title: 'Choices for Youth', tag: 'DOCU-SERIES', meta: 'Canadian Medical Association · St. John’s, Newfoundland',
+    { id: 'adBSNQKS7Aw', title: 'Choices for Youth', tag: 'THE CMA', meta: 'Canadian Medical Association · St. John’s, Newfoundland',
       desc: 'A docu-series with the Canadian Medical Association, filmed in St. John’s, Newfoundland.',
       img: 'assets/home/choices-for-youth.webp' },
-    { id: '3RZTWwOD4mw', title: 'Selina', tag: 'DESTINATION', meta: 'Selina × Amal · Post-earthquake tourism film · Morocco',
+    { id: '3RZTWwOD4mw', title: 'Morocco Post-Earthquake', tag: 'SELINA', meta: 'Selina × Amal · Post-earthquake tourism film · Morocco',
       desc: 'Selina × Amal: a post-earthquake tourism film from Morocco.',
       img: 'assets/home/selina.webp' }
   ];
@@ -319,12 +319,39 @@
     if (setW && d > 0 && rail.scrollLeft >= setW) { rail.scrollLeft -= setW; pos = rail.scrollLeft; }
     rail.scrollBy({ left: d * rail.clientWidth * 0.8, behavior: "smooth" });
   }
-  document.getElementById("sPrev").onclick = function () { step(-1); };
-  document.getElementById("sNext").onclick = function () { step(1); };
+  var sp = document.getElementById("sPrev"), sn = document.getElementById("sNext");
+  if (sp) sp.onclick = function () { step(-1); };
+  if (sn) sn.onclick = function () { step(1); };
   rail.addEventListener("mouseenter", function () { hovering = true; });
   rail.addEventListener("mouseleave", function () { hovering = false; });
   rail.addEventListener("touchstart", function () { hold(5000); }, { passive: true });
   rail.addEventListener("wheel", function () { hold(4000); }, { passive: true });
+  /* Click and drag with the mouse to move through the reels (touch already swipes natively) */
+  var drag = null, dragged = false;
+  rail.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, left: rail.scrollLeft }; dragged = false; hold(4000);
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (!dragged && Math.abs(dx) < 6) return;
+    if (!dragged) { dragged = true; rail.classList.add("dragging"); }
+    var left = drag.left - dx;
+    if (setW) {   // keep looping while dragging past either end
+      while (left >= setW) { left -= setW; drag.left -= setW; }
+      while (left < 0) { left += setW; drag.left += setW; }
+    }
+    rail.scrollLeft = left; pos = left; hold(4000);
+  });
+  window.addEventListener("pointerup", function () {
+    if (!drag) return;
+    drag = null; rail.classList.remove("dragging");
+  });
+  rail.addEventListener("click", function (e) {   // a drag should not also open the video
+    if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+  }, true);
+  rail.addEventListener("dragstart", function (e) { e.preventDefault(); });
   rail.addEventListener("focusin", function () { hold(6000); });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(rail);
   function tick(t) {
