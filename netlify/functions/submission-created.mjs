@@ -2,6 +2,10 @@
 // It sends two emails through Resend (resend.com) for each form:
 //   creator-collective (creators page): a thank-you to the creator + a copy of the application to info@socialfilms.ca
 //   project-inquiry (contact page):    a thank-you to the sender  + a copy of the inquiry to info@socialfilms.ca
+//   work-with-us (Let's Partner quiz):  a thank-you to the sender + a copy of their answers to info@socialfilms.ca
+//   initiative-story (Initiative page, "Submit your story" quiz): same
+//   sponsor-inquiry (Initiative page "Partner with us" quiz, or Funder in the Let's Partner quiz): same
+//   initiative-join (homepage "Join our mission" quiz): same
 // Needs one setting in Netlify (Site configuration > Environment variables):
 //   RESEND_API_KEY  — your Resend API key (never put it in this file)
 // Optional: FROM_EMAIL (default "Social Films <info@socialfilms.ca>"), NOTIFY_EMAIL (default info@socialfilms.ca)
@@ -62,7 +66,7 @@ function creator(d, first, name) {
     notify: {
       subject: `New Creator Collective application: ${name || "(no name)"}`,
       html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Creator Collective application</h1>
-        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Name", name)}${row("Email", d.email)}${row("Creator type", types)}${row("Mission", d.mission)}${d.regions ? row("Where they want to film", d.regions) : ""}${row("Portfolio", d.portfolio)}${row("Video resume", d["video-resume"])}${row("Why join", d.why)}</table>`),
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Name", name)}${row("Email", d.email)}${row("Creator type", types)}${row("Mission", d.mission)}${d.regions ? row("Where they want to film", d.regions) : ""}${row("Portfolio", d.portfolio)}${row("Instagram", d.instagram)}${row("YouTube", d.youtube)}${row("Video resume", d["video-resume"])}${row("Why join", d.why)}</table>`),
     },
   };
 }
@@ -90,7 +94,88 @@ function project(d, first, name) {
   };
 }
 
-const FORMS = { "creator-collective": creator, "project-inquiry": project };
+function quiz(d, first, name) {
+  const who = (d.audience || "").trim();
+  return {
+    thanks: {
+      subject: `Thanks for reaching out, ${first}`,
+      html: wrap(`${h1(`Thanks for reaching out, ${esc(first)}!`)}
+        ${p("We&rsquo;ve received your message and we&rsquo;re excited to learn more about the story you want to tell.")}
+        ${h2("What happens next")}
+        ${p("Our team will read through your answers and get back to you by email to talk next steps.")}
+        ${p(`Want to talk sooner? ${a(CALL, "Book a 30-minute discovery call")} and bring your idea, rough or ready.`)}
+        ${p(`In the meantime, take a look at the stories we&rsquo;ve been telling at ${a(`${SITE}/work`, "socialfilms.world/work")}.`)}
+        ${p("Questions? Just reply to this email.")}`),
+      text: `Thanks for reaching out, ${first}!\n\nWe've received your message and we're excited to learn more about the story you want to tell.\n\nWHAT HAPPENS NEXT\nOur team will read through your answers and get back to you by email to talk next steps.\n\nWant to talk sooner? Book a 30-minute discovery call and bring your idea, rough or ready: ${CALL}\n\nIn the meantime, take a look at the stories we've been telling at ${SITE}/work\n\nQuestions? Just reply to this email.`,
+    },
+    notify: {
+      subject: `New Let's Partner inquiry: ${name || "(no name)"}${(d.org || "").trim() ? `, ${d.org.trim()}` : ""}${who ? ` (${who})` : ""}`,
+      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Let's Partner inquiry</h1>
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Who they are", who)}${d.help ? row("Looking for", d.help) : ""}${d["help-other"] ? row("Other details", d["help-other"]) : ""}${d.about ? row("About them", d.about) : ""}${row("Name", name)}${row("Organization", d.org)}${row("Title", d.title)}${d.website ? row("Website", d.website) : ""}${d.instagram ? row("Instagram", d.instagram) : ""}${d.youtube ? row("YouTube", d.youtube) : ""}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
+    },
+  };
+}
+
+// Thank-you email shared by the quizzes: a headline and an opening line, then the usual next steps.
+function quizThanks(first, title, opening) {
+  return {
+    subject: title.replace(/!$/, ""),
+    html: wrap(`${h1(esc(title))}
+      ${p(opening)}
+      ${h2("What happens next")}
+      ${p("Our team will read through your answers and get back to you by email to talk next steps.")}
+      ${p(`Want to talk sooner? ${a(CALL, "Book a 30-minute discovery call")}.`)}
+      ${p(`In the meantime, take a look at the stories we&rsquo;ve been telling at ${a(`${SITE}/work`, "socialfilms.world/work")}.`)}
+      ${p("Questions? Just reply to this email.")}`),
+    text: `${title}\n\n${opening.replace(/&rsquo;/g, "'")}\n\nWHAT HAPPENS NEXT\nOur team will read through your answers and get back to you by email to talk next steps.\n\nWant to talk sooner? Book a 30-minute discovery call: ${CALL}\n\nIn the meantime, take a look at the stories we've been telling at ${SITE}/work\n\nQuestions? Just reply to this email.`,
+  };
+}
+const withOther = (d, k) => [d[k], d[`${k}-other`] && `(${d[`${k}-other`]})`].filter(Boolean).join(" ");
+
+function story(d, first, name) {
+  const org = (d.org || "").trim();
+  return {
+    thanks: quizThanks(first, `Thanks for sharing your story, ${first}!`,
+      `We&rsquo;ve received your submission${org ? ` for ${esc(org)}` : ""} and we&rsquo;re grateful you trusted us with the work you&rsquo;re leading.`),
+    notify: {
+      subject: `New Initiative story: ${org || name || "(no name)"}`,
+      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Initiative story submission</h1>
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Organization", org)}${row("Where", d.location)}${row("Website / social", d.website)}${row("Their story", d.story)}${row("A film would help them", withOther(d, "goals"))}${row("Funding partner in mind?", d.funding)}${d.funder ? row("Funding partner", d.funder) : ""}${row("Timeline", d.timeline)}${row("Name", name)}${row("Role", d.title)}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
+    },
+  };
+}
+
+function sponsor(d, first, name) {
+  const company = (d.company || "").trim();
+  const existing = !!d["partner-org"];
+  return {
+    thanks: quizThanks(first, `Thanks for your interest in sponsoring a community film, ${first}!`,
+      "We&rsquo;ve received your answers and we&rsquo;re excited to explore how we can bring a community story to life together."),
+    notify: {
+      subject: `New sponsorship inquiry: ${name || "(no name)"}${company ? ` (${company})` : ""}`,
+      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New sponsorship inquiry</h1>
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Wants to sponsor", d["sponsor-type"])}${existing
+          ? `${row("Organization", d["partner-org"])}${row("Their website / social", d["partner-website"])}${row("How they partner today", withOther(d, "relationship"))}${row("Story they'd love told", d["partner-story"])}${row("Fit with their mission", d.alignment)}`
+          : `${row("Cause areas", withOther(d, "causes"))}${row("How they'd connect their brand", d.vision)}`}${row("Timeline", d.timeline)}${row("Budget", [d.budget, d["budget-amount"]].filter(Boolean).join(": "))}${row("Name", name)}${row("Organization / company", company)}${row("Title", d.title)}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
+    },
+  };
+}
+
+function join(d, first, name) {
+  const who = (d.audience || "").trim();
+  const org = (d.org || "").trim();
+  return {
+    thanks: quizThanks(first, `Thanks for joining our mission, ${first}!`,
+      "We&rsquo;ve received your answers and we&rsquo;re excited to explore how you can be part of the Social Films Initiative."),
+    notify: {
+      subject: `New Join our mission inquiry: ${name || "(no name)"}${org ? `, ${org}` : ""}${who ? ` (${who})` : ""}`,
+      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Join our mission inquiry</h1>
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Who they are", who)}${row("They want to", withOther(d, "interest"))}${d["work-with"] ? row("How they'd work with us", d["work-with"]) : ""}${d.funder ? row("Funder", d.funder) : ""}${d.involvement ? row("Involvement", d.involvement) : ""}${row("Project details", d.project)}${d.timeline ? row("Timeline", d.timeline) : ""}${d.budget ? row("Budget", [d.budget, d["budget-amount"]].filter(Boolean).join(": ")) : ""}${row("Name", name)}${row("Email", d.email)}${row("Organization", org)}${row("Role", d.title)}${row("Website", d.website)}${row("Instagram", d.instagram)}${row("YouTube", d.youtube)}${row("Sent from page", d.page)}</table>`),
+    },
+  };
+}
+
+const FORMS = { "creator-collective": creator, "project-inquiry": project, "work-with-us": quiz, "initiative-story": story, "sponsor-inquiry": sponsor, "initiative-join": join };
 
 export const handler = async (event) => {
   const { payload } = JSON.parse(event.body || "{}");

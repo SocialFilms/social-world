@@ -10,7 +10,8 @@
 <meta name="theme-color" content="#141414">
 <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://player.vimeo.com">
-<link rel="stylesheet" href="home.css?v=105">
+<link rel="stylesheet" href="home.css?v=107">
+<link rel="stylesheet" href="quiz.css?v=3">
 </head>
 <body>
 
@@ -26,11 +27,11 @@
     <div class="topbar-left">
       <a class="wordmark" href="index.html">SOCIAL FILMS</a>
       <nav class="topnav" id="site-menu" aria-label="Primary">
-        <a href="work.html">Work</a><div class="nav-drop"><a class="nav-svc" href="services.html" aria-haspopup="true">Services<svg class="caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-drop-menu"><a href="grassroots.html">Grassroots leaders</a><a href="nonprofits.html">Nonprofits &amp; foundations</a><a href="brands.html">Businesses &amp; brands</a></div></div><a href="initiative.html">The Initiative</a><a href="creators.html">Creator Collective</a><a class="menu-book" href="contact.html">Start a Project</a><div class="menu-social" aria-label="Social media"><a href="https://www.instagram.com/socialfilms.world/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a><a href="https://www.youtube.com/@socialfilms-world" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a><a href="https://www.linkedin.com/company/social-films-world/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
+        <a href="work.html">Work</a><div class="nav-drop"><a class="nav-svc" href="services.html" aria-haspopup="true">Services<svg class="caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav-drop-menu"><a href="grassroots.html">Grassroots leaders</a><a href="nonprofits.html">Nonprofits &amp; foundations</a><a href="brands.html">Businesses &amp; brands</a></div></div><a href="initiative.html">The Initiative</a><a href="creators.html">Creator Collective</a><a class="menu-book" href="contact.html" data-quiz-open>Let&rsquo;s Partner</a><div class="menu-social" aria-label="Social media"><a href="https://www.instagram.com/socialfilms.world/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a><a href="https://www.youtube.com/@socialfilms-world" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a><a href="https://www.linkedin.com/company/social-films-world/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
       </nav>
     </div>
     <!-- Instagram, YouTube and LinkedIn icons from Lucide (lucide.dev), ISC licence --><nav class="social social--head" aria-label="Social media"><a href="https://www.instagram.com/socialfilms.world/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a><a href="https://www.youtube.com/@socialfilms-world" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a><a href="https://www.linkedin.com/company/social-films-world/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></nav>
-    <a class="book" href="contact.html">Start a Project</a>
+    <a class="book" href="contact.html" data-quiz-open>Let&rsquo;s Partner</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </header>
   <div class="billboard-copy">
@@ -38,7 +39,7 @@
     <p class="hero-sub">Local stories, global impact</p>
     <p class="lede">We are a production house for impact, combining documentary storytelling with qualitative video intelligence to align funders, organizations and grassroots leaders.</p>
     <div class="actions">
-      <a class="btn btn-white" href="#fit">Work with us</a>
+      <a class="btn btn-yellow" href="contact.html" data-quiz-open>Let&rsquo;s Partner</a>
       <a class="btn btn-grey" href="services.html">Explore our services</a>
     </div>
   </div>
@@ -166,16 +167,7 @@
       <a class="fit-opt" href="brands.html"><span class="fit-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span class="fit-t">Business or brand</span></a>
       <a class="fit-opt" href="creators.html"><span class="fit-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span><span class="fit-t">Creator</span></a>
     </div>
-    <p class="fit-unsure">Not sure? <a href="contact.html">Tell us about your project</a></p>
-  </section>
-
-  <section class="why" aria-labelledby="why-h">
-    <div class="why-inner">
-      <h2 id="why-h" class="h-lg why-h">The impact translation gap</h2>
-      <p class="why-sub">Data shows what happened. Stories show why.</p>
-      <p>Funders and boards speak in KPIs and reports. Grassroots organizations speak in lived experience. When the two don&rsquo;t connect, trust erodes and vital work goes unseen.</p>
-      <p class="why-callout">Video data reporting closes that gap, turning lived community experience into shared strategic clarity.</p>
-    </div>
+    <p class="fit-unsure">Someone else? <a href="contact.html" data-quiz-open data-quiz-start="other">Tell us who you are</a></p>
   </section>
 
   <section id="services" class="offers" aria-labelledby="offers-h">
@@ -203,13 +195,58 @@
     <div class="offers-actions"><a class="btn btn-white" href="services.html">All services</a></div>
   </section>
 
-  <section class="initiative-band" aria-labelledby="ini-h">
-    <a class="path path--yellow ini-card" href="initiative.html">
+  <section class="why" aria-labelledby="why-h">
+    <div class="why-inner">
+      <h2 id="why-h" class="h-lg why-h">The impact translation gap</h2>
+      <p class="why-sub">Data shows what happened. Stories show why.</p>
+      <p>Funders and boards speak in KPIs and reports. Grassroots organizations speak in lived experience. When the two don&rsquo;t connect, trust erodes and vital work goes unseen.</p>
+      <p class="why-callout">Video data reporting closes that gap, turning lived community experience into shared strategic clarity.</p>
+    </div>
+  </section>
+
+  <section id="initiative" class="ini" aria-labelledby="ini-h">
+    <div class="ini-card">
       <h2 id="ini-h" class="ini-title">The Social Films Initiative</h2>
       <p class="ini-sub">Our profits help fund community films.</p>
       <p>Alongside sponsorships and grants, the Initiative funds fully sponsored documentaries, plus training and resources for grassroots leaders.</p>
-      <span class="path-cta">Learn more</span>
-    </a>
+      <a class="ini-more" href="initiative.html">How the Initiative works</a>
+    </div>
+    <div class="ini-missions">
+      <h3 class="ini-missions-h">Upcoming missions</h3>
+      <div class="mission-carousel" aria-roledescription="carousel" aria-label="Upcoming missions">
+      <div class="mc-track">
+        <div class="featured mc-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
+          <img src="assets/home/nepal-everest.jpg" alt="Mount Everest lit by golden sunrise light, Nepal" loading="lazy">
+          <div class="shade-x"></div>
+          <div class="shade-y"></div>
+          <div class="featured-copy">
+            <h3 class="h-xl">Behind every summit, a community</h3>
+            <div class="meta"><span class="tag">PRE-PLANNING</span><span>Nepal</span><span class="dot" aria-hidden="true">·</span><span>Documentary</span><span class="dot" aria-hidden="true">·</span><span>2027</span></div>
+            <p class="lede">Every year, thousands of travellers visit Nepal for the adventure of a lifetime, but the local communities who make these journeys possible are too often left out of the story. Join us as we meet the people who make our favourite destinations unforgettable.</p>
+            <div class="actions"><a class="btn btn--md btn-white" href="initiative.html" data-quiz-open="initiative">Join this mission</a></div>
+          </div>
+        </div>
+        <div class="featured mc-slide" role="group" aria-roledescription="slide" aria-label="2 of 2">
+          <img src="assets/home/black-mambas-rhinos.jpg" alt="A white rhino and her calf walking through the bush, South Africa" loading="lazy">
+          <div class="shade-x"></div>
+          <div class="shade-y"></div>
+          <div class="featured-copy">
+            <h3 class="h-xl">The guardians of the wild</h3>
+            <div class="meta"><span class="tag">PRE-PLANNING</span><span>South Africa</span><span class="dot" aria-hidden="true">·</span><span>Documentary</span><span class="dot" aria-hidden="true">·</span><span>2027</span></div>
+            <p class="lede">Meet the anti-poaching rangers on the front line in South Africa: people from local communities who patrol the bush every day to protect rhinos, and teach the next generation why wildlife is worth protecting.</p>
+            <div class="actions"><a class="btn btn--md btn-white" href="initiative.html" data-quiz-open="initiative">Join this mission</a></div>
+          </div>
+        </div>
+      </div>
+      <button class="mc-arrow mc-prev" type="button" aria-label="Previous mission"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mc-arrow mc-next" type="button" aria-label="Next mission"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="ini-join">
+      <h3 class="ini-join-h">Join our mission</h3>
+      <p>Grassroots organizations, nonprofits, funders, brands and creators: there&rsquo;s a place for you in the Initiative.</p>
+      <a class="btn btn--lg btn-yellow" href="initiative.html" data-quiz-open="initiative">Join our mission</a>
+    </div>
   </section>
 
   <section class="snapshot" aria-labelledby="snap-h">
@@ -232,7 +269,7 @@
       <p>Whether you are commissioning a campaign, bridging an internal stakeholder gap, or sponsoring community storytelling, let&rsquo;s build something meaningful.</p>
       <div class="actions">
         <a class="btn btn--lg btn-yellow" href="https://calendly.com/socialfilms-ca/30min" target="_blank" rel="noopener">Book a discovery call</a>
-        <a class="btn btn--lg btn-grey" href="contact.html">Start a Project</a>
+        <a class="btn btn--lg btn-grey" href="contact.html" data-quiz-open>Let&rsquo;s Partner</a>
       </div>
     </div>
     <footer class="foot">
@@ -253,5 +290,16 @@
 </dialog>
 <script src="home.js?v=13"></script>
 
+<!-- Lets Netlify know about the "Start a Project" quiz form (quiz.js sends the answers) -->
+<form name="work-with-us" data-netlify="true" netlify-honeypot="sf-hp-check" hidden>
+  <input name="sf-hp-check"><input name="audience"><input name="help"><input name="help-other"><textarea name="about"></textarea>
+  <input name="name"><input name="org"><input name="title"><input name="website"><input name="instagram"><input name="youtube"><input name="email"><textarea name="details"></textarea><input name="page">
+</form>
+<form name="initiative-join" data-netlify="true" netlify-honeypot="sf-hp-check" hidden>
+  <input name="sf-hp-check"><input name="audience"><input name="interest"><input name="interest-other"><input name="work-with"><input name="funder">
+  <input name="involvement"><textarea name="project"></textarea><input name="timeline"><input name="budget"><input name="budget-amount">
+  <input name="name"><input name="email"><input name="org"><input name="title"><input name="website"><input name="instagram"><input name="youtube"><input name="page">
+</form>
+<script src="quiz.js?v=16" defer></script>
 </body>
 </html>
