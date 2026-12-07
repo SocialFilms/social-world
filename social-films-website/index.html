@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#141414">
 <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://player.vimeo.com">
-<link rel="stylesheet" href="home.css?v=107">
+<link rel="stylesheet" href="home.css?v=114">
 <link rel="stylesheet" href="quiz.css?v=3">
 </head>
 <body>
@@ -174,22 +174,58 @@
     <div class="kicker kicker--yellow">WHAT WE DO</div>
     <h2 id="offers-h" class="h-lg">Tools for impact storytelling.</h2>
     <div class="offers-grid">
-      <div class="path offer-card offer-card--lead">
-        <div class="kicker kicker--yellow">Flagship</div>
-        <div class="path-title">Social Films</div>
-        <p>Bite-size documentaries made with you, from production through post: mission, fundraising and impact films that align and inspire grassroots leaders, stakeholders and donors.</p>
+      <div class="flip" tabindex="0">
+        <div class="flip-inner">
+          <div class="path offer-card offer-card--lead flip-front">
+            <div class="kicker kicker--yellow">Flagship</div>
+            <div class="path-title">Social Films</div>
+            <p>Bite-size documentaries made with you, from production through post: mission, fundraising and impact films that align and inspire grassroots leaders, stakeholders and donors.</p>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-k">Social Films</div>
+            <div class="flip-back-t">Stories that move people to act.</div>
+            <p>Made with you and your community partners, built for your mission, your donor outreach and showing funders what changed.</p>
+          </div>
+        </div>
       </div>
-      <div class="path offer-card">
-        <div class="path-title">Video Data Reporting</div>
-        <p>Video testimonies, transcripts and easily searchable PDF reports grounded in lived experience, so communities, organizations and funders read the same story.</p>
+      <div class="flip" tabindex="0">
+        <div class="flip-inner">
+          <div class="path offer-card flip-front">
+            <div class="path-title">Video Data Reporting</div>
+            <p>Video testimonies, transcripts and easily searchable PDF reports grounded in lived experience, so communities, organizations and funders read the same story.</p>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-k">Video Data Reporting</div>
+            <div class="flip-back-t">Data shows what happened. Stories show why.</div>
+            <p>Funders speak in KPIs. Communities speak in lived experience. We turn community voices into testimonies, transcripts and reports, so everyone works from the same story.</p>
+          </div>
+        </div>
       </div>
-      <div class="path offer-card">
-        <div class="path-title">Archival Editing</div>
-        <p>We batch-edit your existing footage and find the new stories already sitting in your archive.</p>
+      <div class="flip" tabindex="0">
+        <div class="flip-inner">
+          <div class="path offer-card flip-front">
+            <div class="path-title">Archival Editing</div>
+            <p>We batch-edit your existing footage and find the new stories already sitting in your archive.</p>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-k">Archival Editing</div>
+            <div class="flip-back-t">Your next story is already filmed.</div>
+            <p>We batch-edit the footage you already have and uncover the stories sitting in your archive, with no new shoot needed.</p>
+          </div>
+        </div>
       </div>
-      <div class="path offer-card">
-        <div class="path-title">Consulting</div>
-        <p>Online or on the ground, we work alongside your team and equip you with the tools and know-how to tell your own stories.</p>
+      <div class="flip" tabindex="0">
+        <div class="flip-inner">
+          <div class="path offer-card flip-front">
+            <div class="path-title">Consulting</div>
+            <p>Online or on the ground, we work alongside your team and equip you with the tools and know-how to tell your own stories.</p>
+          </div>
+          <div class="flip-back">
+            <div class="flip-back-k">Consulting</div>
+            <div class="flip-back-t">Tell your own stories.</div>
+            <p>Online or on the ground, we work alongside your team and share the tools and know-how to keep telling your stories on your own.</p>
+          </div>
+        </div>
       </div>
     </div>
     <div class="offers-actions"><a class="btn btn-white" href="services.html">All services</a></div>
@@ -205,15 +241,25 @@
   </section>
 
   <section id="initiative" class="ini" aria-labelledby="ini-h">
-    <div class="ini-card">
-      <h2 id="ini-h" class="ini-title">The Social Films Initiative</h2>
-      <p class="ini-sub">Our profits help fund community films.</p>
-      <p>Alongside sponsorships and grants, the Initiative funds fully sponsored documentaries, plus training and resources for grassroots leaders.</p>
-      <a class="ini-more" href="initiative.html">How the Initiative works</a>
+    <div class="ini-head">
+      <div>
+        <h2 id="ini-h" class="ini-title">The Social Films Initiative</h2>
+        <p class="ini-sub">Our profits help fund community films.</p>
+      </div>
+      <div class="ini-head-r">
+        <p>Alongside sponsorships and grants, the Initiative funds fully sponsored documentaries, plus training and resources for grassroots leaders.</p>
+        <a class="ini-more" href="initiative.html">How the Initiative works <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
     <div class="ini-missions">
-      <h3 class="ini-missions-h">Upcoming missions</h3>
-      <div class="mission-carousel" aria-roledescription="carousel" aria-label="Upcoming missions">
+      <div class="mission-carousel" aria-roledescription="carousel" aria-labelledby="ini-missions-h">
+      <div class="ini-missions-bar">
+        <h3 id="ini-missions-h" class="ini-missions-h">Upcoming missions</h3>
+        <div class="ini-arrows">
+        <button class="mc-arrow mc-prev" type="button" aria-label="Previous mission"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="mc-arrow mc-next" type="button" aria-label="Next mission"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
       <div class="mc-track">
         <div class="featured mc-slide" role="group" aria-roledescription="slide" aria-label="1 of 2">
           <img src="assets/home/nepal-everest.jpg" alt="Mount Everest lit by golden sunrise light, Nepal" loading="lazy">
@@ -238,14 +284,14 @@
           </div>
         </div>
       </div>
-      <button class="mc-arrow mc-prev" type="button" aria-label="Previous mission"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="mc-arrow mc-next" type="button" aria-label="Next mission"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
     <div class="ini-join">
-      <h3 class="ini-join-h">Join our mission</h3>
-      <p>Grassroots organizations, nonprofits, funders, brands and creators: there&rsquo;s a place for you in the Initiative.</p>
-      <a class="btn btn--lg btn-yellow" href="initiative.html" data-quiz-open="initiative">Join our mission</a>
+      <div>
+        <h3 class="ini-join-h">Join our Initiative</h3>
+        <p>Grassroots organizations, nonprofits, funders, brands and creators: there&rsquo;s a place for you in the Initiative.</p>
+      </div>
+      <a class="btn btn--lg btn-yellow" href="initiative.html" data-quiz-open="initiative">Join our Initiative</a>
     </div>
   </section>
 
@@ -288,7 +334,7 @@
   <button class="player-close" type="button" aria-label="Close video">×</button>
   <div class="player-frame"></div>
 </dialog>
-<script src="home.js?v=13"></script>
+<script src="home.js?v=14"></script>
 
 <!-- Lets Netlify know about the "Start a Project" quiz form (quiz.js sends the answers) -->
 <form name="work-with-us" data-netlify="true" netlify-honeypot="sf-hp-check" hidden>

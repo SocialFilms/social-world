@@ -3,7 +3,7 @@
      data-quiz-open            "Let's Partner" quiz (add data-quiz-start="other" to jump to "Someone else")
      data-quiz-open="story"    grassroots "Submit your story" quiz (Initiative page)
      data-quiz-open="sponsor"  funders & brands "Sponsor a community film" quiz (Initiative page)
-     data-quiz-open="initiative"  "Join our mission" quiz (homepage Initiative section)
+     data-quiz-open="initiative"  "Join our Initiative" quiz (homepage Initiative section)
    Answers are saved by Netlify Forms (forms "work-with-us", "initiative-story", "sponsor-inquiry", "initiative-join");
    a server function sends the thank-you emails. Every field a quiz sends must also be listed in the
    hidden form of the same name (index.html / initiative.html), or Netlify drops it.
@@ -162,7 +162,7 @@
   ].concat(only(is("audience", "funder"), SPONSOR), only(general, [NAME, TITLE]), only(function () { return !!HELP[a.audience]; }, [SOCIALS]), only(general, [EMAIL, DETAILS]));
 
 
-  // Social Films Initiative: "Join our mission" (homepage Initiative section)
+  // Social Films Initiative: "Join our Initiative" (homepage Initiative section)
   var INI_AUDIENCES = [
     { v: "grassroots", label: "Grassroots organization", icon: "grassroots" },
     { v: "nonprofit", label: "Nonprofit, NGO or foundation", icon: "nonprofit" },

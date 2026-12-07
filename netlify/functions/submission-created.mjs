@@ -5,7 +5,7 @@
 //   work-with-us (Let's Partner quiz):  a thank-you to the sender + a copy of their answers to info@socialfilms.ca
 //   initiative-story (Initiative page, "Submit your story" quiz): same
 //   sponsor-inquiry (Initiative page "Partner with us" quiz, or Funder in the Let's Partner quiz): same
-//   initiative-join (homepage "Join our mission" quiz): same
+//   initiative-join (homepage "Join our Initiative" quiz): same
 // Needs one setting in Netlify (Site configuration > Environment variables):
 //   RESEND_API_KEY  — your Resend API key (never put it in this file)
 // Optional: FROM_EMAIL (default "Social Films <info@socialfilms.ca>"), NOTIFY_EMAIL (default info@socialfilms.ca)
@@ -165,11 +165,11 @@ function join(d, first, name) {
   const who = (d.audience || "").trim();
   const org = (d.org || "").trim();
   return {
-    thanks: quizThanks(first, `Thanks for joining our mission, ${first}!`,
+    thanks: quizThanks(first, `Thanks for joining our Initiative, ${first}!`,
       "We&rsquo;ve received your answers and we&rsquo;re excited to explore how you can be part of the Social Films Initiative."),
     notify: {
-      subject: `New Join our mission inquiry: ${name || "(no name)"}${org ? `, ${org}` : ""}${who ? ` (${who})` : ""}`,
-      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Join our mission inquiry</h1>
+      subject: `New Join our Initiative inquiry: ${name || "(no name)"}${org ? `, ${org}` : ""}${who ? ` (${who})` : ""}`,
+      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Join our Initiative inquiry</h1>
         <table style="font-size:15px;line-height:1.5;color:#fff">${row("Who they are", who)}${row("They want to", withOther(d, "interest"))}${d["work-with"] ? row("How they'd work with us", d["work-with"]) : ""}${d.funder ? row("Funder", d.funder) : ""}${d.involvement ? row("Involvement", d.involvement) : ""}${row("Project details", d.project)}${d.timeline ? row("Timeline", d.timeline) : ""}${d.budget ? row("Budget", [d.budget, d["budget-amount"]].filter(Boolean).join(": ")) : ""}${row("Name", name)}${row("Email", d.email)}${row("Organization", org)}${row("Role", d.title)}${row("Website", d.website)}${row("Instagram", d.instagram)}${row("YouTube", d.youtube)}${row("Sent from page", d.page)}</table>`),
     },
   };

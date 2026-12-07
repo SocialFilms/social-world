@@ -959,25 +959,48 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
 /* The Initiative stands out in the main menu */
 #site-menu > a[href*="initiative"], #site-menu > a[href*="initiative"]:hover { color: var(--yellow); }
 
-/* Social Films Initiative: intro, upcoming missions and "Join our mission", as one block */
-.ini { display: grid; padding: var(--section-y) var(--gutter) 0; }
-.ini-card { display: grid; justify-items: start; border-radius: 16px 16px 0 0; background: linear-gradient(150deg,#FFE066 0%,#FFD60A 100%); color: #141414; }
-.ini-card p { color: rgba(20,20,20,.75); }
-.ini-more { margin-top: 4px; font-size: 15px; font-weight: 700; color: #141414; text-decoration: underline; text-underline-offset: 4px; }
-.ini-more:hover { color: #141414; text-decoration-thickness: 2px; }
-.ini-missions { position: relative; background: #000; }
-.ini-missions-h { position: absolute; z-index: 2; top: clamp(20px, 3vw, 36px); left: clamp(22px, 4vw, 56px); margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+/* Social Films Initiative: intro, upcoming missions and "Join our mission", as one section */
+.ini { display: grid; gap: clamp(28px, 3.5vw, 44px); padding: var(--section-y) var(--gutter) 0; }
+.ini-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+.ini .ini-title { max-width: 12ch; margin: 0; font-size: clamp(40px, 5.4vw, 80px); font-weight: 800; line-height: .95; letter-spacing: -.04em; color: var(--yellow); }
+.ini .ini-sub { margin: 16px 0 0; font-size: clamp(20px, 2vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+.ini-head-r { display: grid; gap: 16px; justify-items: start; }
+.ini-head-r p { margin: 0; max-width: 46ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: var(--muted); }
+.ini-more { font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); padding-bottom: 2px; }
+.ini-more:hover { color: var(--yellow); border-color: var(--yellow); }
+.ini-missions { border-radius: 16px; overflow: hidden; background: #181818; box-shadow: inset 0 0 0 1px var(--line); }
+.ini-missions-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(20px, 2.5vw, 28px) clamp(22px, 3vw, 40px); }
+.ini-missions-h { margin: 0; font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--ink); }
+.ini-arrows { display: flex; gap: 10px; }
+.ini .ini-arrows .mc-arrow { position: static; transform: none; width: 44px; height: 44px; }
 .ini .mission-carousel { margin: 0; }
-.ini .featured { min-height: min(70vh, 620px); }
-.ini .featured .shade-y { background: linear-gradient(180deg,rgba(20,20,20,.55) 0%,rgba(20,20,20,0) 22%,rgba(20,20,20,0) 55%,#181818 100%); }
-.ini .featured-copy { padding: clamp(64px, 7vw, 96px) clamp(22px, 4vw, 56px) clamp(28px, 4vw, 48px) 72px; }
-.ini-join { display: grid; justify-items: center; gap: 14px; padding: clamp(32px, 5vw, 64px) clamp(22px, 4vw, 56px); border-radius: 0 0 16px 16px; background: #181818; text-align: center; }
-.ini-join-h { margin: 0; font-size: clamp(30px, 3.6vw, 52px); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
-.ini-join p { margin: 0 0 6px; max-width: 46ch; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: var(--muted); }
+.ini .featured { min-height: min(42vh, 360px); }
+.ini .featured .shade-y { background: linear-gradient(180deg,#181818 0%,rgba(24,24,24,0) 20%,rgba(24,24,24,0) 60%,rgba(24,24,24,.6) 100%); }
+.ini .featured-copy { gap: 12px; padding: clamp(20px, 3vw, 36px) clamp(22px, 3vw, 40px) clamp(24px, 3vw, 40px); }
+.ini-join { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; padding: clamp(24px, 3vw, 36px) clamp(22px, 3vw, 40px); border-radius: 16px; background: var(--card-grad, #1b1b1b); box-shadow: inset 0 0 0 1px var(--line); }
+.ini-join-h { margin: 0 0 8px; font-size: clamp(26px, 2.8vw, 40px); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+.ini-join p { margin: 0; max-width: 52ch; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; color: var(--muted); }
+@media (max-width: 860px) {
+  .ini-head { grid-template-columns: 1fr; align-items: start; }
+}
 @media (max-width: 760px) {
   .ini .featured { min-height: 0; }
-  .ini .featured-copy { padding-top: 64px; padding-left: clamp(22px, 4vw, 56px); }
-  .ini .mc-prev { right: calc(clamp(22px, 4vw, 56px) + 42px); } .ini .mc-next { right: clamp(22px, 4vw, 56px); }
-  .ini .mc-arrow { top: 14px; }
-  .ini-missions-h { top: 24px; }
+  .ini .featured-copy { padding-top: 24px; }
+  .ini .ini-arrows .mc-arrow { width: 40px; height: 40px; }
+  .ini-join .btn { width: 100%; justify-content: center; }
 }
+
+/* "Tools for impact storytelling" cards: flip to a yellow side on hover (tap on phones, focus with the keyboard) */
+.flip { perspective: 1400px; border-radius: 16px; cursor: pointer; }
+.flip:focus { outline: none; }
+.flip:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+.flip-inner { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+.flip-front, .flip-back { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.offers .flip .offer-card:hover { transform: none; }
+.flip-back { transform: rotateY(180deg); display: grid; align-content: start; gap: 12px; padding: 26px 22px; border-radius: 16px; background: linear-gradient(150deg,#FFE066 0%,#FFD60A 100%); color: #141414; }
+.flip-back-k { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(20,20,20,.6); }
+.flip-back-t { font-size: clamp(20px, 1.7vw, 24px); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; }
+.flip-back p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(20,20,20,.8); }
+@media (hover: hover) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
+.flip:focus-visible .flip-inner, .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }

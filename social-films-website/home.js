@@ -225,3 +225,11 @@
   show(0);
   restart();
 })();
+
+// ── "Tools for impact storytelling" cards: on touch screens, tap to flip ──
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover: none)').matches) return;
+  document.querySelectorAll('.flip').forEach(function (card) {
+    card.addEventListener('click', function () { card.classList.toggle('is-flipped'); });
+  });
+})();
