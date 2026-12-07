@@ -10,8 +10,9 @@
 <meta name="theme-color" content="#141414">
 <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://player.vimeo.com">
-<link rel="stylesheet" href="home.css?v=121">
+<link rel="stylesheet" href="home.css?v=126">
 <link rel="stylesheet" href="quiz.css?v=3">
+<link rel="stylesheet" href="film-preview.css?v=1">
 </head>
 <body>
 
@@ -126,35 +127,32 @@
   <section id="stories" class="cases" aria-labelledby="cases-h">
     <div class="row-head"><div class="row-intro"><div class="kicker kicker--yellow">FEATURED WORK</div><h2 id="cases-h" class="h-lg">Stories that move people.</h2></div></div>
     <div class="ftile-row">
-      <button class="ftile" type="button" data-youtube="1qZLS0R7xnE" data-title="Fiercely Strong &amp; Resilient">
+      <button class="ftile" type="button" data-film="1qZLS0R7xnE">
         <img src="https://i.ytimg.com/vi/1qZLS0R7xnE/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
         <span class="ftile-shade" aria-hidden="true"></span>
         <span class="ftile-copy"><span class="ftile-tag">AMAL NONPROFIT</span><span class="ftile-title">Fiercely Strong &amp; Resilient</span></span>
-        <span class="sr-only">Play Fiercely Strong &amp; Resilient</span>
+        <span class="sr-only">Preview Fiercely Strong &amp; Resilient</span>
       </button>
-      <button class="ftile" type="button" data-youtube="lx7WtMI8dM4" data-title="Pack for a Purpose">
+      <button class="ftile" type="button" data-film="lx7WtMI8dM4">
         <img src="https://i.ytimg.com/vi/lx7WtMI8dM4/maxresdefault.jpg" style="object-position:50% 50%" alt="" loading="lazy" width="1280" height="720">
         <span class="ftile-shade" aria-hidden="true"></span>
         <span class="ftile-copy"><span class="ftile-tag">RELAIS &amp; CHÂTEAUX</span><span class="ftile-title">Pack for a Purpose</span></span>
-        <span class="sr-only">Play Pack for a Purpose</span>
+        <span class="sr-only">Preview Pack for a Purpose</span>
       </button>
-      <button class="ftile" type="button" data-youtube="adBSNQKS7Aw" data-title="Choices for Youth">
+      <button class="ftile" type="button" data-film="adBSNQKS7Aw">
         <img src="assets/home/choices-for-youth.webp" style="object-position:52% 50%" alt="" loading="lazy" width="1280" height="720">
         <span class="ftile-shade" aria-hidden="true"></span>
         <span class="ftile-copy"><span class="ftile-tag">THE CMA</span><span class="ftile-title">Choices for Youth</span></span>
-        <span class="sr-only">Play Choices for Youth</span>
+        <span class="sr-only">Preview Choices for Youth</span>
       </button>
-      <a class="ftile ftile--more" href="work.html">
+      <button class="ftile" type="button" data-film="3RZTWwOD4mw">
         <img src="assets/home/selina.webp" style="object-position:40% 50%" alt="" loading="lazy" width="1280" height="720">
-        <span class="ftile-more-shade" aria-hidden="true"></span>
-        <span class="ftile-more-copy">
-          <span class="ftile-more-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
-          <span class="ftile-more-t">Watch more</span>
-          <span class="ftile-more-s">Films, docu-series &amp; shorts</span>
-        </span>
-      </a>
+        <span class="ftile-shade" aria-hidden="true"></span>
+        <span class="ftile-copy"><span class="ftile-tag">SELINA</span><span class="ftile-title">Morocco Post&#8209;Earthquake</span></span>
+        <span class="sr-only">Preview Morocco Post-Earthquake</span>
+      </button>
     </div>
-    <div class="ftile-actions"><a class="btn btn-white" href="work.html">Watch more</a></div>
+    <div class="ftile-actions"><a class="btn btn-see" href="work.html">See our work</a></div>
   </section>
 
   <section id="fit" class="fit" aria-labelledby="fit-h">
@@ -322,6 +320,7 @@
   <div class="player-frame"></div>
 </dialog>
 <script src="home.js?v=14"></script>
+<script src="film-preview.js?v=1"></script>
 
 <!-- Lets Netlify know about the "Start a Project" quiz form (quiz.js sends the answers) -->
 <form name="work-with-us" data-netlify="true" netlify-honeypot="sf-hp-check" hidden>

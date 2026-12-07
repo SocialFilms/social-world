@@ -1021,3 +1021,20 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
 @media (min-width: 1100px) {
   .offers .flip-front { align-content: start; padding-top: 72px; }
 }
+/* Watch more tile: small play button to the right of the text */
+.ftile-more-copy { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.ftile-more-t, .ftile-more-s { grid-column: 1; }
+.ftile-more-ico { grid-column: 2; grid-row: 1 / span 2; width: 30px; height: 30px; margin: 0; align-self: center; }
+.ftile-more-ico svg { width: 13px; height: 13px; }
+@media (max-width: 760px) {
+  .ftile-more-copy { column-gap: 8px; }
+  .ftile-more-ico { width: 26px; height: 26px; }
+  .ftile-more-ico svg { width: 11px; height: 11px; }
+  .ftile-more-s { font-size: 15px; }
+}
+.ftile-more-s .nw { white-space: nowrap; }
+/* "See our work" under Featured work: yellow outlined button, same as the services pages */
+.cases .ftile-actions { display: block; padding: clamp(24px, 3vw, 36px) var(--gutter) 0; }
+.btn-see { height: 56px; padding: 0 34px; font-size: 18px; font-weight: 700; color: var(--yellow); background: transparent; border: 2px solid var(--yellow); border-radius: 4px; transition: background .2s, color .2s; }
+.btn-see:hover { background: var(--yellow); color: var(--bg); }
+@media (max-width: 560px) { .btn-see { box-sizing: border-box; width: 100%; justify-content: center; } }
