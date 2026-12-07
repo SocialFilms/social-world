@@ -165,7 +165,7 @@ function join(d, first, name) {
   const who = (d.audience || "").trim();
   const org = (d.org || "").trim();
   return {
-    thanks: quizThanks(first, `Thanks for joining our Initiative, ${first}!`,
+    thanks: quizThanks(first, `Thanks for your interest in our Initiative, ${first}!`,
       "We&rsquo;ve received your answers and we&rsquo;re excited to explore how you can be part of the Social Films Initiative."),
     notify: {
       subject: `New Join our Initiative inquiry: ${name || "(no name)"}${org ? `, ${org}` : ""}${who ? ` (${who})` : ""}`,

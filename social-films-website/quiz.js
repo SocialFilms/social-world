@@ -51,9 +51,9 @@
     grassroots: { q: "What can we support you with?", sub: "We support grassroots leaders through pro bono projects, funded by your existing funding partners or the Social Films Initiative.",
       opts: ["Social Films: bite-size documentaries", "Becoming an ally of the Social Films Initiative", "Content marketing training & resources", "A specific project or campaign", "I just want to connect"] },
     nonprofit: { q: "What are you looking for?", sub: "Choose all that apply.",
-      opts: ["Social Films: bite-size documentaries for your mission, fundraising or impact", "Video data reporting for your board, funders and stakeholders", "Short-form content", "Content banks", "Archival editing of footage you already have", "Training & consulting so your team can tell its own stories", "Sponsoring a community film through the Initiative", "Something else"] },
+      opts: ["Social Films: bite-size documentaries for your mission, fundraising or impact", "Video data reporting for your board, funders and stakeholders", "Short-form content", "Content banks: high-res drone and camera stills and footage for your campaigns", "Archival editing of footage you already have", "Training & consulting so your team can tell its own stories", "Sponsoring a community film through the Initiative", "Something else"] },
     business: { q: "What can we create for you?", sub: "Choose all that apply.",
-      opts: ["Social Films: bite-size documentaries that put your brand front and centre", "Short-form & social content", "Paid ads", "Brand voices: on-screen talent & voice-overs", "A community campaign with grassroots partners", "Content banks", "Archival editing of footage you already have", "Consulting & training for your team", "Something else"] }
+      opts: ["Social Films: bite-size documentaries that put your brand front and centre", "Short-form & social content", "Paid ads", "Brand voices: on-screen talent & voice-overs", "A community campaign with grassroots partners", "Content banks: high-res drone and camera stills and footage for your campaigns", "Archival editing of footage you already have", "Consulting & training for your team", "Something else"] }
   };
   var TIMELINE = ["As soon as possible", "In the next 3 months", "In 3 to 6 months", "In 6 months or more", "Flexible / not sure yet"];
 
@@ -393,6 +393,7 @@
     if (done || name !== flowName) { a = {}; stepIx = 0; done = false; }   // a finished quiz, or a different one, starts fresh
     flowName = name;
     if (start && name === "partner" && AUDIENCES.some(function (o) { return o.v === start; })) { a.audience = start; stepIx = 1; }
+    else if (name === "partner") stepIx = 0;   // a plain "Let's Partner" button always opens on "Who are you?" (earlier answers are kept)
     document.documentElement.classList.add("quiz-open");
     dlg.showModal(); render();
   }

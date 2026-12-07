@@ -868,3 +868,8 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 .form-aside { margin: 0 0 4px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .form-aside a { color: var(--yellow); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .form-aside a:hover { color: var(--yellow-hover); }
+/* "See our work" button under the service lists (brands + nonprofits pages) */
+.pathways-note--work { margin-top: 32px; }
+.pathways-note a.btn-work { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 34px; font-size: 18px; font-weight: 700; color: var(--yellow); background: transparent; border: 2px solid var(--yellow); border-radius: 4px; transition: background .2s, color .2s; }
+.pathways-note a.btn-work:hover { background: var(--yellow); color: var(--bg); }
+@media (max-width: 560px) { .pathways-note a.btn-work { width: 100%; } }
