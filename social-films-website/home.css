@@ -999,8 +999,25 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
 .offers .flip .offer-card:hover { transform: none; }
 .flip-back { transform: rotateY(180deg); display: grid; align-content: start; gap: 12px; padding: 26px 22px; border-radius: 16px; background: linear-gradient(150deg,#FFE066 0%,#FFD60A 100%); color: #141414; }
 .flip-back-k { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(20,20,20,.6); }
-.flip-back-t { font-size: clamp(20px, 1.7vw, 24px); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; }
-.flip-back p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(20,20,20,.8); }
+.flip-back p { margin: 0; font-size: clamp(16px, 1.25vw, 18px); font-weight: 400; line-height: 1.5; color: #141414; }
+.offers .flip-front .flip-line { font-size: clamp(16px, 1.3vw, 19px); font-weight: 700; line-height: 1.35; color: var(--ink); }
 @media (hover: hover) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
 .flip:focus-visible .flip-inner, .flip.is-flipped .flip-inner { transform: rotateY(180deg); }
 @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
+/* Tool card fronts: centred, larger yellow service name */
+.offers .flip-front { align-content: center; justify-items: center; text-align: center; }
+.offers .flip-front .path-title { font-size: clamp(26px, 2.4vw, 34px); color: var(--yellow); }
+/* "Explore all our services": yellow text link under the tool cards */
+.offers-more { font-size: clamp(17px, 1.4vw, 20px); font-weight: 700; color: var(--yellow); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.offers-more:hover { color: var(--yellow-hover, #F2C600); }
+/* Keep every tool card the same height, with titles and one-liners on the same line across cards */
+.offers .offers-grid { grid-auto-rows: 1fr; }
+.offers .flip-front { position: relative; }
+.offers .flip-front > .kicker { position: absolute; top: 20px; left: 0; right: 0; }
+@media (min-width: 1100px) {
+  .offers .flip-front .path-title { font-size: clamp(20px, 1.75vw, 30px); white-space: nowrap; }
+  .offers .flip-front .flip-line { min-height: calc(2em * 1.35); }
+}
+@media (min-width: 1100px) {
+  .offers .flip-front { align-content: start; padding-top: 72px; }
+}
