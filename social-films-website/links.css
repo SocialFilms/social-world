@@ -1,0 +1,43 @@
+/* Social Films — links page (the Instagram bio page). Loads after styles.css and reuses the Work page look. */
+.lk-top { position: absolute; inset: 0 0 auto; z-index: 10; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); }
+.lk-top .brand { font-size: 24px; }
+.lk-top .social { margin-right: -10px; }
+
+/* Featured: the photo sits on the right and melts into the dark on the left */
+.lk-hero { margin-top: 0; min-height: min(82vh, 760px); background: var(--bg); }
+.lk-hero .showcase-bg { left: auto; width: 72%; object-position: 50% 30%; -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 42%); mask-image: linear-gradient(90deg, transparent 4%, #000 42%); }
+.lk-hero .showcase-shade { background: linear-gradient(0deg, var(--bg) 0%, rgba(20,20,20,0) 30%), linear-gradient(180deg, rgba(20,20,20,.6) 0%, rgba(20,20,20,0) 18%); }
+.lk-hero .showcase-title { font-size: clamp(42px, 5.6vw, 84px); }
+
+.lk-main { display: grid; gap: clamp(36px, 4.5vw, 60px); padding: 20px 0 clamp(48px, 6vw, 80px); }
+.lk-main .shelf { padding: 0; }
+.lk-sec { display: grid; gap: 14px; padding: 0 var(--gutter); }
+.lk-h { margin: 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; letter-spacing: -.02em; }
+.lk-sub { margin: -8px 0 0; font-size: 16px; color: var(--muted); }
+.lk-who { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+
+/* Join our mission: one wide picture card */
+.lk-mission { position: relative; display: grid; align-items: end; min-height: clamp(260px, 30vw, 400px); border-radius: var(--radius-sm); overflow: hidden; background: var(--tile); color: var(--ink); }
+.lk-mission:hover { color: var(--ink); }
+.lk-mission img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.lk-mission:hover img { transform: scale(1.03); }
+.lk-mission .tile-shade { background: linear-gradient(0deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.1) 85%); }
+.lk-mission-copy { position: relative; display: grid; gap: 10px; justify-items: start; max-width: 600px; padding: clamp(18px, 3vw, 36px); }
+.lk-mission-t { font-size: clamp(26px, 3vw, 42px); font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+.lk-mission-d { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.9); }
+.lk-mission .btn { margin-top: 6px; }
+.lk-mission:hover .btn { background: rgba(255,255,255,.8); }
+
+@media (max-width: 760px) {
+  .lk-hero { display: block; min-height: 0; }
+  .lk-hero .showcase-bg { position: relative; width: 100%; aspect-ratio: 1 / 1; object-position: 42% 50%; -webkit-mask-image: none; mask-image: none; }
+  .lk-hero .showcase-shade { top: 0; bottom: auto; height: calc(100vw + 2px); background: linear-gradient(0deg, var(--bg) 0%, rgba(20,20,20,0) 45%), linear-gradient(180deg, rgba(20,20,20,.65) 0%, rgba(20,20,20,0) 22%); }
+  .lk-hero .showcase-copy { margin-top: -84px; padding-bottom: 12px; max-width: none; }
+  .lk-hero .showcase-actions { width: 100%; }
+  .lk-hero .showcase-actions .btn { flex: 1; justify-content: center; white-space: nowrap; }
+  .lk-who { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lk-mission { min-height: 440px; }
+  .lk-mission img { height: 62%; object-position: 50% 60%; }
+  .lk-mission .tile-shade { background: linear-gradient(0deg, var(--tile-2) 38%, rgba(31,31,31,0) 66%); }
+}
+@media (prefers-reduced-motion: reduce) { .lk-mission img { transition: none; } .lk-mission:hover img { transform: none; } }
