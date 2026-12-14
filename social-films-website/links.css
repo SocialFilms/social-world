@@ -4,6 +4,23 @@
 .lk-top .brand { font-size: 24px; }
 .lk-top .social { margin-right: -10px; }
 
+/* One section: the slogan and one line about us, with "Want to work with us?" beside it on desktop */
+.lk-sec.lk-about { gap: 24px; }
+.lk-intro { display: grid; justify-items: start; align-content: start; gap: 12px; }
+.lk-work { display: grid; gap: 14px; min-width: 0; }
+.lk-slogan { margin: 0; font-size: clamp(36px, 4.2vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.lk-slogan em { font-style: italic; color: var(--yellow); }
+.lk-line { margin: 0; max-width: 44ch; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.85); }
+@media (min-width: 1001px) {
+  .lk-sec.lk-about { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 3vw, 44px); align-items: start; }
+  .lk-about .lk-who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lk-slogan em { display: block; }
+}
+@media (min-width: 761px) {
+  .lk-films .shelf-row { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 0; }   /* four films fill the row */
+  .lk-films .shelf-row .tile { aspect-ratio: 4 / 5; }
+}
+
 /* Featured: the photo sits on the right and melts into the dark on the left */
 .lk-hero { margin-top: 0; min-height: min(82vh, 760px); background: var(--bg); }
 .lk-hero .showcase-bg { left: auto; width: 72%; object-position: 50% 30%; -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 42%); mask-image: linear-gradient(90deg, transparent 4%, #000 42%); }
@@ -30,6 +47,7 @@
 .lk-mission:hover .btn { background: rgba(255,255,255,.8); }
 
 @media (max-width: 760px) {
+  .lk-main { padding-top: 36px; }
   .lk-hero { display: block; min-height: 0; }
   .lk-hero .showcase-bg { position: relative; width: 100%; aspect-ratio: 1 / 1; object-position: 42% 50%; -webkit-mask-image: none; mask-image: none; }
   .lk-hero .showcase-shade { top: 0; bottom: auto; height: calc(100vw + 2px); background: linear-gradient(0deg, var(--bg) 0%, rgba(20,20,20,0) 45%), linear-gradient(180deg, rgba(20,20,20,.65) 0%, rgba(20,20,20,0) 22%); }
