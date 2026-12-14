@@ -429,7 +429,7 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 }
 
 /* Work page film row: tall poster-style thumbnails */
-.shelf-row { grid-template-columns: repeat(4, clamp(160px, 16vw, 230px)); justify-content: start; }
+.shelf-row { grid-template-columns: repeat(5, minmax(0, 230px)); justify-content: start; }
 .shelf-row .tile { aspect-ratio: 2 / 3; }
 .shelf-row .tile-copy { left: 12px; right: 12px; bottom: 12px; }
 .shelf-row .tile-title { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.15; }
@@ -470,7 +470,7 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 .pv-more-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pv-card .tile-title { font-size: 15px; }
 .pv-card .tile-copy { left: 10px; right: 10px; bottom: 8px; gap: 2px; }
-@media (max-width: 760px) { .pv-more-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pv-card .tile-title { font-size: 12px; line-height: 1.15; } .pv-card .tile-tag { display: none; } .pv-card .tile-copy { left: 7px; right: 7px; bottom: 6px; } }
+@media (max-width: 760px) { .pv-more-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pv-card .tile-title { font-size: 12px; line-height: 1.15; } .pv-card .tile-tag { display: none; } .pv-card .tile-copy { left: 7px; right: 7px; bottom: 6px; } }
 /* Phone: "More like this" titles stay on one line, scaling with the screen */
 @media (max-width: 760px) {
   .pv-card .tile-copy { left: 6px; right: 6px; }
@@ -873,3 +873,6 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 .pathways-note a.btn-work { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 34px; font-size: 18px; font-weight: 700; color: var(--yellow); background: transparent; border: 2px solid var(--yellow); border-radius: 4px; transition: background .2s, color .2s; }
 .pathways-note a.btn-work:hover { background: var(--yellow); color: var(--bg); }
 @media (max-width: 560px) { .pathways-note a.btn-work { width: 100%; } }
+
+/* Five films in a row: smaller titles on tablet widths so nothing is cut off */
+@media (min-width: 761px) and (max-width: 1000px) { .shelf-row .tile-title { font-size: 14px; } .shelf-row .tile-copy { left: 10px; right: 10px; } }

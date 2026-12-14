@@ -6,6 +6,9 @@
   // ── Film preview window (Work and Studio pages): opens on click and plays straight away ──
   // One list of films for every page. To add a film, add it here and as a tile (data-film="ID") in work.html or index.html.
   var FILMS = [
+    { id: 'XUd0sNe3_0s', title: 'Meet the Community', tag: 'BANGKOK COMMUNITY HELP', meta: 'Bangkok Community Help Foundation · Khlong Toei, Bangkok',
+      desc: 'Co-founder Friso’s dream is a society where foundations like his aren’t needed anymore. Filmed in Khlong Toei, Bangkok.',
+      img: 'assets/home/bangkok-community-help-sm.jpg' },
     { id: '1qZLS0R7xnE', title: 'Fiercely Strong & Resilient', tag: 'AMAL NONPROFIT', meta: 'Mission film · Marrakech, Morocco',
       desc: 'A mission film for Amal, a non-profit in Marrakech, Morocco.',
       img: 'https://i.ytimg.com/vi/1qZLS0R7xnE/maxresdefault.jpg' },

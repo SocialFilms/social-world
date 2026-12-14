@@ -923,7 +923,7 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
   .ftile-actions { display: block; }
 }
 /* "Watch more" as a fourth tile: a glimpse of another film behind a yellow wash */
-.ftile-row { grid-template-columns: repeat(4, clamp(170px, 18vw, 260px)); }
+.ftile-row { grid-template-columns: repeat(5, minmax(0, 260px)); }
 .ftile--more { text-decoration: none; isolation: isolate; }
 .ftile--more img { filter: grayscale(1) contrast(1.1); transform: scale(1.06); transition: transform .6s ease, filter .6s ease; }
 .ftile-more-shade { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,214,10,.92) 0%, rgba(255,214,10,.78) 45%, rgba(20,20,20,.55) 100%); mix-blend-mode: multiply; transition: opacity .4s ease; }
@@ -1038,3 +1038,6 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
 .btn-see { height: 56px; padding: 0 34px; font-size: 18px; font-weight: 700; color: var(--yellow); background: transparent; border: 2px solid var(--yellow); border-radius: 4px; transition: background .2s, color .2s; }
 .btn-see:hover { background: var(--yellow); color: var(--bg); }
 @media (max-width: 560px) { .btn-see { box-sizing: border-box; width: 100%; justify-content: center; } }
+
+/* Five films in a row: smaller titles on tablet widths so nothing is cut off */
+@media (min-width: 761px) and (max-width: 1000px) { .ftile-title { font-size: 14px; } .ftile-copy { left: 10px; right: 10px; } }
