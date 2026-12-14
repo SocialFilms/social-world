@@ -1,4 +1,5 @@
-/* Social Films — links page (the Instagram bio page). Loads after styles.css and reuses the Work page look. */
+/* Social Films — links page (the Instagram bio page), plus the Featured section at the top of the Work page (.lk-hero).
+   Loads after styles.css. To change the featured film, update the section in both links.html and work.html. */
 .lk-top { position: absolute; inset: 0 0 auto; z-index: 10; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); }
 .lk-top .brand { font-size: 24px; }
 .lk-top .social { margin-right: -10px; }

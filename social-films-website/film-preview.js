@@ -9,16 +9,16 @@
     { id: 'XUd0sNe3_0s', title: 'Meet the Community', tag: 'BANGKOK COMMUNITY HELP', meta: 'Bangkok Community Help Foundation · Khlong Toei, Bangkok',
       desc: 'Co-founder Friso’s dream is a society where foundations like his aren’t needed anymore. Filmed in Khlong Toei, Bangkok.',
       img: 'assets/home/bangkok-community-help-sm.jpg' },
-    { id: '1qZLS0R7xnE', title: 'Fiercely Strong & Resilient', tag: 'AMAL NONPROFIT', meta: 'Mission film · Marrakech, Morocco',
+    { id: '4KKgpWyeHsA', title: 'Fiercely Strong & Resilient', tag: 'AMAL NONPROFIT', meta: 'Mission film · Marrakech, Morocco',
       desc: 'A mission film for Amal, a non-profit in Marrakech, Morocco.',
-      img: 'https://i.ytimg.com/vi/1qZLS0R7xnE/maxresdefault.jpg' },
-    { id: 'lx7WtMI8dM4', title: 'Pack for a Purpose', tag: 'RELAIS & CHÂTEAUX', meta: 'Relais & Châteaux × non-profit Pack for a Purpose · Galápagos, Ecuador',
+      img: 'assets/home/amal-fiercely-strong.jpg' },
+    { id: 'rMMjKdblm54', title: 'Pack for a Purpose', tag: 'RELAIS & CHÂTEAUX', meta: 'Relais & Châteaux × non-profit Pack for a Purpose · Galápagos, Ecuador',
       desc: 'Hospitality meets purpose: Relais & Châteaux and the non-profit Pack for a Purpose, filmed together in the Galápagos, Ecuador.',
-      img: 'https://i.ytimg.com/vi/lx7WtMI8dM4/maxresdefault.jpg' },
+      img: 'assets/home/pack-for-a-purpose.jpg' },
     { id: 'adBSNQKS7Aw', title: 'Choices for Youth', tag: 'THE CMA', meta: 'Canadian Medical Association · St. John’s, Newfoundland',
       desc: 'A docu-series with the Canadian Medical Association, filmed in St. John’s, Newfoundland.',
       img: 'assets/home/choices-for-youth.webp' },
-    { id: '3RZTWwOD4mw', title: 'Morocco Post-Earthquake', tag: 'SELINA', meta: 'Selina × Amal · Post-earthquake tourism film · Morocco',
+    { id: 'FzKT_gkv2Pk', title: 'Morocco Post-Earthquake', tag: 'SELINA', meta: 'Selina × Amal · Post-earthquake tourism film · Morocco',
       desc: 'Selina × Amal: a post-earthquake tourism film from Morocco.',
       img: 'assets/home/selina.webp' }
   ];
@@ -93,8 +93,10 @@
     });
     pv.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', closePreview); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pv.hidden) closePreview(); });
-    // A link with a film in the address (e.g. work.html#lx7WtMI8dM4) opens that film's preview
-    var openFromAddress = function () { openPreview(filmById(location.hash.slice(1))); };
+    // A link with a film in the address (e.g. work.html#rMMjKdblm54) opens that film's preview
+    // Old video IDs, still used by links in the partnership kit PDF, open the film's current video
+    var MOVED = { '1qZLS0R7xnE': '4KKgpWyeHsA', 'lx7WtMI8dM4': 'rMMjKdblm54', '3RZTWwOD4mw': 'FzKT_gkv2Pk' };
+    var openFromAddress = function () { var id = location.hash.slice(1); openPreview(filmById(MOVED[id] || id)); };
     openFromAddress();
     window.addEventListener('hashchange', openFromAddress);
   }
