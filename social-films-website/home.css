@@ -1038,3 +1038,6 @@ button.btn { border: 0; font-family: inherit; cursor: pointer; }
 .hero-sub em { font-style: italic; color: var(--yellow); }
 /* The Initiative is the last section before the closing call to action */
 main > .ini:last-child { padding-bottom: var(--section-y); }
+/* Social Films heading on the homepage: "empathy" in yellow italics */
+.cases-sub { margin: -2px 0 0; line-height: 1.2; font-size: clamp(17px, 1.4vw, 21px); color: rgba(255,255,255,.85); }
+.cases-sub em { font-style: italic; font-weight: 700; color: var(--yellow); }
