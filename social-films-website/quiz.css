@@ -61,3 +61,5 @@ html.quiz-open { overflow: hidden; }
   .quiz-actions .quiz-next { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .quiz[open], .quiz-in-next, .quiz-in-back { animation: none; } .quiz-bar span { transition: none; } }
+.quiz-link { color: #FFD60A; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.quiz-opt { box-sizing: border-box; text-decoration: none; }

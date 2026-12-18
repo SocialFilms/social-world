@@ -17,8 +17,8 @@
 <meta name="theme-color" content="#141414">
 <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://player.vimeo.com">
-<link rel="stylesheet" href="home.css?v=130">
-<link rel="stylesheet" href="quiz.css?v=3">
+<link rel="stylesheet" href="home.css?v=137">
+<link rel="stylesheet" href="quiz.css?v=5">
 <link rel="stylesheet" href="film-preview.css?v=2">
 </head>
 <body>
@@ -45,7 +45,7 @@
   <div class="billboard-copy">
     <h1 class="hero-wordmark">SOCIAL FILMS</h1>
     <p class="hero-sub">Shoot with <em>empathy</em></p>
-    <p class="lede">We are a production house for impact, combining documentary storytelling with qualitative video intelligence.</p>
+    <p class="lede">We are a production house for impact, combining documentary storytelling, qualitative video intelligence, and community-level impact.</p>
     <div class="actions">
       <a class="btn btn-yellow" href="contact.html" data-quiz-open>Let&rsquo;s Partner</a>
       <a class="btn btn-grey" href="services.html">Explore our services</a>
@@ -127,6 +127,23 @@
         <li><img src="assets/logos/4.webp" alt="" decoding="async"></li>
         <li><img src="assets/logos/beach+planner.webp" alt="" decoding="async"></li>
       </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc" aria-labelledby="cc-h">
+    <div class="cc-card">
+      <div class="cc-copy">
+        <span class="cc-tag">CREATOR COLLECTIVE</span>
+        <h2 id="cc-h" class="h-lg">Shoot with <em>empathy</em></h2>
+        <p class="cc-lede">We partner with storytellers who want to drive impact through their content.</p>
+        <a class="btn btn-yellow" href="creators.html">Apply today</a>
+      </div>
+      <div class="cc-video">
+        <video muted loop playsinline preload="none" poster="assets/home/creator-collective.jpg" aria-label="Interview clip from a Social Films shoot">
+          <source src="assets/home/creator-collective.mp4" type="video/mp4">
+        </video>
+        <button class="cc-sound" type="button" aria-pressed="false">Sound on</button>
       </div>
     </div>
   </section>
@@ -245,7 +262,7 @@
         <p class="ini-sub">Our profits help fund community films.</p>
       </div>
       <div class="ini-head-r">
-        <p>Alongside sponsorships and grants, the Initiative funds fully sponsored documentaries, plus training and resources for grassroots leaders.</p>
+        <p>Alongside sponsorships, the Initiative funds fully sponsored documentaries, plus training and resources for grassroots leaders.</p>
         <a class="ini-more" href="initiative.html">How the Initiative works <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
@@ -332,12 +349,12 @@
   <button class="player-close" type="button" aria-label="Close video">×</button>
   <div class="player-frame"></div>
 </dialog>
-<script src="home.js?v=14"></script>
+<script src="home.js?v=16"></script>
 <script src="film-preview.js?v=3"></script>
 
 <!-- Lets Netlify know about the "Start a Project" quiz form (quiz.js sends the answers) -->
 <form name="work-with-us" data-netlify="true" netlify-honeypot="sf-hp-check" hidden>
-  <input name="sf-hp-check"><input name="audience"><input name="help"><input name="help-other"><textarea name="about"></textarea>
+  <input name="sf-hp-check"><input name="audience"><input name="collab"><input name="help"><input name="help-other"><textarea name="about"></textarea>
   <input name="name"><input name="org"><input name="title"><input name="website"><input name="instagram"><input name="youtube"><input name="email"><textarea name="details"></textarea><input name="page">
 </form>
 <form name="initiative-join" data-netlify="true" netlify-honeypot="sf-hp-check" hidden>
@@ -345,6 +362,6 @@
   <input name="involvement"><textarea name="project"></textarea><input name="timeline"><input name="budget"><input name="budget-amount">
   <input name="name"><input name="email"><input name="org"><input name="title"><input name="website"><input name="instagram"><input name="youtube"><input name="page">
 </form>
-<script src="quiz.js?v=19" defer></script>
+<script src="quiz.js?v=27" defer></script>
 </body>
 </html>

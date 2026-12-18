@@ -84,10 +84,10 @@
   var EXISTING = starts("sponsor-type", "An organization"), ALLY = starts("sponsor-type", "One of");
   var SPONSOR = [
     { type: "pick", key: "sponsor-type", q: "Who would you like to sponsor?",
-      sub: "Either way, your support funds a documentary that helps a community organization share their work while positioning you as a trusted ally in their mission.",
       opts: [
         { v: "An organization I already support", icon: "handshake", desc: "Nominate a nonprofit or grassroots group you already partner with." },
-        { v: "One of Social Films' trusted allies", icon: "sparkle", desc: "We&rsquo;ll introduce you to a community organization that fits your mission." }
+        { v: "One of Social Films' trusted allies", icon: "sparkle", desc: "We&rsquo;ll introduce you to a community organization that fits your mission." },
+        { v: "I want to become a funding partner", icon: "funder", desc: "Support the Initiative as a whole, not one single mission.", go: "funding-partners.html" }
       ] },
     // ...an organization they already support
     { type: "fields", when: EXISTING, q: "Which organization would you like to sponsor?",
@@ -155,6 +155,10 @@
     { type: "card", when: is("audience", "funder"), q: "Interested in becoming a funding partner?",
       text: "Our pro bono work for grassroots organizations is funded through the Social Films Initiative. By sponsoring the Initiative, you fund documentaries for frontline community organizations, either a cause you already support or one of our trusted allies, plus training and resources for grassroots leaders.",
       next: "Let&rsquo;s get started", go: "initiative.html", goLabel: "Explore the Initiative" },
+    // Brands, nonprofits & foundations: marketing assets, or sponsoring the Initiative (that option opens the Initiative page)
+    { type: "pick", key: "collab", when: function () { return a.audience === "business" || a.audience === "nonprofit"; }, q: "How can we collaborate?", opts: function () { return [
+      { v: a.audience === "business" ? "I need marketing assets for my brand" : "I need marketing assets for my organization", icon: "sparkle" },
+      { v: "I want to sponsor the Social Films Initiative", label: 'I want to sponsor the <span class="quiz-link">Social Films Initiative</span>', icon: "handshake", go: "initiative.html#get-involved" }]; } },
     { type: "multi", key: "help", when: function () { return !!HELP[a.audience]; }, other: true, otherPh: "What do you have in mind?",
       q: function () { return HELP[a.audience].q; }, sub: function () { return HELP[a.audience].sub; }, opts: function () { return HELP[a.audience].opts; } },
     { type: "fields", when: is("audience", "other"), q: "Tell us about yourself", sub: "Who are you, and why are you reaching out?",
@@ -196,13 +200,13 @@
       fields: [{ k: "project", label: "Project details", type: "textarea", req: true, ph: "A few sentences is perfect" }] },
     // nonprofits, NGOs and foundations
     { type: "multi", key: "interest", when: NP, other: true, q: "I want to&hellip;", sub: "Choose all that apply.",
-      opts: ["Sponsor a Social Film for my organization or an existing partner", "Contribute to the Initiative", "Sponsor a mission that resonates with our mission", "Connect with grassroots leaders", "Something else"] },
+      opts: ["Sponsor a Social Film for my organization or an existing partner", "Fund the Initiative as a funding partner", "Sponsor a mission that resonates with our mission", "Connect with grassroots leaders", "Something else"] },
     // funders
     { type: "multi", key: "interest", when: FU, other: true, q: "I want to&hellip;", sub: "Choose all that apply.",
-      opts: ["Sponsor a Social Film for an organization I already support", "Fund a Social Film for one of your trusted allies", "Contribute to the Initiative", "Sponsor an upcoming mission", "Something else"] },
+      opts: ["Sponsor a Social Film for an organization I already support", "Fund a Social Film for one of your trusted allies", "Fund the Initiative as a funding partner", "Sponsor an upcoming mission", "Something else"] },
     // brands and businesses
     { type: "multi", key: "interest", when: BR, other: true, q: "I want to&hellip;", sub: "Choose all that apply.",
-      opts: ["Sponsor a Social Film for a community organization we support", "Contribute to the Initiative", "Sponsor a mission that fits our brand", "Support a mission with gear, travel or accommodation", "Connect our team with grassroots leaders", "Something else"] },
+      opts: ["Sponsor a Social Film for a community organization we support", "Fund the Initiative as a funding partner", "Sponsor a mission that fits our brand", "Support a mission with gear, travel or accommodation", "Connect our team with grassroots leaders", "Something else"] },
     // both
     { type: "pick", key: "involvement", when: backer, q: "How involved would you like to be?", sub: "Choose what fits you best.", opts: function () {
       return [
@@ -275,9 +279,10 @@
 
     if (st.type === "pick") {
       html = head(val(st.q), val(st.sub)) + '<div class="quiz-opts' + (st.grid ? " quiz-opts--grid" : "") + '">' + optsOf(st).map(function (o) {
-        return '<button type="button" class="quiz-opt' + (a[st.key] === o.v ? " is-on" : "") + '" data-pick="' + esc(o.v) + '">' +
+        var tag = o.go ? '<a class="quiz-opt" href="' + o.go + '" data-go>' : '<button type="button" class="quiz-opt' + (a[st.key] === o.v ? " is-on" : "") + '" data-pick="' + esc(o.v) + '">';
+        return tag +
           (o.icon ? '<span class="quiz-ic">' + svg(o.icon) + "</span>" : "") +
-          "<span>" + (o.label || o.v) + (o.desc ? '<small class="quiz-desc">' + o.desc + "</small>" : "") + "</span></button>";
+          "<span>" + (o.label || o.v) + (o.desc ? '<small class="quiz-desc">' + o.desc + "</small>" : "") + "</span>" + (o.go ? "</a>" : "</button>");
       }).join("") + "</div>";
     } else if (st.type === "multi") {
       var on = chosen(st), oth = otherOf(st);
@@ -367,6 +372,7 @@
       validate();
     } else if (t.hasAttribute("data-next")) advance();
     else if (t.hasAttribute("data-close")) close();
+    else if (t.hasAttribute("data-go")) close();
   });
   body.addEventListener("input", function (e) {
     var k = e.target.dataset.k; if (!k) return;

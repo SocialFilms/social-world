@@ -6,6 +6,7 @@
 //   initiative-story (Initiative page, "Submit your story" quiz): same
 //   sponsor-inquiry (Initiative page "Partner with us" quiz, or Funder in the Let's Partner quiz): same
 //   initiative-join (homepage "Join our Initiative" quiz): same
+//   funding-partner (funding-partners page, "Become a funding partner"): same
 // Needs one setting in Netlify (Site configuration > Environment variables):
 //   RESEND_API_KEY  — your Resend API key (never put it in this file)
 // Optional: FROM_EMAIL (default "Social Films <info@socialfilms.ca>"), NOTIFY_EMAIL (default info@socialfilms.ca)
@@ -149,7 +150,7 @@ function sponsor(d, first, name) {
   const company = (d.company || "").trim();
   const existing = !!d["partner-org"];
   return {
-    thanks: quizThanks(first, `Thanks for your interest in sponsoring a community film, ${first}!`,
+    thanks: quizThanks(first, `Thanks for your interest in sponsoring a mission, ${first}!`,
       "We&rsquo;ve received your answers and we&rsquo;re excited to explore how we can bring a community story to life together."),
     notify: {
       subject: `New sponsorship inquiry: ${name || "(no name)"}${company ? ` (${company})` : ""}`,
@@ -157,6 +158,33 @@ function sponsor(d, first, name) {
         <table style="font-size:15px;line-height:1.5;color:#fff">${row("Wants to sponsor", d["sponsor-type"])}${existing
           ? `${row("Organization", d["partner-org"])}${row("Their website / social", d["partner-website"])}${row("How they partner today", withOther(d, "relationship"))}${row("Story they'd love told", d["partner-story"])}${row("Fit with their mission", d.alignment)}`
           : `${row("Cause areas", withOther(d, "causes"))}${row("How they'd connect their brand", d.vision)}`}${row("Timeline", d.timeline)}${row("Budget", [d.budget, d["budget-amount"]].filter(Boolean).join(": "))}${row("Name", name)}${row("Organization / company", company)}${row("Title", d.title)}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
+    },
+  };
+}
+
+function funding(d, first, name) {
+  const org = (d.org || "").trim();
+  const opening = `We&rsquo;ve received your details${org ? ` from ${esc(org)}` : ""} and we&rsquo;re grateful you&rsquo;re considering supporting the Social Films Initiative.`;
+  const uses = "Funding partners support the Initiative as a whole: pro-bono Social Films and asset development for grassroots organizations, on-site and remote training, and gear so communities can keep telling their own stories long after we leave.";
+  const plain = (s) => s.replace(/&rsquo;/g, "'").replace(/&amp;/g, "&");
+  return {
+    thanks: {
+      subject: `Thanks for your interest in becoming a funding partner, ${first}`,
+      html: wrap(`${h1(`Thank you, ${esc(first)}!`)}
+        ${p(opening)}
+        ${h2("How we use funds")}
+        ${p(uses)}
+        ${h2("What happens next")}
+        ${p("Our team will read through your details and get back to you by email to talk about how we could work together.")}
+        ${p(`Want to talk sooner? ${a(CALL, "Book a 30-minute call")}.`)}
+        ${p(`In the meantime, take a look at the stories we&rsquo;ve been telling at ${a(`${SITE}/work`, "socialfilms.world/work")}.`)}
+        ${p("Questions? Just reply to this email.")}`),
+      text: `Thank you, ${first}!\n\n${plain(opening)}\n\nHOW WE USE FUNDS\n${uses}\n\nWHAT HAPPENS NEXT\nOur team will read through your details and get back to you by email to talk about how we could work together.\n\nWant to talk sooner? Book a 30-minute call: ${CALL}\n\nIn the meantime, take a look at the stories we've been telling at ${SITE}/work\n\nQuestions? Just reply to this email.`,
+    },
+    notify: {
+      subject: `New funding partner inquiry: ${name || "(no name)"}${org ? ` (${org})` : ""}`,
+      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New funding partner inquiry</h1>
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Name", name)}${row("Title", d.title)}${row("Email", d.email)}${row("Organization", org)}${row("Website", d.website)}${row("On behalf of", d["funder-type"])}${row("Most wants to help with", d.focus || "Wherever it's needed most")}${row("Needs a registered charity?", d.charity || "Not sure")}${row("Funding priorities", d.message)}</table>`),
     },
   };
 }
@@ -175,7 +203,7 @@ function join(d, first, name) {
   };
 }
 
-const FORMS = { "creator-collective": creator, "project-inquiry": project, "work-with-us": quiz, "initiative-story": story, "sponsor-inquiry": sponsor, "initiative-join": join };
+const FORMS = { "creator-collective": creator, "project-inquiry": project, "work-with-us": quiz, "initiative-story": story, "sponsor-inquiry": sponsor, "initiative-join": join, "funding-partner": funding };
 
 export const handler = async (event) => {
   const { payload } = JSON.parse(event.body || "{}");

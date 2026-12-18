@@ -1041,3 +1041,78 @@ main > .ini:last-child { padding-bottom: var(--section-y); }
 /* Social Films heading on the homepage: "empathy" in yellow italics */
 .cases-sub { margin: -2px 0 0; line-height: 1.2; font-size: clamp(17px, 1.4vw, 21px); color: rgba(255,255,255,.85); }
 .cases-sub em { font-style: italic; font-weight: 700; color: var(--yellow); }
+
+/* Creator Collective video section (under the logos) */
+/* Creator Collective: cinematic banner */
+.cc { padding: clamp(32px,5vw,72px) var(--gutter) 0; max-width: 1240px; margin: 0 auto; box-sizing: content-box; }
+.cc-card { position: relative; height: clamp(300px, 32vw, 420px); border-radius: 10px; overflow: hidden; background: #0b0b0b; isolation: isolate; }
+.cc-video { position: absolute; top: 0; right: 0; bottom: 0; width: 62%; z-index: -1; }
+.cc-video video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; display: block; }
+.cc-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0b0b 0%, rgba(11,11,11,.85) 18%, rgba(11,11,11,0) 60%), linear-gradient(0deg, rgba(11,11,11,.6) 0%, rgba(11,11,11,0) 35%); pointer-events: none; }
+.cc-copy { position: relative; height: 100%; box-sizing: border-box; padding: clamp(28px,4vw,56px); display: grid; align-content: center; justify-items: start; gap: 14px; max-width: 520px; }
+.cc-tag { font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--yellow); }
+.cc-copy h2 { margin: 0; font-size: clamp(34px, 4vw, 56px); line-height: 1; letter-spacing: -.035em; }
+.cc-copy h2 em { font-style: italic; color: var(--yellow); }
+.cc-copy .btn { margin-top: 10px; }
+.cc-sound { position: absolute; right: 16px; bottom: 16px; z-index: 2; height: 34px; padding: 0 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(20,20,20,.45); color: #fff; font: 600 13px "DM Sans", sans-serif; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cc-sound:hover { background: rgba(20,20,20,.75); }
+@media (max-width: 760px) {
+  .cc-card { height: auto; aspect-ratio: 4 / 5; }
+  .cc-video { width: 100%; }
+  .cc-video::after { background: linear-gradient(0deg, #0b0b0b 0%, rgba(11,11,11,.85) 28%, rgba(11,11,11,0) 62%); }
+  .cc-copy { align-content: end; padding: 24px; max-width: none; }
+  .cc-copy .btn { width: 100%; justify-content: center; box-sizing: border-box; }
+  .cc-sound { top: 14px; bottom: auto; right: 14px; }
+}
+/* Show the whole vertical video: framed on the right over a blurred backdrop */
+.cc-card { height: clamp(380px, 38vw, 500px); }
+.cc-card::before { content: ""; position: absolute; inset: -40px; z-index: -2; background: url("assets/home/creator-collective.jpg") center 35% / cover no-repeat; filter: blur(36px) saturate(1.2) brightness(.45); }
+.cc-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b0b0b 0%, rgba(11,11,11,.75) 40%, rgba(11,11,11,.2) 100%); }
+.cc-video { top: 50%; bottom: auto; right: clamp(28px, 6vw, 96px); width: auto; height: calc(100% - 48px); aspect-ratio: 9 / 16; transform: translateY(-50%); z-index: 1; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12); }
+.cc-video video { object-position: center; }
+.cc-video::after { content: none; }
+.cc-sound { right: calc(clamp(28px, 6vw, 96px) + 10px); bottom: 34px; }
+@media (max-width: 760px) {
+  .cc-card { height: auto; aspect-ratio: auto; display: grid; justify-items: center; padding-top: 24px; }
+  .cc-card::after { background: linear-gradient(0deg, #0b0b0b 0%, rgba(11,11,11,.6) 45%, rgba(11,11,11,.3) 100%); }
+  .cc-video { position: relative; top: auto; right: auto; transform: none; height: auto; width: min(62%, 240px); }
+  .cc-copy { height: auto; padding: 22px 24px 26px; justify-items: center; text-align: center; }
+  .cc-sound { top: 34px; bottom: auto; right: calc(50% - min(31%, 120px) + 10px); }
+}
+/* Creator Collective v3: text, video and a "Watch more" tile side by side, no dead space */
+.cc { max-width: 1100px; }
+.cc-card { height: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: clamp(14px, 1.6vw, 22px); padding: clamp(22px, 2.6vw, 34px); }
+.cc-card::after { background: linear-gradient(90deg, #0b0b0b 0%, rgba(11,11,11,.7) 45%, rgba(11,11,11,.35) 100%); }
+.cc-copy { height: auto; padding: 0 clamp(4px, 2vw, 28px) 0 clamp(4px, 1.5vw, 20px); max-width: none; }
+.cc-video, .cc-more { position: relative; top: auto; right: auto; transform: none; height: clamp(320px, 30vw, 420px); width: auto; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; }
+.cc-video { box-shadow: 0 24px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12); }
+.cc-sound { right: 10px; bottom: 10px; }
+.cc-more { display: block; color: #fff; text-decoration: none; isolation: isolate; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.cc-more img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%; filter: grayscale(1) contrast(1.05); transform: scale(1.04); transition: transform .5s ease, filter .5s ease; }
+.cc-more-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.55) 40%, rgba(10,10,10,.25) 100%); }
+.cc-more-copy { position: absolute; left: 14px; right: 14px; bottom: 16px; display: grid; gap: 4px; justify-items: start; }
+.cc-more-ico { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 8px; border-radius: 50%; background: var(--yellow); color: #141414; }
+.cc-more-ico svg { margin-left: 2px; }
+.cc-more-t { font-size: clamp(17px, 1.5vw, 21px); font-weight: 800; letter-spacing: -.02em; }
+.cc-more-s { font-size: 13px; color: rgba(255,255,255,.75); }
+.cc-more:hover img, .cc-more:focus-visible img { transform: scale(1.1); filter: grayscale(.2); }
+.cc-more:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .cc-card { grid-template-columns: 1fr 1fr; padding: 18px; gap: 12px; }
+  .cc-copy { grid-column: 1 / -1; order: 2; padding: 10px 4px 4px; justify-items: center; text-align: center; }
+  .cc-video, .cc-more { height: auto; width: 100%; }
+  .cc-sound { top: auto; bottom: 8px; right: 8px; height: 30px; padding: 0 10px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .cc-more img { transition: none; } }
+/* Creator Collective v4: who we partner with (Watch more tile removed) */
+.cc { max-width: 980px; }
+.cc-card { grid-template-columns: minmax(0, 1fr) auto; }
+.cc-lede { margin: 2px 0 0; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.5; color: var(--muted); max-width: 40ch; }
+.cc-who { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cc-who li { padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+@media (max-width: 760px) {
+  .cc-card { grid-template-columns: 1fr; justify-items: center; }
+  .cc-video { width: min(64%, 240px); }
+  .cc-who { justify-content: center; }
+  .cc-lede { margin-inline: auto; }
+}

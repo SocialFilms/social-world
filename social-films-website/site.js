@@ -103,6 +103,7 @@
     if (!form.reportValidity()) return;
     var hp = form.elements["sf-hp-check"]; if (hp) hp.value = ""; // browser autofill can fill the hidden spam trap
     var btn = form.querySelector('button[type="submit"]');
+    var label = btn.textContent;
     btn.disabled = true; btn.textContent = "Sending…"; status.hidden = true;
     fetch("/", {
       method: "POST",
@@ -112,7 +113,7 @@
       if (!r.ok) throw new Error(r.status);
       showThanks(); thanks.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function () {
-      btn.disabled = false; btn.textContent = "Send inquiry";
+      btn.disabled = false; btn.textContent = label;
       status.hidden = false;
       status.innerHTML = 'Something went wrong sending your inquiry. Please try again, or email <a href="mailto:info@socialfilms.ca">info@socialfilms.ca</a>.';
     });
@@ -422,4 +423,12 @@
   });
   box.addEventListener("click", function () { input.focus(); });
   render();
+})();
+
+// Flip cards (Initiative page): on touch screens, tap to flip
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover: none)').matches) return;
+  document.querySelectorAll('.flip').forEach(function (card) {
+    card.addEventListener('click', function () { card.classList.toggle('is-flipped'); });
+  });
 })();
