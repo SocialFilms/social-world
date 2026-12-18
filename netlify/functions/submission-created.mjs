@@ -149,15 +149,18 @@ function story(d, first, name) {
 function sponsor(d, first, name) {
   const company = (d.company || "").trim();
   const existing = !!d["partner-org"];
+  const mission = !!d.mission;
   return {
     thanks: quizThanks(first, `Thanks for your interest in sponsoring a mission, ${first}!`,
       "We&rsquo;ve received your answers and we&rsquo;re excited to explore how we can bring a community story to life together."),
     notify: {
-      subject: `New sponsorship inquiry: ${name || "(no name)"}${company ? ` (${company})` : ""}`,
+      subject: `New sponsorship inquiry: ${name || "(no name)"}${company ? ` (${company})` : ""}${mission ? `, ${d.mission.replace(/&rsquo;/g, "'")}` : ""}`,
       html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New sponsorship inquiry</h1>
-        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Wants to sponsor", d["sponsor-type"])}${existing
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Wants to sponsor", d["sponsor-type"])}${mission
+          ? `${row("Mission", d.mission)}${row("Sponsorship tier", d.tier)}`
+          : `${existing
           ? `${row("Organization", d["partner-org"])}${row("Their website / social", d["partner-website"])}${row("How they partner today", withOther(d, "relationship"))}${row("Story they'd love told", d["partner-story"])}${row("Fit with their mission", d.alignment)}`
-          : `${row("Cause areas", withOther(d, "causes"))}${row("How they'd connect their brand", d.vision)}`}${row("Timeline", d.timeline)}${row("Budget", [d.budget, d["budget-amount"]].filter(Boolean).join(": "))}${row("Name", name)}${row("Organization / company", company)}${row("Title", d.title)}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
+          : `${row("Cause areas", withOther(d, "causes"))}${row("How they'd connect their brand", d.vision)}`}${row("Timeline", d.timeline)}${row("Budget", [d.budget, d["budget-amount"]].filter(Boolean).join(": "))}`}${row("Name", name)}${row("Organization / company", company)}${row("Title", d.title)}${row("Website", d.website)}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
     },
   };
 }

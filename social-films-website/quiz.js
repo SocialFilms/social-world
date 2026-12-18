@@ -22,6 +22,7 @@
     other: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
     sparkle: '<path d="M11.5 3.5 13 8l4.5 1.5L13 11l-1.5 4.5L10 11 5.5 9.5 10 8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    mission: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
     back: '<path d="m15 18-6-6 6-6"/>',
     close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     check: '<path d="M20 6 9 17l-5-5"/>'
@@ -81,14 +82,29 @@
     go: "creators.html", goLabel: "Explore the Creator Collective" };
 
   // Funders & brands: sponsor a community film
-  var EXISTING = starts("sponsor-type", "An organization"), ALLY = starts("sponsor-type", "One of");
+  var EXISTING = starts("sponsor-type", "An organization"), ALLY = starts("sponsor-type", "One of"), MISSION = starts("sponsor-type", "An upcoming");
+  function notMission() { return !MISSION(); }
+  var MISSIONS = [
+    { v: "Behind every summit, a community", desc: "Nepal" },
+    { v: "The guardians of the wild", desc: "South Africa" },
+    { v: "Safe futures", desc: "Vietnam" },
+    { v: "I&rsquo;m open to any mission", desc: "We&rsquo;ll suggest the best fit." }
+  ];
   var SPONSOR = [
     { type: "pick", key: "sponsor-type", q: "Who would you like to sponsor?",
       opts: [
+        { v: "An upcoming mission", icon: "mission", desc: "Choose one of our upcoming missions." },
         { v: "An organization I already support", icon: "handshake", desc: "Nominate a nonprofit or grassroots group you already partner with." },
         { v: "One of Social Films' trusted allies", icon: "sparkle", desc: "We&rsquo;ll introduce you to a community organization that fits your mission." },
         { v: "I want to become a funding partner", icon: "funder", desc: "Support the Initiative as a whole, not one single mission.", go: "funding-partners.html" }
       ] },
+    // ...an upcoming mission
+    { type: "pick", key: "mission", when: MISSION, q: "Which mission would you like to sponsor?", opts: MISSIONS },
+    { type: "pick", key: "tier", when: MISSION, q: "Which sponsorship tier are you most interested in?", opts: [
+      { v: "The Amplifier", desc: "Share the story: added as a collaborator on social posts, with your brand mentioned in the content." },
+      { v: "The Changemaker", desc: "Own the story too: everything in The Amplifier, plus raw B-roll clips, master files and usage rights for organic content." },
+      { v: "The Co-Creator", desc: "Shape the story: everything in The Changemaker, plus usage rights for paid ads and a hands-on role shaping the story and storyboard." },
+      { v: "Not sure yet", desc: "We&rsquo;ll help you choose." }] },
     // ...an organization they already support
     { type: "fields", when: EXISTING, q: "Which organization would you like to sponsor?",
       fields: [{ k: "partner-org", label: "Organization name", req: true }, { k: "partner-website", label: "Website or social media (optional)", ph: "Their website or @handle" }] },
@@ -107,14 +123,17 @@
     { type: "fields", when: ALLY, q: "How would you like to connect your brand to community work?",
       sub: "Tell us about your own initiatives and priorities, and how you&rsquo;d like your content to tie in. For example: a mobile healthcare provider exploring how housing affects health in rural communities, or a foundation bringing its climate funding to life through local stories.",
       fields: [{ k: "vision", label: "Your idea", type: "textarea", req: true, ph: "A few sentences is perfect" }] },
-    // both
+  ].concat(only(notMission, [
+    // organization or trusted ally (missions already have their own dates)
     { type: "pick", key: "timeline", q: "When would you like the project to happen?", sub: "If it&rsquo;s tied to a date or event, you can add it at the end.", opts: TIMELINE },
-    BUDGET, BUDGET_AMOUNT,
+    BUDGET, BUDGET_AMOUNT
+  ]), [
+    // everyone
     NAME,
     { type: "fields", q: function () { return "Nice to meet you, " + esc(first()) + ". Where do you work?"; },
-      fields: [{ k: "company", label: "Organization or company", req: true, ac: "organization" }, { k: "title", label: "Your title (optional)", ac: "organization-title", ph: "e.g. Head of Community Impact" }] },
+      fields: [{ k: "company", label: "Organization or company", req: true, ac: "organization" }, { k: "title", label: "Your title (optional)", ac: "organization-title", ph: "e.g. Head of Community Impact" }, { k: "website", label: "Website (optional)", ac: "url", ph: "yourwebsite.com" }] },
     EMAIL, DETAILS
-  ];
+  ]);
 
   // Grassroots: submit your story
   var STORY = [
@@ -400,6 +419,10 @@
     flowName = name;
     if (start && name === "partner" && AUDIENCES.some(function (o) { return o.v === start; })) { a.audience = start; stepIx = 1; }
     else if (name === "partner") stepIx = 0;   // a plain "Let's Partner" button always opens on "Who are you?" (earlier answers are kept)
+    if (name === "sponsor" && start && MISSIONS.some(function (o) { return o.v === start; })) {   // "Sponsor this mission" skips to the tier question
+      a["sponsor-type"] = "An upcoming mission"; a.mission = start;
+      stepIx = flow().map(function (s) { return s.key; }).indexOf("tier");
+    }
     document.documentElement.classList.add("quiz-open");
     dlg.showModal(); render();
   }
