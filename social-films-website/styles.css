@@ -967,3 +967,23 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 @media (max-width: 560px) { .btn-see { box-sizing: border-box; width: 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .wtile { transition: none; } }
 .wrow-sec .studio-h { margin-bottom: 0; } .wrow-sub { margin-top: 6px; }
+/* "What the Initiative provides": same look as the homepage service cards */
+.pv-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; grid-auto-rows: 1fr; }
+.pv-grid .flip-front, .pv-grid .flip-back { min-height: clamp(200px, 20vw, 260px); border-radius: 16px; }
+.pv-grid .flip-front { align-content: center; gap: 12px; padding: 32px 26px; }
+.pv-grid .pv-t { font-size: clamp(26px, 2.4vw, 34px); }
+.pv-line { margin: 0; font-size: clamp(16px, 1.3vw, 19px); font-weight: 700; line-height: 1.35; color: var(--ink); }
+.pv-grid .flip--lead .flip-front { box-shadow: inset 0 0 0 1px var(--yellow); }
+.pv-grid .flip-back { align-content: center; padding: 32px clamp(26px, 4vw, 56px); }
+@media (max-width: 640px) { .pv-grid { grid-template-columns: 1fr; } .pv-grid .flip-front, .pv-grid .flip-back { min-height: 180px; } }
+/* Sponsorship tiers (Initiative page) */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 24px; }
+.tier { display: grid; align-content: start; gap: 10px; padding: 30px 26px; border-radius: 16px; background: var(--card-grad); box-shadow: inset 0 0 0 1px var(--line); }
+.tier--lead { box-shadow: inset 0 0 0 1px var(--yellow); }
+.tier-name { font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.025em; line-height: 1.1; color: var(--yellow); }
+.tier-line { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink); }
+.tier-list { list-style: none; margin: 8px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.tier-list li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.tier-list li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px; border-left: 2px solid var(--yellow); border-bottom: 2px solid var(--yellow); transform: rotate(-45deg); }
+.tiers-cta { margin-top: 24px; }
+@media (max-width: 900px) { .tiers { grid-template-columns: 1fr; max-width: 560px; } }
