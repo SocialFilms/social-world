@@ -1158,3 +1158,8 @@ main > .ini:last-child { padding-bottom: var(--section-y); }
 .cc-actions .btn { margin-top: 0; }
 .cc-stage { grid-template-areas: "v r"; }
 @media (max-width: 760px) { .cc-actions { flex-direction: column; width: 100%; gap: 16px; } }
+/* Creator Collective banner: full width like the rows around it */
+.cc { max-width: none; margin: 0; box-sizing: border-box; }
+.cc-card { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); padding: clamp(24px, 3vw, 44px); }
+.cc-video { height: clamp(340px, 30vw, 460px); }
+.cc-rail { height: calc(clamp(340px, 30vw, 460px) * .82); }
