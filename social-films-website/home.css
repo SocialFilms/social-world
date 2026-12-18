@@ -1163,3 +1163,5 @@ main > .ini:last-child { padding-bottom: var(--section-y); }
 .cc-card { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); padding: clamp(24px, 3vw, 44px); }
 .cc-video { height: clamp(340px, 30vw, 460px); }
 .cc-rail { height: calc(clamp(340px, 30vw, 460px) * .82); }
+/* "Who are you?" sits right under the logos: smaller gap */
+#fit.fit { padding-top: clamp(12px, 2vw, 28px); }
