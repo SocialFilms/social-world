@@ -432,3 +432,18 @@
     card.addEventListener('click', function () { card.classList.toggle('is-flipped'); });
   });
 })();
+
+// Creators page banner video: plays (muted) only while on screen; sound toggle
+(function () {
+  var box = document.querySelector('.ccx'); if (!box) return;
+  var v = box.querySelector('video'), b = box.querySelector('.ccx-sound');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.addEventListener('click', function () {
+    v.muted = !v.muted; b.textContent = v.muted ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', String(!v.muted));
+    if (!v.muted) v.play().catch(function () {});
+  });
+  if (!('IntersectionObserver' in window)) { if (!still) v.play().catch(function () {}); return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { if (!still || !v.muted) v.play().catch(function () {}); } else v.pause(); });
+  }, { threshold: .35 }).observe(v);
+})();
