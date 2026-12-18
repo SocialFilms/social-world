@@ -1018,3 +1018,5 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
   .ccx-copy .btn { width: 100%; justify-content: center; box-sizing: border-box; }
 }
 .tier-note { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+/* Work page film tiles: ease into the hover zoom instead of jumping */
+.tile, .short { transition: transform .3s cubic-bezier(.2, .7, .2, 1); will-change: transform; backface-visibility: hidden; }

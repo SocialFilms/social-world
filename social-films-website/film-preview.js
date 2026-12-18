@@ -2,6 +2,8 @@
    Any element with data-film="YouTube ID" opens it. */
 (function () {
   'use strict';
+  // A page can swap the "Book a call" button for a link to the Work page: <script src="film-preview.js" data-cta="work">
+  var ctaWork = !!(document.currentScript && document.currentScript.getAttribute('data-cta') === 'work');
 
   // ── Film preview window (Work and Studio pages): opens on click and plays straight away ──
   // One list of films for every page. To add a film, add it here and as a tile (data-film="ID") in work.html or index.html.
@@ -36,7 +38,9 @@
           '<h2 id="pv-title" class="pv-title"></h2>' +
           '<div class="showcase-meta"><span class="showcase-tag pv-tag"></span><span class="pv-where"></span></div>' +
           '<p class="pv-desc"></p>' +
-          '<a class="btn btn-light pv-book" href="https://calendly.com/socialfilms-ca/30min" target="_blank" rel="noopener">Book a call</a>' +
+          (ctaWork
+            ? '<a class="btn btn-light pv-book" href="work.html">Our work</a>'
+            : '<a class="btn btn-light pv-book" href="https://calendly.com/socialfilms-ca/30min" target="_blank" rel="noopener">Book a call</a>') +
         '</div><div class="pv-video"></div></div>' +
         '<div class="pv-more"><h3 class="pv-more-title">More like this</h3><div class="pv-more-row"></div></div>' +
       '</div>';
