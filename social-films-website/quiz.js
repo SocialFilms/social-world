@@ -49,10 +49,10 @@
   // What each audience can choose in "Let's Partner" (taken from the services on each audience page).
   // "Something else" opens a "Please tell us more" box.
   var HELP = {
-    grassroots: { q: "What can we support you with?", sub: "We support grassroots leaders through pro bono projects, funded by your existing funding partners or the Social Films Initiative.",
-      opts: ["Social Films: bite-size documentaries", "Becoming an ally of the Social Films Initiative", "Content marketing training & resources", "A specific project or campaign", "I just want to connect"] },
+    grassroots: { q: "What can we support you with?", sub: "We support grassroots leaders through pro bono projects, funded by your existing funding partners or the Own Your Story Program.",
+      opts: ["Social Films: bite-size documentaries", "Becoming an ally of the Own Your Story Program", "Content marketing training & resources", "A specific project or campaign", "I just want to connect"] },
     nonprofit: { q: "What are you looking for?", sub: "Choose all that apply.",
-      opts: ["Social Films: bite-size documentaries for your mission, fundraising or impact", "Video data reporting for your board, funders and stakeholders", "Short-form content", "Content banks: high-res drone and camera stills and footage for your campaigns", "Archival editing of footage you already have", "Training & consulting so your team can tell its own stories", "Sponsoring a community film through the Initiative", "Something else"] },
+      opts: ["Social Films: bite-size documentaries for your mission, fundraising or impact", "Video data reporting for your board, funders and stakeholders", "Short-form content", "Content banks: high-res drone and camera stills and footage for your campaigns", "Archival editing of footage you already have", "Training & consulting so your team can tell its own stories", "Sponsoring a community film through the program", "Something else"] },
     business: { q: "What can we create for you?", sub: "Choose all that apply.",
       opts: ["Social Films: bite-size documentaries that put your brand front and centre", "Short-form & social content", "Paid ads", "Brand voices: on-screen talent & voice-overs", "A community campaign with grassroots partners", "Content banks: high-res drone and camera stills and footage for your campaigns", "Archival editing of footage you already have", "Consulting & training for your team", "Something else"] }
   };
@@ -96,14 +96,13 @@
         { v: "An upcoming mission", icon: "mission", desc: "Choose one of our upcoming missions." },
         { v: "An organization I already support", icon: "handshake", desc: "Nominate a nonprofit or grassroots group you already partner with." },
         { v: "One of Social Films' trusted allies", icon: "sparkle", desc: "We&rsquo;ll introduce you to a community organization that fits your mission." },
-        { v: "I want to become a funding partner", icon: "funder", desc: "Support the Initiative as a whole, not one single mission.", go: "funding-partners.html" }
+        { v: "I want to sponsor the full program", icon: "funder", desc: "Fund a Social Film, training, a filming kit and six months of support for grassroots organizations.", go: "funding-partners.html" }
       ] },
     // ...an upcoming mission
     { type: "pick", key: "mission", when: MISSION, q: "Which mission would you like to sponsor?", opts: MISSIONS },
-    { type: "pick", key: "tier", when: MISSION, q: "Which sponsorship tier are you most interested in?", opts: [
-      { v: "The Amplifier", desc: "Share the story: added as a collaborator on social posts, with your brand mentioned in the content." },
-      { v: "The Changemaker", desc: "Own the story too: everything in The Amplifier, plus raw B-roll clips, master files and usage rights for organic content." },
-      { v: "The Co-Creator", desc: "Shape the story: everything in The Changemaker, plus usage rights for paid ads and a hands-on role shaping the story and storyboard." },
+    { type: "pick", key: "tier", when: MISSION, q: "Which sponsorship level are you most interested in?", opts: [
+      { v: "The Amplifier", desc: "Sponsor this mission: added as a collaborator on all external-facing content and featured in it as a partner." },
+      { v: "The Changemaker", desc: "Sponsor the whole program: the mission, training, gear and six months of check-ins, with an annual impact report." },
       { v: "Not sure yet", desc: "We&rsquo;ll help you choose." }] },
     // ...an organization they already support
     { type: "fields", when: EXISTING, q: "Which organization would you like to sponsor?",
@@ -146,8 +145,8 @@
     { type: "multi", key: "goals", other: true, q: "What would you like a film to help you do?", sub: "Choose all that apply.",
       opts: ["Reach new funders or donors", "Grow awareness of our work", "Recruit volunteers or members", "Advocate for change", "Show our impact to partners and community", "Something else"] },
     { type: "pick", key: "funding", q: "Do you have a funding partner in mind?",
-      sub: "Our pro bono projects are funded by an organization&rsquo;s existing funding partners or by the Social Films Initiative.",
-      opts: ["Yes, we have a funder in mind", "Maybe, we know someone we could ask", "No, we&rsquo;d need support from the Initiative", "Not sure yet"] },
+      sub: "Our pro bono projects are funded by an organization&rsquo;s existing funding partners or by the Own Your Story Program.",
+      opts: ["Yes, we have a funder in mind", "Maybe, we know someone we could ask", "No, we&rsquo;d need support from the program", "Not sure yet"] },
     { type: "fields", when: function () { return /^(Yes|Maybe)/.test(a.funding || ""); }, q: "Who&rsquo;s the funding partner?", sub: "Optional. Share their name and how you work together.",
       fields: [{ k: "funder", label: "Funding partner", ph: "e.g. a foundation, local business or community fund" }] },
     { type: "pick", key: "timeline", q: "When would you like to get started?", sub: "If it&rsquo;s tied to a date or event, you can add it at the end.", opts: TIMELINE },
@@ -171,13 +170,13 @@
   var PARTNER = [
     { type: "pick", key: "audience", grid: true, q: "Who are you?", sub: "Answer a few quick questions and we&rsquo;ll point you in the right direction. It takes about a minute.", opts: AUDIENCES },
     CREATOR_CARD,
-    { type: "card", when: is("audience", "funder"), q: "Interested in becoming a funding partner?",
-      text: "Our pro bono work for grassroots organizations is funded through the Social Films Initiative. By sponsoring the Initiative, you fund documentaries for frontline community organizations, either a cause you already support or one of our trusted allies, plus training and resources for grassroots leaders.",
-      next: "Let&rsquo;s get started", go: "initiative.html", goLabel: "Explore the Initiative" },
+    { type: "card", when: is("audience", "funder"), q: "Interested in sponsoring the program?",
+      text: "Our pro bono work for grassroots organizations is funded through the Own Your Story Program. By sponsoring the full program, you fund a Social Film, a week of training, a filming kit and six months of support for a grassroots organization, either a cause you already support or one of our trusted allies. You also receive a yearly report on the impact.",
+      next: "Let&rsquo;s get started", go: "initiative.html", goLabel: "Explore the program" },
     // Brands, nonprofits & foundations: marketing assets, or sponsoring the Initiative (that option opens the Initiative page)
     { type: "pick", key: "collab", when: function () { return a.audience === "business" || a.audience === "nonprofit"; }, q: "How can we collaborate?", opts: function () { return [
       { v: a.audience === "business" ? "I need marketing assets for my brand" : "I need marketing assets for my organization", icon: "sparkle" },
-      { v: "I want to sponsor the Social Films Initiative", label: 'I want to sponsor the <span class="quiz-link">Social Films Initiative</span>', icon: "handshake", go: "initiative.html#get-involved" }]; } },
+      { v: "I want to sponsor the Own Your Story Program", label: 'I want to sponsor the <span class="quiz-link">Own Your Story Program</span>', icon: "handshake", go: "initiative.html#get-involved" }]; } },
     { type: "multi", key: "help", when: function () { return !!HELP[a.audience]; }, other: true, otherPh: "What do you have in mind?",
       q: function () { return HELP[a.audience].q; }, sub: function () { return HELP[a.audience].sub; }, opts: function () { return HELP[a.audience].opts; } },
     { type: "fields", when: is("audience", "other"), q: "Tell us about yourself", sub: "Who are you, and why are you reaching out?",
@@ -198,15 +197,15 @@
   function joining() { return !!a.audience && a.audience !== "creator"; }
   function wants(t) { return (a.interest || []).some(function (v) { return v.indexOf(t) === 0; }); }
   var INITIATIVE = [
-    { type: "pick", key: "audience", grid: true, q: "Join the Social Films Initiative",
-      sub: "The Initiative funds bite-size documentaries for frontline community organizations, plus training and resources for grassroots leaders. Tell us who you are and we&rsquo;ll find the right way to work together.",
+    { type: "pick", key: "audience", grid: true, q: "Join the Own Your Story Program",
+      sub: "The Own Your Story Program helps grassroots organizations share the impact of their work through film, training and filming kits. Tell us who you are and we&rsquo;ll find the right way to work together.",
       opts: INI_AUDIENCES },
     CREATOR_CARD,
     // grassroots organizations
     { type: "multi", key: "interest", when: GR, q: "I want to&hellip;", sub: "Choose all that apply.",
       opts: ["Nominate my organization or a partner for a Social Film", "Join your list of trusted allies"] },
     { type: "pick", key: "work-with", when: GR, q: "How would you like to work with us?", opts: [
-      { v: "Directly, through a pro bono project", desc: "Supported by the Social Films Initiative." },
+      { v: "Directly, through a pro bono project", desc: "Supported by the Own Your Story Program." },
       { v: "Collaboratively, through one of our existing funders", desc: "We bring in a funder who already supports our work." }] },
     { type: "fields", when: function () { return GR() && (a["work-with"] || "").indexOf("Collab") === 0; }, q: "Which funder would you like to involve?",
       sub: "Optional. Share their name and how they support your work.",
@@ -219,19 +218,19 @@
       fields: [{ k: "project", label: "Project details", type: "textarea", req: true, ph: "A few sentences is perfect" }] },
     // nonprofits, NGOs and foundations
     { type: "multi", key: "interest", when: NP, other: true, q: "I want to&hellip;", sub: "Choose all that apply.",
-      opts: ["Sponsor a Social Film for my organization or an existing partner", "Fund the Initiative as a funding partner", "Sponsor a mission that resonates with our mission", "Connect with grassroots leaders", "Something else"] },
+      opts: ["Sponsor a Social Film for my organization or an existing partner", "Sponsor the full program as a funding partner", "Sponsor a mission that resonates with our mission", "Connect with grassroots leaders", "Something else"] },
     // funders
     { type: "multi", key: "interest", when: FU, other: true, q: "I want to&hellip;", sub: "Choose all that apply.",
-      opts: ["Sponsor a Social Film for an organization I already support", "Fund a Social Film for one of your trusted allies", "Fund the Initiative as a funding partner", "Sponsor an upcoming mission", "Something else"] },
+      opts: ["Sponsor a Social Film for an organization I already support", "Fund a Social Film for one of your trusted allies", "Sponsor the full program as a funding partner", "Sponsor an upcoming mission", "Something else"] },
     // brands and businesses
     { type: "multi", key: "interest", when: BR, other: true, q: "I want to&hellip;", sub: "Choose all that apply.",
-      opts: ["Sponsor a Social Film for a community organization we support", "Fund the Initiative as a funding partner", "Sponsor a mission that fits our brand", "Support a mission with gear, travel or accommodation", "Connect our team with grassroots leaders", "Something else"] },
+      opts: ["Sponsor a Social Film for a community organization we support", "Sponsor the full program as a funding partner", "Sponsor a mission that fits our brand", "Support a mission with gear, travel or accommodation", "Connect our team with grassroots leaders", "Something else"] },
     // both
     { type: "pick", key: "involvement", when: backer, q: "How involved would you like to be?", sub: "Choose what fits you best.", opts: function () {
       return [
         { v: "Hands-on partner", desc: BR() ? "Help shape the story, storyboard and how your brand appears, side by side with our team." : "Help shape the story, storyboard and key messages, side by side with our team." },
         { v: "Supportive sponsor", desc: "Set the goals so the film " + (BR() ? "aligns with your brand" : FU() ? "reflects what matters to you" : "aligns with your mission") + ", then let the community and our team lead the creative." },
-        { v: BR() ? "Funding or in-kind only" : "Funding only", desc: BR() ? "Provide funding, gear, travel or accommodation with no creative input. We&rsquo;ll take it from there." : "Fund our Initiative with no creative or technical input. We&rsquo;ll take it from there." }];
+        { v: BR() ? "Funding or in-kind only" : "Funding only", desc: BR() ? "Provide funding, gear, travel or accommodation with no creative input. We&rsquo;ll take it from there." : "Fund the Own Your Story Program with no creative or technical input. We&rsquo;ll take it from there." }];
     } },
     { type: "fields", when: NP, q: "Tell us about the impact you&rsquo;d like to support",
       sub: "For example: the communities or cause areas you focus on, an organization you&rsquo;d like to sponsor, or the change you hope to see.",

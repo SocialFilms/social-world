@@ -1020,3 +1020,60 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
 .tier-note { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
 /* Work page film tiles: ease into the hover zoom instead of jumping */
 .tile, .short { transition: transform .3s cubic-bezier(.2, .7, .2, 1); will-change: transform; backface-visibility: hidden; }
+/* Own Your Story Program: plain-language intro and numbered steps */
+.oys-lead { margin: 0 0 12px; max-width: 60ch; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; color: var(--ink); }
+.oys-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.oys-steps li { display: grid; gap: 8px; align-content: start; padding: 22px; border-radius: 10px; background: var(--card-grad, #1c1c1c); border: 1px solid rgba(255,255,255,.06); }
+.oys-steps p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.oys-n { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 4px; border-radius: 50%; background: var(--yellow); color: #141414; font-weight: 800; font-size: 16px; }
+@media (max-width: 1000px) { .oys-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .oys-steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Own Your Story Program: two ways to sponsor */
+.tiers--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tier-p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.tiers--2 .tier { grid-template-rows: auto auto auto 1fr auto; }
+.tiers--2 .tier-list { align-content: start; }
+.tiers--2 .tier .btn { justify-self: start; margin-top: 14px; }
+@media (max-width: 900px) { .tiers--2 { grid-template-columns: 1fr; } }
+
+/* Own Your Story Program: how it fits together diagram */
+.oys-map { --gap: 28px; display: grid; justify-items: center; margin-top: 28px; }
+.oys-node { position: relative; width: 100%; max-width: 460px; padding: 20px 22px; border-radius: 12px; background: var(--card-grad, #1c1c1c); box-shadow: inset 0 0 0 1px var(--line); text-align: center; }
+.oys-node p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.oys-node--top { box-shadow: inset 0 0 0 1px var(--yellow); }
+.oys-node-t { font-size: clamp(20px, 1.8vw, 24px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.oys-node--top .oys-node-t { color: var(--yellow); }
+.oys-when { margin-bottom: 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.oys-node .oys-note { margin-top: 10px; font-size: 14px; font-style: italic; color: var(--ink); }
+.oys-line { width: 2px; height: var(--gap); background: rgba(255,255,255,.22); }
+.oys-branch { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 1000px; padding: var(--gap) 0; }
+.oys-branch::before, .oys-branch::after { content: ""; position: absolute; left: calc(100% / 6); right: calc(100% / 6); height: 2px; background: rgba(255,255,255,.22); }
+.oys-branch::before { top: 0; }
+.oys-branch::after { bottom: 0; }
+.oys-branch .oys-node { max-width: none; }
+.oys-branch .oys-node::before, .oys-branch .oys-node::after { content: ""; position: absolute; left: 50%; width: 2px; height: var(--gap); margin-left: -1px; background: rgba(255,255,255,.22); }
+.oys-branch .oys-node::before { top: calc(var(--gap) * -1); }
+.oys-branch .oys-node::after { bottom: calc(var(--gap) * -1); }
+@media (max-width: 760px) {
+  .oys-branch { grid-template-columns: minmax(0, 1fr); gap: var(--gap); max-width: 460px; }
+  .oys-branch::before, .oys-branch::after { display: none; }
+  .oys-branch { padding: 0; }
+  .oys-branch .oys-node::before, .oys-branch .oys-node::after { display: none; }
+  .oys-branch .oys-node + .oys-node::before { display: block; }
+}
+
+/* Own Your Story Program: "What is" feature panel */
+.oys-what { position: relative; overflow: hidden; padding: clamp(28px, 4.5vw, 64px); border-radius: 20px; background: radial-gradient(110% 130% at 0% 0%, rgba(255,214,10,.16), rgba(255,214,10,0) 55%), var(--card-grad, #1c1c1c); box-shadow: inset 0 0 0 1px rgba(255,214,10,.35); }
+.oys-what .oys-lead { max-width: 40ch; margin: 14px 0 0; font-size: clamp(18px, 1.7vw, 23px); font-weight: 700; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); }
+.oys-pillars { list-style: none; margin: clamp(28px, 3.5vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.oys-pillars li { display: grid; gap: 4px; align-content: start; padding: 24px 20px 0 0; }
+.oys-pillars li + li { padding-left: 20px; border-left: 1px solid var(--line); }
+.oys-pillars svg { margin-bottom: 8px; color: var(--yellow); }
+.oys-p-t { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+.oys-p-s { font-size: 14px; color: var(--muted); }
+.oys-fund { margin: clamp(24px, 3vw, 36px) 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+@media (max-width: 760px) {
+  .oys-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oys-pillars li, .oys-pillars li + li { padding: 20px 12px 0 0; border-left: 0; }
+}

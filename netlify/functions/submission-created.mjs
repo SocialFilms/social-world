@@ -45,7 +45,7 @@ const TOPICS = {
   consulting: "Consulting",
   brand: "Brand partnership",
   sponsor: "Sponsorship or funding",
-  initiative: "Initiative application",
+  initiative: "Own Your Story Program application",
   other: "Something else",
 };
 
@@ -139,8 +139,8 @@ function story(d, first, name) {
     thanks: quizThanks(first, `Thanks for sharing your story, ${first}!`,
       `We&rsquo;ve received your submission${org ? ` for ${esc(org)}` : ""} and we&rsquo;re grateful you trusted us with the work you&rsquo;re leading.`),
     notify: {
-      subject: `New Initiative story: ${org || name || "(no name)"}`,
-      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Initiative story submission</h1>
+      subject: `New Own Your Story application: ${org || name || "(no name)"}`,
+      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Own Your Story Program application</h1>
         <table style="font-size:15px;line-height:1.5;color:#fff">${row("Organization", org)}${row("Where", d.location)}${row("Website / social", d.website)}${row("Their story", d.story)}${row("A film would help them", withOther(d, "goals"))}${row("Funding partner in mind?", d.funding)}${d.funder ? row("Funding partner", d.funder) : ""}${row("Timeline", d.timeline)}${row("Name", name)}${row("Role", d.title)}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
     },
   };
@@ -167,12 +167,12 @@ function sponsor(d, first, name) {
 
 function funding(d, first, name) {
   const org = (d.org || "").trim();
-  const opening = `We&rsquo;ve received your details${org ? ` from ${esc(org)}` : ""} and we&rsquo;re grateful you&rsquo;re considering supporting the Social Films Initiative.`;
-  const uses = "Funding partners support the Initiative as a whole: pro-bono Social Films and asset development for grassroots organizations, on-site and remote training, and gear so communities can keep telling their own stories long after we leave.";
+  const opening = `We&rsquo;ve received your details${org ? ` from ${esc(org)}` : ""} and we&rsquo;re grateful you&rsquo;re considering supporting the Own Your Story Program.`;
+  const uses = "Funding partners support the Own Your Story Program as a whole: a Social Film and raw assets for each grassroots organization, a week of training on site, a filming kit the organization keeps, an online course and PDF resources, and six months of monthly video calls with grassroots leaders to answer questions and review performance data. Funding partners also receive a yearly report on how the content helped each organization.";
   const plain = (s) => s.replace(/&rsquo;/g, "'").replace(/&amp;/g, "&");
   return {
     thanks: {
-      subject: `Thanks for your interest in becoming a funding partner, ${first}`,
+      subject: `Thanks for your interest in sponsoring the program, ${first}`,
       html: wrap(`${h1(`Thank you, ${esc(first)}!`)}
         ${p(opening)}
         ${h2("How we use funds")}
@@ -196,11 +196,11 @@ function join(d, first, name) {
   const who = (d.audience || "").trim();
   const org = (d.org || "").trim();
   return {
-    thanks: quizThanks(first, `Thanks for your interest in our Initiative, ${first}!`,
-      "We&rsquo;ve received your answers and we&rsquo;re excited to explore how you can be part of the Social Films Initiative."),
+    thanks: quizThanks(first, `Thanks for your interest in the Own Your Story Program, ${first}!`,
+      "We&rsquo;ve received your answers and we&rsquo;re excited to explore how you can be part of the Own Your Story Program."),
     notify: {
-      subject: `New Join our Initiative inquiry: ${name || "(no name)"}${org ? `, ${org}` : ""}${who ? ` (${who})` : ""}`,
-      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Join our Initiative inquiry</h1>
+      subject: `New Own Your Story Program inquiry: ${name || "(no name)"}${org ? `, ${org}` : ""}${who ? ` (${who})` : ""}`,
+      html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Own Your Story Program inquiry</h1>
         <table style="font-size:15px;line-height:1.5;color:#fff">${row("Who they are", who)}${row("They want to", withOther(d, "interest"))}${d["work-with"] ? row("How they'd work with us", d["work-with"]) : ""}${d.funder ? row("Funder", d.funder) : ""}${d.involvement ? row("Involvement", d.involvement) : ""}${row("Project details", d.project)}${d.timeline ? row("Timeline", d.timeline) : ""}${d.budget ? row("Budget", [d.budget, d["budget-amount"]].filter(Boolean).join(": ")) : ""}${row("Name", name)}${row("Email", d.email)}${row("Organization", org)}${row("Role", d.title)}${row("Website", d.website)}${row("Instagram", d.instagram)}${row("YouTube", d.youtube)}${row("Sent from page", d.page)}</table>`),
     },
   };
