@@ -148,19 +148,16 @@ function story(d, first, name) {
 
 function sponsor(d, first, name) {
   const company = (d.company || "").trim();
-  const existing = !!d["partner-org"];
   const mission = !!d.mission;
   return {
-    thanks: quizThanks(first, `Thanks for your interest in sponsoring a mission, ${first}!`,
+    thanks: quizThanks(first, mission ? `Thanks for your interest in sponsoring a mission, ${first}!` : `Thanks for your interest in sponsoring the Own Your Story Program, ${first}!`,
       "We&rsquo;ve received your answers and we&rsquo;re excited to explore how we can bring a community story to life together."),
     notify: {
       subject: `New sponsorship inquiry: ${name || "(no name)"}${company ? ` (${company})` : ""}${mission ? `, ${d.mission.replace(/&rsquo;/g, "'")}` : ""}`,
       html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New sponsorship inquiry</h1>
-        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Wants to sponsor", d["sponsor-type"])}${mission
-          ? `${row("Mission", d.mission)}${row("Sponsorship tier", d.tier)}`
-          : `${existing
-          ? `${row("Organization", d["partner-org"])}${row("Their website / social", d["partner-website"])}${row("How they partner today", withOther(d, "relationship"))}${row("Story they'd love told", d["partner-story"])}${row("Fit with their mission", d.alignment)}`
-          : `${row("Cause areas", withOther(d, "causes"))}${row("How they'd connect their brand", d.vision)}`}${row("Timeline", d.timeline)}${row("Budget", [d.budget, d["budget-amount"]].filter(Boolean).join(": "))}`}${row("Name", name)}${row("Organization / company", company)}${row("Title", d.title)}${row("Website", d.website)}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Wants to", d["sponsor-type"])}${mission
+          ? `${row("Mission", d.mission)}${row("Level", "The Amplifier")}`
+          : `${row("Organization they support", d["partner-org"])}${row("Its website / social", d["partner-website"])}${row("Level", "The Changemaker")}`}${row("Name", name)}${row("Organization / company", company)}${row("Website", d.website)}${row("Email", d.email)}${row("Sent from page", d.page)}</table>`),
     },
   };
 }
@@ -187,7 +184,7 @@ function funding(d, first, name) {
     notify: {
       subject: `New funding partner inquiry: ${name || "(no name)"}${org ? ` (${org})` : ""}`,
       html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New funding partner inquiry</h1>
-        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Name", name)}${row("Title", d.title)}${row("Email", d.email)}${row("Organization", org)}${row("Website", d.website)}${row("On behalf of", d["funder-type"])}${row("Most wants to help with", d.focus || "Wherever it's needed most")}${row("Needs a registered charity?", d.charity || "Not sure")}${row("Funding priorities", d.message)}</table>`),
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Name", name)}${row("Title", d.title)}${row("Email", d.email)}${row("Organization", org)}${row("Website", d.website)}${row("On behalf of", d["funder-type"])}${row("Most wants to help with", d.focus || "Wherever it's needed most")}${row("Goals", d.message)}</table>`),
     },
   };
 }
