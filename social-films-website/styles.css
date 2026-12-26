@@ -1077,3 +1077,31 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
   .oys-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .oys-pillars li, .oys-pillars li + li { padding: 20px 12px 0 0; border-left: 0; }
 }
+
+/* Program page: approach cards and the two ways to sponsor */
+.oys-approach { margin-top: 24px; }
+.sp-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+.sp-card { display: flex; flex-direction: column; padding: clamp(26px, 3vw, 40px); border-radius: 20px; background: var(--card-grad); box-shadow: inset 0 0 0 1px var(--line); }
+.sp-card--lead { box-shadow: inset 0 0 0 1px var(--yellow); }
+.sp-ic { color: var(--yellow); }
+.sp-t { margin: 22px 0 6px; font-size: clamp(28px, 2.8vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.sp-l { margin: 0 0 24px; font-size: 17px; line-height: 1.45; color: var(--muted); }
+.sp-card .btn { margin-top: auto; width: 100%; justify-content: center; text-align: center; }
+@media (max-width: 760px) { .sp-cards { grid-template-columns: 1fr; gap: 14px; } .sp-card .btn { height: auto; min-height: 48px; padding: 12px 16px; line-height: 1.3; text-wrap: balance; } }
+.cmp { width: 100%; margin-top: 44px; border-collapse: collapse; table-layout: fixed; font-size: 18px; line-height: 1.4; }
+.cmp th, .cmp td { height: 68px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.18); text-align: center; vertical-align: middle; font-weight: 500; }
+.cmp tbody td { border-left: 1px solid rgba(255,255,255,.18); }
+.cmp th[scope="row"] { padding-left: 24px; text-align: left; }
+.cmp thead td { width: 46%; border-bottom: 0; }
+.cmp thead th { height: auto; padding: 0 16px 14px; border-bottom: 0; font-size: clamp(18px, 1.6vw, 22px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.cmp .cmp-g th { padding: 30px 0 14px; text-align: left; vertical-align: bottom; font-size: clamp(20px, 1.9vw, 26px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; color: var(--yellow); }
+.cmp-y { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); color: #141414; vertical-align: middle; }
+@media (max-width: 760px) {
+  .cmp { font-size: 15px; }
+  .cmp th, .cmp td { height: 60px; padding: 10px 8px; }
+  .cmp thead td { width: 40%; }
+  .cmp thead th { padding: 0 6px 12px; font-size: 16px; }
+  .cmp th[scope="row"] { padding-left: 0; }
+  .cmp .cmp-g th { padding: 24px 4px 12px 0; font-size: 18px; }
+  .cmp-y { width: 22px; height: 22px; }
+}

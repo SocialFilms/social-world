@@ -1,8 +1,8 @@
 /* Social Films — pop-up quizzes.
    Any link or button with data-quiz-open opens one:
-     data-quiz-open            "Let's Partner" quiz (add data-quiz-start="other" to jump to "Someone else")
-     data-quiz-open="story"    grassroots "Submit your story" quiz (Initiative page)
-     data-quiz-open="sponsor"  "How would you like to get involved?" sponsor quiz (data-quiz-start="<mission name>" skips to contact details)
+     data-quiz-open            "Let's Partner" quiz (add data-quiz-start="other" to jump to "Something else")
+     data-quiz-open="story"    grassroots "Submit your story" quiz (program page)
+     data-quiz-open="sponsor"  "How would you like to get involved?" sponsor quiz (data-quiz-start="<mission name>" skips to contact details, "film" or "program" to "Who is it for?")
      data-quiz-open="initiative"  same as "sponsor" (homepage program section)
    Answers are saved by Netlify Forms (forms "work-with-us", "initiative-story", "sponsor-inquiry");
    a server function sends the thank-you emails. Every field a quiz sends must also be listed in the
@@ -46,25 +46,16 @@
      type "fields" one or more text boxes; a box with req:true must be filled in
      type "card"   a message with buttons
      when: the question only shows if this returns true */
-  // What each audience can choose in "Let's Partner" (taken from the services on each audience page).
-  // "Something else" opens a "Please tell us more" box.
-  var HELP = {
-    grassroots: { q: "What can we support you with?", sub: "We support grassroots leaders through pro bono projects, funded by your existing funding partners or the Own Your Story Program.",
-      opts: ["Social Films: bite-size documentaries", "Becoming an ally of the Own Your Story Program", "Content marketing training & resources", "A specific project or campaign", "I just want to connect"] },
-    nonprofit: { q: "What are you looking for?", sub: "Choose all that apply.",
-      opts: ["Social Films: bite-size documentaries for your mission, fundraising or impact", "Video data reporting for your board, funders and stakeholders", "Short-form content", "Content banks: high-res drone and camera stills and footage for your campaigns", "Archival editing of footage you already have", "Training & consulting so your team can tell its own stories", "Sponsoring a community film through the program", "Something else"] },
-    business: { q: "What can we create for you?", sub: "Choose all that apply.",
-      opts: ["Social Films: bite-size documentaries that put your brand front and centre", "Short-form & social content", "Paid ads", "Brand voices: on-screen talent & voice-overs", "A community campaign with grassroots partners", "Content banks: high-res drone and camera stills and footage for your campaigns", "Archival editing of footage you already have", "Consulting & training for your team", "Something else"] }
-  };
+  // Services: the same list for everyone (see services.html). "Something else" opens a "Please tell us more" box.
+  var SERVICES = ["Social Films: bite-size documentaries and series", "Short-form content", "Talking head videos", "Paid ads", "A full campaign", "Content bank: high-res photos and footage", "Archival editing", "Video data reporting", "Consulting & training", "Something else"];
   var TIMELINE = ["As soon as possible", "In the next 3 months", "In 3 to 6 months", "In 6 months or more", "Flexible / not sure yet"];
 
   var NAME = { type: "fields", q: "What&rsquo;s your name?", fields: [{ k: "name", label: "Your name", req: true, ac: "name", ph: "First and last name" }] };
-  // Organization name is required for nonprofits and businesses, optional for grassroots leaders and "Someone else".
-  var ORG_LABEL = { business: "Company name", nonprofit: "Organization name", grassroots: "Organization or group name (optional)" };
-  function orgRequired() { return a.audience === "business" || a.audience === "nonprofit"; }
+  // Organization name is required for project inquiries, optional for "Something else".
+  function orgRequired() { return a.audience === "service"; }
   var TITLE = { type: "fields", q: function () { return "Nice to meet you, " + esc(first()) + "."; },
     sub: function () { return orgRequired() ? "Where do you work? Your title is optional, but it helps us bring the right people to the conversation." : "Both optional, but they help us bring the right people to the conversation."; },
-    fields: [{ k: "org", label: function () { return ORG_LABEL[a.audience] || "Organization or company (optional)"; }, req: orgRequired, ac: "organization" },
+    fields: [{ k: "org", label: function () { return orgRequired() ? "Organization or company" : "Organization or company (optional)"; }, req: orgRequired, ac: "organization" },
       { k: "title", label: "Your title (optional)", ac: "organization-title", ph: "e.g. Executive Director" }] };
   var EMAIL = { type: "fields", q: "Where can we reach you?", sub: "We&rsquo;ll only use this to reply to you.", fields: [{ k: "email", label: "Email", type: "email", req: true, ac: "email", ph: "you@example.com" }] };
   var DETAILS = { type: "fields", q: "Anything else we should know?", sub: "Optional: goals, key dates, links, anything that helps.",
@@ -77,30 +68,37 @@
     text: "Content for good. Our Creator Collective unites like-minded creators who want to travel and produce content for impact.",
     go: "creators.html", goLabel: "Explore the Creator Collective" };
 
-  // Sponsors: sponsor one of our missions (The Amplifier) or a grassroots organization you already support (The Changemaker)
-  var EXISTING = starts("sponsor-type", "Sponsor a grassroots"), MISSION = starts("sponsor-type", "Sponsor one of our");
+  // Sponsors: a mission film, or a full program, for their own organization, a partner, or one of our allies
+  var FILM = "Sponsor a mission film", PROGRAM = "Sponsor an Own Your Story Program";
+  var OWN = "My organization", THEIRS = "A partner organization", ALLY = "One of your trusted allies";
   var MISSIONS = [
     { v: "Behind every summit, a community", desc: "Nepal" },
     { v: "The guardians of the wild", desc: "South Africa" },
     { v: "Safe futures", desc: "Vietnam" },
     { v: "I&rsquo;m open to any mission", desc: "We&rsquo;ll suggest the best fit." }
   ];
+  function own() { return a["sponsor-for"] === OWN; }
   var SPONSOR = [
     { type: "pick", key: "sponsor-type", q: "How would you like to get involved?", opts: function () {
       return [
-        { v: "Sponsor one of our missions", icon: "mission", desc: "Put your brand on an upcoming Social Films mission." },
-        { v: "Sponsor a grassroots organization I already support", icon: "handshake", desc: "Fund the full Own Your Story Program for an organization you partner with." }
+        { v: FILM, icon: "mission", desc: "One Social Film for a grassroots organization." },
+        { v: PROGRAM, icon: "handshake", desc: "The film, plus two weeks on site with training, a filming kit and six months of support." }
       ].concat(flowName === "partner" ? [] : [
-        { v: "I&rsquo;m a grassroots organization", icon: "grassroots", desc: "Apply to the Own Your Story Program.", flow: "story" }]);
+        { v: "I&rsquo;m a grassroots leader", icon: "grassroots", desc: "Apply for an Own Your Story Program.", flow: "story" }]);
     } },
-    { type: "pick", key: "mission", when: MISSION, q: "Which mission would you like to sponsor?", opts: MISSIONS },
-    { type: "fields", when: EXISTING, q: "Which organization do you support?",
+    { type: "pick", key: "sponsor-for", q: "Who is it for?", opts: [
+      { v: OWN, desc: "You lead or work with the organization." },
+      { v: THEIRS, desc: "An organization you already support or work with." },
+      { v: ALLY, desc: "We&rsquo;ll match you with a grassroots organization." }] },
+    { type: "pick", key: "mission", when: function () { return a["sponsor-type"] === FILM && a["sponsor-for"] === ALLY; }, q: "Which mission would you like to sponsor?", opts: MISSIONS },
+    { type: "fields", when: is("sponsor-for", THEIRS), q: "Tell us about your partner",
       fields: [{ k: "partner-org", label: "Organization name", req: true }, { k: "partner-website", label: "Website or social media (optional)", ph: "Its website or @handle" }] },
     { type: "fields", key: "contact", q: "Almost done. How can we reach you?",
       fields: [{ k: "name", label: "Your name", req: true, ac: "name", ph: "First and last name" },
         { k: "email", label: "Email", type: "email", req: true, ac: "email", ph: "you@example.com" },
-        { k: "company", label: "Company or organization (optional)", ac: "organization" },
-        { k: "website", label: "Website (optional)", ac: "url", ph: "yourwebsite.com" }] }
+        { k: "company", label: function () { return own() ? "Your organization" : "Company or organization (optional)"; }, req: own, ac: "organization" },
+        { k: "website", label: "Website (optional)", ac: "url", ph: "yourwebsite.com" },
+        { k: "goals", label: "What would you like to achieve? (optional)", type: "textarea", ph: "Your goals, the causes you care about, key dates" }] }
   ];
 
   // Grassroots: submit your story
@@ -114,8 +112,8 @@
     { type: "multi", key: "goals", other: true, q: "What would you like a film to help you do?", sub: "Choose all that apply.",
       opts: ["Reach new funders or donors", "Grow awareness of our work", "Recruit volunteers or members", "Advocate for change", "Show our impact to partners and community", "Something else"] },
     { type: "pick", key: "funding", q: "Do you have a funding partner in mind?",
-      sub: "Our pro bono projects are funded by an organization&rsquo;s existing funding partners or by the Own Your Story Program.",
-      opts: ["Yes, we have a funder in mind", "Maybe, we know someone we could ask", "No, we&rsquo;d need support from the program", "Not sure yet"] },
+      sub: "Our mission films are funded by sponsors, by an organization&rsquo;s own partners, or by our studio profits.",
+      opts: ["Yes, we have a funder in mind", "Maybe, we know someone we could ask", "No, we&rsquo;d need a sponsored program", "Not sure yet"] },
     { type: "fields", when: function () { return /^(Yes|Maybe)/.test(a.funding || ""); }, q: "Who&rsquo;s the funding partner?", sub: "Optional. Share their name and how you work together.",
       fields: [{ k: "funder", label: "Funding partner", ph: "e.g. a local business, brand or community partner" }] },
     { type: "pick", key: "timeline", q: "When would you like to get started?", sub: "If it&rsquo;s tied to a date or event, you can add it at the end.", opts: TIMELINE },
@@ -126,28 +124,22 @@
     EMAIL, DETAILS
   ];
 
-  // "Let's Partner": who are you?
+  // "Let's Partner": what are you looking for?
   var AUDIENCES = [
-    { v: "grassroots", label: "Grassroots leader", icon: "grassroots" },
-    { v: "nonprofit", label: "Nonprofit, NGO or foundation", icon: "nonprofit" },
-    { v: "business", label: "Business or brand", icon: "business" },
-    { v: "creator", label: "Creator", icon: "creator" },
-    { v: "funder", label: "Sponsor", icon: "funder" },
-    { v: "other", label: "Someone else", icon: "other" }
+    { v: "service", label: "Start a project", icon: "sparkle", desc: "Films, short-form content, ads, campaigns, editing, reporting or training." },
+    { v: "funder", label: "Become a sponsor", icon: "handshake", desc: "Sponsor a mission film, or an Own Your Story Program." },
+    { v: "grassroots", label: "Apply for an Own Your Story Program", icon: "grassroots", desc: "For grassroots leaders and organizations.", flow: "story" },
+    { v: "creator", label: "Join the Creator Collective", icon: "creator" },
+    { v: "other", label: "Something else", icon: "other" }
   ];
-  function general() { return !!a.audience && a.audience !== "creator" && a.audience !== "funder"; }
+  function general() { return a.audience === "service" || a.audience === "other"; }
   var PARTNER = [
-    { type: "pick", key: "audience", grid: true, q: "Who are you?", sub: "Answer a few quick questions and we&rsquo;ll point you in the right direction. It takes about a minute.", opts: AUDIENCES },
+    { type: "pick", key: "audience", q: "What brings you here?", sub: "It takes about a minute.", opts: AUDIENCES },
     CREATOR_CARD,
-    // Brands, nonprofits & foundations: marketing assets, or sponsoring the Initiative (that option opens the Initiative page)
-    { type: "pick", key: "collab", when: function () { return a.audience === "business" || a.audience === "nonprofit"; }, q: "How can we collaborate?", opts: function () { return [
-      { v: a.audience === "business" ? "I need marketing assets for my brand" : "I need marketing assets for my organization", icon: "sparkle" },
-      { v: "I want to sponsor the Own Your Story Program", label: 'I want to sponsor the <span class="quiz-link">Own Your Story Program</span>', icon: "handshake", go: "initiative.html#get-involved" }]; } },
-    { type: "multi", key: "help", when: function () { return !!HELP[a.audience]; }, other: true, otherPh: "What do you have in mind?",
-      q: function () { return HELP[a.audience].q; }, sub: function () { return HELP[a.audience].sub; }, opts: function () { return HELP[a.audience].opts; } },
+    { type: "multi", key: "help", when: is("audience", "service"), other: true, otherPh: "What do you have in mind?", q: "What can we make with you?", sub: "Choose all that apply.", opts: SERVICES },
     { type: "fields", when: is("audience", "other"), q: "Tell us about yourself", sub: "Who are you, and why are you reaching out?",
       fields: [{ k: "about", label: "About you", type: "textarea", req: true, ph: "A few sentences is perfect" }] }
-  ].concat(only(is("audience", "funder"), SPONSOR), only(general, [NAME, TITLE]), only(function () { return !!HELP[a.audience]; }, [SOCIALS]), only(general, [EMAIL, DETAILS]));
+  ].concat(only(is("audience", "funder"), SPONSOR), only(general, [NAME, TITLE]), only(is("audience", "service"), [SOCIALS]), only(general, [EMAIL, DETAILS]));
 
 
   var FLOWS = {
@@ -316,10 +308,13 @@
     if (done || name !== flowName) { a = {}; stepIx = 0; done = false; }   // a finished quiz, or a different one, starts fresh
     flowName = name;
     if (start && name === "partner" && AUDIENCES.some(function (o) { return o.v === start; })) { a.audience = start; stepIx = 1; }
-    else if (name === "partner") stepIx = 0;   // a plain "Let's Partner" button always opens on "Who are you?" (earlier answers are kept)
-    if ((name === "sponsor" || name === "initiative") && start && MISSIONS.some(function (o) { return o.v === start; })) {   // "Sponsor this mission" skips straight to contact details
-      a["sponsor-type"] = "Sponsor one of our missions"; a.mission = start;
-      stepIx = flow().map(function (s) { return s.key; }).indexOf("contact");
+    else if (name === "partner") stepIx = 0;   // a plain "Let's Partner" button always opens on the first question (earlier answers are kept)
+    if ((name === "sponsor" || name === "initiative") && start) {
+      a["sponsor-type"] = start === "program" ? PROGRAM : FILM;
+      if (MISSIONS.some(function (o) { return o.v === start; })) {   // "Sponsor this mission" skips straight to contact details
+        a["sponsor-for"] = ALLY; a.mission = start;
+        stepIx = flow().map(function (s) { return s.key; }).indexOf("contact");
+      } else stepIx = 1;   // "film" or "program" goes straight to "Who is it for?"
     }
     document.documentElement.classList.add("quiz-open");
     if (!dlg.open) dlg.showModal(); render();

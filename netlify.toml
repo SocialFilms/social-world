@@ -57,3 +57,44 @@
   from = "/about.html"
   to = "/"
   status = 301
+
+# Audience pages were retired: one set of services for everyone (Dec 2026).
+[[redirects]]
+  from = "/grassroots"
+  to = "/initiative"
+  status = 301
+
+[[redirects]]
+  from = "/grassroots.html"
+  to = "/initiative"
+  status = 301
+
+[[redirects]]
+  from = "/nonprofits"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/nonprofits.html"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/brands"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/brands.html"
+  to = "/services"
+  status = 301
+
+[[redirects]]
+  from = "/funding-partners"
+  to = "/initiative"
+  status = 301
+
+[[redirects]]
+  from = "/funding-partners.html"
+  to = "/initiative"
+  status = 301

@@ -39,12 +39,16 @@ const sign = (line) => (line ? `<p style="font-size:16px;line-height:1.6;color:#
 const row = (k, v) => `<tr><td style="padding:6px 12px 6px 0;color:#808080;vertical-align:top">${k}</td><td style="padding:6px 0">${esc(v) || "—"}</td></tr>`;
 
 const TOPICS = {
-  external: "Social Film (mission, fundraising, impact)",
+  external: "Social Films",
+  shortform: "Short-form content",
+  talkinghead: "Talking head videos",
+  ads: "Paid ads",
+  campaign: "A full campaign",
   internal: "Video Data Reporting",
+  contentbank: "Content bank",
   archival: "Archival Editing",
-  consulting: "Consulting",
-  brand: "Brand partnership",
-  sponsor: "Sponsorship or funding",
+  consulting: "Consulting & training",
+  sponsor: "Sponsoring a mission film or a program",
   initiative: "Own Your Story Program application",
   other: "Something else",
 };
@@ -112,7 +116,7 @@ function quiz(d, first, name) {
     notify: {
       subject: `New Let's Partner inquiry: ${name || "(no name)"}${(d.org || "").trim() ? `, ${d.org.trim()}` : ""}${who ? ` (${who})` : ""}`,
       html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New Let's Partner inquiry</h1>
-        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Who they are", who)}${d.help ? row("Looking for", d.help) : ""}${d["help-other"] ? row("Other details", d["help-other"]) : ""}${d.about ? row("About them", d.about) : ""}${row("Name", name)}${row("Organization", d.org)}${row("Title", d.title)}${d.website ? row("Website", d.website) : ""}${d.instagram ? row("Instagram", d.instagram) : ""}${d.youtube ? row("YouTube", d.youtube) : ""}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Reaching out about", who)}${d.help ? row("Looking for", d.help) : ""}${d["help-other"] ? row("Other details", d["help-other"]) : ""}${d.about ? row("About them", d.about) : ""}${row("Name", name)}${row("Organization", d.org)}${row("Title", d.title)}${d.website ? row("Website", d.website) : ""}${d.instagram ? row("Instagram", d.instagram) : ""}${d.youtube ? row("YouTube", d.youtube) : ""}${row("Email", d.email)}${row("Anything else", d.details)}${row("Sent from page", d.page)}</table>`),
     },
   };
 }
@@ -148,16 +152,15 @@ function story(d, first, name) {
 
 function sponsor(d, first, name) {
   const company = (d.company || "").trim();
-  const mission = !!d.mission;
+  const theirs = (d["partner-org"] || "").trim();   // set when it is for a partner organization
+  const program = /Program/.test(d["sponsor-type"] || "");
   return {
-    thanks: quizThanks(first, mission ? `Thanks for your interest in sponsoring a mission, ${first}!` : `Thanks for your interest in sponsoring the Own Your Story Program, ${first}!`,
+    thanks: quizThanks(first, `Thanks for your interest in sponsoring ${program ? "an Own Your Story Program" : "a mission film"}, ${first}!`,
       "We&rsquo;ve received your answers and we&rsquo;re excited to explore how we can bring a community story to life together."),
     notify: {
-      subject: `New sponsorship inquiry: ${name || "(no name)"}${company ? ` (${company})` : ""}${mission ? `, ${d.mission.replace(/&rsquo;/g, "'")}` : ""}`,
+      subject: `New sponsorship inquiry: ${name || "(no name)"}${company ? ` (${company})` : ""}, ${program ? "program" : "mission film"}`,
       html: wrap(`<h1 style="font-size:22px;margin:24px 0 12px">New sponsorship inquiry</h1>
-        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Wants to", d["sponsor-type"])}${mission
-          ? `${row("Mission", d.mission)}${row("Level", "The Amplifier")}`
-          : `${row("Organization they support", d["partner-org"])}${row("Its website / social", d["partner-website"])}${row("Level", "The Changemaker")}`}${row("Name", name)}${row("Organization / company", company)}${row("Website", d.website)}${row("Email", d.email)}${row("Sent from page", d.page)}</table>`),
+        <table style="font-size:15px;line-height:1.5;color:#fff">${row("Wants to", d["sponsor-type"])}${row("Who it's for", d["sponsor-for"])}${d.mission ? row("Mission", d.mission) : ""}${theirs ? `${row("Partner organization", theirs)}${row("Its website / social", d["partner-website"])}` : ""}${row("Name", name)}${row("Organization / company", company)}${row("Website", d.website)}${row("Email", d.email)}${d.goals ? row("Goals", d.goals) : ""}${row("Sent from page", d.page)}</table>`),
     },
   };
 }
@@ -165,7 +168,7 @@ function sponsor(d, first, name) {
 function funding(d, first, name) {
   const org = (d.org || "").trim();
   const opening = `We&rsquo;ve received your details${org ? ` from ${esc(org)}` : ""} and we&rsquo;re grateful you&rsquo;re considering supporting the Own Your Story Program.`;
-  const uses = "Funding partners support the Own Your Story Program as a whole: a Social Film and raw assets for each grassroots organization, a week of training on site, a filming kit the organization keeps, an online course and PDF resources, and six months of monthly video calls with grassroots leaders to answer questions and review performance data. Funding partners also receive a yearly report on how the content helped each organization.";
+  const uses = "Funding partners support the Own Your Story Program as a whole: a Social Film and raw assets for each grassroots organization, two weeks on site with hands-on training, a filming kit the organization keeps, an online course and PDF resources, and six months of monthly video calls with grassroots leaders to answer questions and review performance data. Funding partners also receive an annual impact report on what was delivered and how the content performed.";
   const plain = (s) => s.replace(/&rsquo;/g, "'").replace(/&amp;/g, "&");
   return {
     thanks: {
