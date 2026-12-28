@@ -69,7 +69,7 @@
     go: "creators.html", goLabel: "Explore the Creator Collective" };
 
   // Sponsors: a mission film, or a full program, for their own organization, a partner, or one of our allies
-  var FILM = "Sponsor a mission film", PROGRAM = "Sponsor an Own Your Story Program";
+  var FILM = "Sponsor a mission film", PROGRAM = "Sponsor a Storytellers Program";
   var OWN = "My organization", THEIRS = "A partner organization", ALLY = "One of your trusted allies";
   var MISSIONS = [
     { v: "Behind every summit, a community", desc: "Nepal" },
@@ -84,7 +84,7 @@
         { v: FILM, icon: "mission", desc: "One Social Film for a grassroots organization." },
         { v: PROGRAM, icon: "handshake", desc: "The film, plus two weeks on site with training, a filming kit and six months of support." }
       ].concat(flowName === "partner" ? [] : [
-        { v: "I&rsquo;m a grassroots leader", icon: "grassroots", desc: "Apply for an Own Your Story Program.", flow: "story" }]);
+        { v: "I&rsquo;m a grassroots leader", icon: "grassroots", desc: "Apply for a Storytellers Program.", flow: "story" }]);
     } },
     { type: "pick", key: "sponsor-for", q: "Who is it for?", opts: [
       { v: OWN, desc: "You lead or work with the organization." },
@@ -127,8 +127,8 @@
   // "Let's Partner": what are you looking for?
   var AUDIENCES = [
     { v: "service", label: "Start a project", icon: "sparkle", desc: "Films, short-form content, ads, campaigns, editing, reporting or training." },
-    { v: "funder", label: "Become a sponsor", icon: "handshake", desc: "Sponsor a mission film, or an Own Your Story Program." },
-    { v: "grassroots", label: "Apply for an Own Your Story Program", icon: "grassroots", desc: "For grassroots leaders and organizations.", flow: "story" },
+    { v: "funder", label: "Become a sponsor", icon: "handshake", desc: "Sponsor a mission film, or a Storytellers Program." },
+    { v: "grassroots", label: "Apply for a Storytellers Program", icon: "grassroots", desc: "For grassroots leaders and organizations.", flow: "story" },
     { v: "creator", label: "Join the Creator Collective", icon: "creator" },
     { v: "other", label: "Something else", icon: "other" }
   ];
