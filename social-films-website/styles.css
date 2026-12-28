@@ -1106,3 +1106,11 @@ html { accent-color: var(--yellow); caret-color: var(--yellow); }
   .cmp .cmp-g th { padding: 24px 4px 12px 0; font-size: 18px; }
   .cmp-y { width: 22px; height: 22px; }
 }
+
+/* Program page: four steps for applicants */
+.pathways--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .pathways--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .pathways--four { grid-template-columns: 1fr; } }
+/* Program intro: paragraph runs exactly as wide as the title above it */
+.oys-intro { width: fit-content; max-width: 100%; }
+.oys-what .oys-intro .oys-lead { width: 0; min-width: 100%; max-width: none; }
