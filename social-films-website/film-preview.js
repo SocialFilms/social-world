@@ -17,7 +17,16 @@
     { id: 'rMMjKdblm54', title: 'Pack for a Purpose', tag: 'RELAIS & CHÂTEAUX', meta: 'Relais & Châteaux × non-profit Pack for a Purpose · Galápagos, Ecuador',
       desc: 'Hospitality meets purpose: Relais & Châteaux and the non-profit Pack for a Purpose, filmed together in the Galápagos, Ecuador.',
       img: 'assets/home/pack-for-a-purpose.jpg' },
-    { id: 'adBSNQKS7Aw', title: 'Choices for Youth', tag: 'THE CMA', meta: 'Canadian Medical Association · St. John’s, Newfoundland',
+    { id: 'pNAEqzWI60A', title: 'Inclusive Care', tag: 'THE CMA', meta: 'Canadian Medical Association · St. John’s, Newfoundland',
+      desc: 'Physicians, patients and outreach providers on what inclusive care means in practice, filmed in St. John’s, Newfoundland.',
+      img: 'assets/home/inclusive-care.jpg' },
+    { id: 'pcd5yo7Gl_c', title: 'The Value of Perspective', tag: 'THE CMA', meta: 'Canadian Medical Association · Winkler, Manitoba', workOnly: true,
+      desc: 'Dr. Dipeeka Kumari on moving from Pakistan to Canada, and practising rural medicine in both.',
+      img: 'assets/home/value-of-perspective.jpg' },
+    { id: 'isZqpC0MnEg', title: 'Designing the Front Lines', tag: 'THE CMA', meta: 'Canadian Medical Association · Whitehorse, Yukon', workOnly: true,
+      desc: 'Facing a shortage of clinic space, physicians in Whitehorse, Yukon designed and built their own.',
+      img: 'assets/home/designing-the-front-lines.jpg' },
+    { id: 'adBSNQKS7Aw', title: 'Choices for Youth', tag: 'THE CMA', meta: 'Canadian Medical Association · St. John’s, Newfoundland', workOnly: true,
       desc: 'A docu-series with the Canadian Medical Association, filmed in St. John’s, Newfoundland.',
       img: 'assets/home/choices-for-youth.webp' },
     { id: 'FzKT_gkv2Pk', title: 'Morocco Post-Earthquake', tag: 'SELINA', meta: 'Selina × Amal · Post-earthquake tourism film · Morocco',
@@ -73,6 +82,8 @@
       pvMore.innerHTML = '';
       FILMS.forEach(function (other) {
         if (other === film) return;
+        // Films marked workOnly show here only on a page that has their tile
+        if (other.workOnly && !document.querySelector('[data-film="' + other.id + '"]')) return;
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'pv-card';
